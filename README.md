@@ -1,16 +1,28 @@
-# React + Vite
+# PaySplit
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Automatically routes a user's incoming salary into savings, wallets and transfers to other
+people, according to split rules the user defines. Rules run every pay cycle and every money
+movement is recorded.
 
-Currently, two official plugins are available:
+> Interim README. The full write-up (architecture, money logic, security notes, live URL)
+> is produced at the end of the project.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Getting started
 
-## React Compiler
+```bash
+npm install
+cp .env.example .env   # then set VITE_API_BASE_URL
+npm run dev
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Scripts
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+| Command              | What it does                      |
+| -------------------- | --------------------------------- |
+| `npm run dev`        | Start the dev server              |
+| `npm test`           | Run unit and component tests once |
+| `npm run test:watch` | Run tests in watch mode           |
+| `npm run lint`       | ESLint (zero warnings allowed)    |
+| `npm run typecheck`  | TypeScript project check          |
+| `npm run format`     | Prettier write                    |
+| `npm run build`      | Typecheck then production build   |
