@@ -102,10 +102,15 @@ Phase 1 (setup, design tokens, UI components): setup done; tokens and UI compone
 
 - `docs/openapi.yaml` was extracted on 2026-12-11 from the sandbox's own Swagger UI
   (`<base>/docs`, NestJS). If the user supplies an official copy, replace it and diff.
-- Design exports received: landing page + blurred backdrop (`docs/design/auth/`) and the five
-  KYC wizard frames at 1440px (`docs/design/kyc/`, SVG source + PNG render). Still missing:
-  sign-in / sign-up forms, the "Identity Approved" modal, dashboard, rules, wallets,
-  beneficiaries, transactions, settings, notifications, and any mobile frames.
+- Design exports received (all 1440px desktop, SVG source + PNG render):
+  - `docs/design/auth/`: landing page + blurred backdrop.
+  - `docs/design/kyc/`: 5 KYC wizard frames (Profile Basics, Nigeria / International identity, Liveness).
+  - `docs/design/dashboard/`: 4 frames of the "Configure your Salary Partitions" onboarding modal
+    (Income, Wallets, Recipients, Rules) over a dimmed dashboard. `dashboard-3` is tallest and
+    shows Recent Activity table + Wallets list underneath. Modal copy says "5 steps" but shows 4;
+    contract says 4-step. Use 4.
+    Still missing: an un-dimmed dashboard, sign-in / sign-up, "Identity Approved" modal, split-rules
+    page, wallets, beneficiaries, transactions, settings, notifications, and any mobile frames.
 - Figma SVG exports outline all text, so font family/size must be measured from the render.
   To rasterise an SVG frame: headless Edge, `--window-size=1440,951 --screenshot=out.png file:///...svg`.
 - Most 2xx responses in the contract have no response schema (only a description). Verify the
