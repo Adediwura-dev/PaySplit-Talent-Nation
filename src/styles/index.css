@@ -1,0 +1,11 @@
+@import 'tailwindcss';
+
+/*
+ * Design tokens live here and nowhere else.
+ * Colours, type scale, spacing, radii and shadows are extracted from the Figma
+ * exports in docs/design/ during Phase 1 and exposed as Tailwind theme values.
+ * Components must use these tokens only; no ad-hoc hex values in JSX.
+ */
+@theme {
+  /* populated in Phase 1 */
+}
