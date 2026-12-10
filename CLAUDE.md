@@ -28,7 +28,7 @@ Run `npm run lint && npm run typecheck && npm test` before declaring a phase don
 ## Folder structure
 
 ```
-docs/            openapi.yaml (source of truth, NOT YET PROVIDED), design/ (Figma exports), tool-choices.md
+docs/            openapi.yaml (API contract, source of truth), design/ (Figma exports), tool-choices.md
 src/app/         store.ts, router.tsx, providers.tsx
 src/api/         client.ts (single axios instance) + one module per API resource (auth.ts, rules.ts ...)
 src/features/    auth, kyc, dashboard, rules, beneficiaries, wallets, transactions, settings, notifications
@@ -100,7 +100,8 @@ Phase 1 (setup, design tokens, UI components): setup done; tokens and UI compone
 
 ## Known issues / TODOs
 
-- `docs/openapi.yaml` has not been provided yet. Blocks Phase 2 onward.
+- `docs/openapi.yaml` was extracted on 2026-12-11 from the sandbox's own Swagger UI
+  (`<base>/docs`, NestJS). If the user supplies an official copy, replace it and diff.
 - Design exports so far cover only the marketing landing page and its blurred backdrop
   (`docs/design/auth/`). No sign-in / sign-up / KYC form frames yet, and no in-app screens,
   so design tokens are not extracted yet.
