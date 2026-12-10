@@ -102,7 +102,13 @@ Phase 1 (setup, design tokens, UI components): setup done; tokens and UI compone
 
 - `docs/openapi.yaml` was extracted on 2026-12-11 from the sandbox's own Swagger UI
   (`<base>/docs`, NestJS). If the user supplies an official copy, replace it and diff.
-- Design exports so far cover only the marketing landing page and its blurred backdrop
-  (`docs/design/auth/`). No sign-in / sign-up / KYC form frames yet, and no in-app screens,
-  so design tokens are not extracted yet.
+- Design exports received: landing page + blurred backdrop (`docs/design/auth/`) and the five
+  KYC wizard frames at 1440px (`docs/design/kyc/`, SVG source + PNG render). Still missing:
+  sign-in / sign-up forms, the "Identity Approved" modal, dashboard, rules, wallets,
+  beneficiaries, transactions, settings, notifications, and any mobile frames.
+- Figma SVG exports outline all text, so font family/size must be measured from the render.
+  To rasterise an SVG frame: headless Edge, `--window-size=1440,951 --screenshot=out.png file:///...svg`.
+- Most 2xx responses in the contract have no response schema (only a description). Verify the
+  real response shape against the sandbox before typing each API module, and record it in the
+  module's doc comment.
 - `.env` must be created locally from `.env.example` with the sandbox base URL.
