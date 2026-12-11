@@ -2,8 +2,8 @@ import { render, screen } from '@testing-library/react'
 import App from '@/App'
 
 describe('App', () => {
-  it('renders the app heading', () => {
+  it('renders a level-1 heading', async () => {
     render(<App />)
-    expect(screen.getByRole('heading', { level: 1, name: 'PaySplit' })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { level: 1 })).toBeInTheDocument()
   })
 })

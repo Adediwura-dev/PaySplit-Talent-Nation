@@ -46,9 +46,16 @@ Path alias: `@/` -> `src/`.
 
 - **Naming:** components `PascalCase.tsx`; hooks `useThing.ts`; slices `thingSlice.ts`; API modules
   `src/api/<resource>.ts`; tests next to the file as `*.test.ts(x)`.
-- **Components:** function components, props typed with an `interface`, no default exports except
-  route pages (needed for `React.lazy`). UI primitives accept `className` and forward refs where a
-  form library needs them.
+- **Components:** function components, props typed with an `interface`, React 19 `ref` as a prop
+  (no forwardRef), no default exports except route pages (needed for `React.lazy`). Import UI
+  primitives from `@/components/ui` (barrel). Non-component helpers live in separate files
+  (`fieldUtils.ts`, `toastContext.ts`) so fast refresh works. Class names via `cx()` from
+  `src/lib/cx.ts`. Form controls: `Input` / `Select` own their visible label, hint and error
+  (`aria-describedby`, `aria-invalid`, `aria-live`), so features never render raw inputs.
+- **Feedback:** `useToast()` (context from `ToastProvider`, not Redux: UI-only state) for
+  success / error toasts; `Modal` is the native `<dialog>` (focus trap, inert page, Escape, focus
+  return for free); `Skeleton` for loading, `EmptyState`, `ErrorState` (with retry) for the
+  other screen states. Shared focus style is the `focus-ring` utility.
 - **Slices:** one per feature. `createSlice` + `createAsyncThunk`; async state is
   `{ status: 'idle' | 'loading' | 'succeeded' | 'failed', error: ApiError | null }`. Selectors live
   in the slice file. No API calls inside components; thunks call `src/api/*`.
@@ -77,6 +84,14 @@ Path alias: `@/` -> `src/`.
   not been released since Oct 2024. Pinning avoids `--legacy-peer-deps`.
 - **TypeScript pinned to 5.9.x**: `typescript-eslint` 8.x does not yet support TS 7 (current npm
   `latest`).
+- **Colour contrast vs. design:** the design's brand blue (#33A7F5) is 2.6:1 on white and fails
+  WCAG AA for text, including white button labels. Text on brand and brand-coloured text use
+  brand-600 (#1372C2, 5.0:1); #33A7F5 is kept for non-text uses (active-tab underline, icons on
+  light tints, progress, decoration). Placeholders use gray-500 (4.8:1), not the design's #888888.
+- **Font:** Inter Variable, self-hosted via `@fontsource-variable/inter` (no third-party request).
+  The SVG exports outline text, so the family is inferred from the renders; swap the token if the
+  Figma file says otherwise.
+- **Icons:** small inline SVG set in `src/components/ui/icons.tsx`; no icon library dependency.
 - **Token storage:** to be decided after reading the auth section of the contract (prefer access
   token in Redux memory; persist a refresh token only if the API requires it, and record the
   trade-off here).
@@ -96,7 +111,8 @@ Path alias: `@/` -> `src/`.
 | Transactions, detail, receipts/statements | not started |
 | Settings and notifications                | not started |
 
-Phase 1 (setup, design tokens, UI components): setup done; tokens and UI components pending.
+Phase 1 (setup, design tokens, UI components): done. Dev-only gallery at `src/dev/UiGallery.tsx` is
+rendered by `App` in dev until the router lands in Phase 2 (excluded from the production bundle).
 
 ## Known issues / TODOs
 
@@ -116,4 +132,7 @@ Phase 1 (setup, design tokens, UI components): setup done; tokens and UI compone
 - Most 2xx responses in the contract have no response schema (only a description). Verify the
   real response shape against the sandbox before typing each API module, and record it in the
   module's doc comment.
-- `.env` must be created locally from `.env.example` with the sandbox base URL.
+- Vitest runs with `pool: 'vmThreads'` (jsdom created once per worker); the dialog polyfill in
+  `src/test/setup.ts` is idempotent for that reason.
+- Headless Edge clamps `--window-size` below ~500px; to screenshot a 360px viewport, embed the page
+  in a 360px iframe (see scratch approach used in Phase 1) rather than trusting a 360px window.
