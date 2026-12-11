@@ -94,9 +94,9 @@ export function Component() {
           {...register('password')}
         />
         <div className="flex items-center justify-between gap-4">
-          <label className="flex items-center gap-2 text-sm text-gray-700">
+          <label className="flex items-center gap-2 text-sm whitespace-nowrap text-gray-700">
             <input type="checkbox" className="size-4 accent-primary" {...register('rememberMe')} />
-            Remember for 30 days
+            Remember me
           </label>
           <Link
             to={paths.forgotPassword}
