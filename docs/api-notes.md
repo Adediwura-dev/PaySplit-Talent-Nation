@@ -64,6 +64,11 @@ account passes KYC and has data; types marked `// TODO verify populated shape` a
 - `POST /salary-account/identity` adds a BVN/NIN later when the salary account shows
   `actionRequired: 'add_bvn_or_nin'` (international users).
 - Admin endpoints are never used.
+- Samples: `kyc.status.json` (fresh account), `kyc.profile.put.json`, `kyc.identity.nigeria.json`
+  (BVN passed), `kyc.liveness.json` (approved; carries `message` + `detail` for the modal) and
+  `kyc.status.completed.json`. Each step returns the full status object, so the stepper re-renders
+  from the response without a second request. Sandbox note: liveness approved a blank 1x1 PNG, so
+  no real face check runs there; attempts still decrement (identity 3/day, liveness 5).
 
 ## Split rules and runs (to verify)
 

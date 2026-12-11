@@ -132,6 +132,10 @@ Path alias: `@/` -> `src/`.
   `docs/api-samples/<resource>.<action>.json` and are the source for response types, because the
   contract defines no response schemas (see `docs/api-notes.md`). Never commit emails, names,
   phone numbers, account numbers, tokens or codes. Admin endpoints are never used by the web app.
+- **Sandbox KYC behaviour (observed 2026-12-11):** BVN 22222222222 passed the name match for the
+  test account; the liveness endpoint approved a 1x1 blank PNG, so the sandbox does not run a real
+  face check. The test account is now KYC-approved with an active salary account (Wema / Sterling
+  virtual accounts). Real failure copy (422 codes) is therefore untested against the sandbox.
 - **Identity data (user decision, 2026-12-11):** never use real BVN / NIN / documents. Nigeria is
   verified via Dojah; use Dojah sandbox values **BVN 22222222222**, **NIN 70123456789** (any other
   number exercises the failure path). If the name match fails, report the name the API expects and
@@ -173,7 +177,8 @@ Path alias: `@/` -> `src/`.
 | Settings and notifications                | not started                            |
 
 Phase 1 (setup, design tokens, UI components): done. Phase 2 (API client, auth, protected routing,
-app shell with nav + sign-out modal): done. Other routes render `PlaceholderPage` until their phase.
+app shell with nav + sign-out modal): done. Phase 3 (KYC stepper: profile, Nigeria BVN/NIN,
+international uploads, liveness with camera + upload fallback, Identity Approved modal): done. Other routes render `PlaceholderPage` until their phase.
 The Phase 1 dev gallery was removed when the router landed.
 
 Phase 2 notes: `src/api/client.ts` exposes `configureClient({ getToken, onUnauthorized })` which
@@ -191,6 +196,7 @@ Screens built from tokens + components without a frame; re-match when the frame 
 
 - Sign in, sign up (names + email, 6-digit code, create password), forgot / reset password
 - "Welcome to PaySplit" modal after password set, "Sign out of Paysplit?" modal
+- "Identity Approved" modal after liveness; the KYC left-panel illustration (an icon stands in)
 - Receipt modal, Create Wallet / Add Beneficiary / Edit Wallet / Move modals (standalone)
 - Split rules page, Settings, Notifications, all mobile layouts
 
@@ -233,5 +239,10 @@ Screens built from tokens + components without a frame; re-match when the frame 
   module's doc comment.
 - Vitest runs with `pool: 'vmThreads'` (jsdom created once per worker); the dialog polyfill in
   `src/test/setup.ts` is idempotent for that reason.
+- **Screenshotting authenticated screens:** `scratchpad/shots/cdp-shot.mjs` (not in repo; recreate
+  if lost) drives headless Edge over the DevTools protocol: seeds a fake `paysplit.session` via
+  `Page.addScriptToEvaluateOnNewDocument`, answers `/api/v1/*` (and CORS preflights) from a mocks
+  JSON built from `docs/api-samples`, then captures 1440 and 360 widths against `vite preview`.
+  Run it with `MSYS_NO_PATHCONV=1` or Git Bash turns the `/kyc` argument into a Windows path.
 - Headless Edge clamps `--window-size` below ~500px; to screenshot a 360px viewport, embed the page
   in a 360px iframe (see scratch approach used in Phase 1) rather than trusting a 360px window.
