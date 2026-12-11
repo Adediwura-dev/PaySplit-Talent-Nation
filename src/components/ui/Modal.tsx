@@ -1,0 +1,111 @@
+import { useEffect, useId, useRef, type ReactNode, type SyntheticEvent } from 'react'
+import { cx } from '@/lib/cx'
+import { CloseIcon } from './icons'
+
+export interface ModalProps {
+  open: boolean
+  onClose: () => void
+  title: string
+  description?: string
+  children: ReactNode
+  footer?: ReactNode
+  size?: 'sm' | 'md' | 'lg'
+  /** Hide the close button and ignore Escape / backdrop clicks (use for mandatory steps). */
+  dismissible?: boolean
+  className?: string
+}
+
+const sizes = { sm: 'max-w-md', md: 'max-w-xl', lg: 'max-w-3xl' } as const
+
+/**
+ * Built on the native <dialog>: focus is trapped in the dialog and the page behind is inert,
+ * Escape closes (via onCancel), and focus returns to the opener when it closes.
+ */
+export function Modal({
+  open,
+  onClose,
+  title,
+  description,
+  children,
+  footer,
+  size = 'md',
+  dismissible = true,
+  className,
+}: ModalProps) {
+  const ref = useRef<HTMLDialogElement>(null)
+  const titleId = useId()
+  const descId = useId()
+
+  useEffect(() => {
+    const dialog = ref.current
+    if (!dialog) return
+    if (open && !dialog.open) dialog.showModal()
+    else if (!open && dialog.open) dialog.close()
+  }, [open])
+
+  useEffect(() => {
+    if (!open) return
+    const previous = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => {
+      document.body.style.overflow = previous
+    }
+  }, [open])
+
+  function handleCancel(event: SyntheticEvent<HTMLDialogElement>) {
+    event.preventDefault()
+    if (dismissible) onClose()
+  }
+
+  function handleBackdropClick(event: React.MouseEvent<HTMLDialogElement>) {
+    if (dismissible && event.target === ref.current) onClose()
+  }
+
+  return (
+    // Backdrop click is a pointer-only convenience; keyboard users close with Escape or the Close button.
+    // eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-noninteractive-element-interactions
+    <dialog
+      ref={ref}
+      aria-labelledby={titleId}
+      aria-describedby={description ? descId : undefined}
+      onCancel={handleCancel}
+      onClick={handleBackdropClick}
+      className={cx(
+        'm-auto w-[calc(100%-2rem)] rounded-3xl bg-surface p-0 text-gray-900 shadow-xl',
+        'backdrop:bg-overlay backdrop:backdrop-blur-xs',
+        'max-h-[calc(100dvh-2rem)] overflow-hidden',
+        sizes[size],
+        className,
+      )}
+    >
+      {open && (
+        <div className="flex max-h-[calc(100dvh-2rem)] flex-col">
+          <header className="flex items-start justify-between gap-4 px-6 pt-6 pb-4">
+            <div className="min-w-0">
+              <h2 id={titleId} className="text-2xl font-semibold text-gray-900">
+                {title}
+              </h2>
+              {description && (
+                <p id={descId} className="mt-1 text-sm text-gray-600">
+                  {description}
+                </p>
+              )}
+            </div>
+            {dismissible && (
+              <button
+                type="button"
+                onClick={onClose}
+                aria-label="Close"
+                className="focus-ring -mt-1 -mr-2 flex size-10 shrink-0 items-center justify-center rounded-full text-gray-600 hover:bg-gray-100 hover:text-gray-900"
+              >
+                <CloseIcon />
+              </button>
+            )}
+          </header>
+          <div className="min-h-0 flex-1 overflow-y-auto px-6 pb-6">{children}</div>
+          {footer && <footer className="border-t border-gray-200 px-6 py-4">{footer}</footer>}
+        </div>
+      )}
+    </dialog>
+  )
+}

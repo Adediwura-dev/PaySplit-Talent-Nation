@@ -1,11 +1,108 @@
 @import 'tailwindcss';
+@import '@fontsource-variable/inter';
 
 /*
- * Design tokens live here and nowhere else.
- * Colours, type scale, spacing, radii and shadows are extracted from the Figma
- * exports in docs/design/ during Phase 1 and exposed as Tailwind theme values.
+ * Design tokens. Values are taken from the Figma SVG exports in docs/design/
+ * (fills, radii and shadow filters) and the 1440px renders (type scale).
  * Components must use these tokens only; no ad-hoc hex values in JSX.
+ *
+ * Contrast: the design's brand blue (#33A7F5) is 2.6:1 against white, which fails
+ * WCAG AA for text. It is kept for non-text uses (active-tab underline, icons on
+ * light tints, progress, decoration). Text on brand and brand-coloured text use
+ * brand-600 (5.0:1 on white). See CLAUDE.md "Key decisions".
  */
 @theme {
-  /* populated in Phase 1 */
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-black: #000000;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  /* Brand (design: #33A7F5 primary, #EAF6FF / #D2EDFF tints, #17415D deep) */
+  --color-brand-50: #eaf6ff;
+  --color-brand-100: #d2edff;
+  --color-brand-200: #a9dcfb;
+  --color-brand-400: #5fbbf8;
+  --color-brand-500: #33a7f5;
+  --color-brand-600: #1372c2;
+  --color-brand-700: #0f5c9e;
+  --color-brand-900: #17415d;
+
+  /* Neutrals (design: #171918 text, #555653 secondary, #E4E4E4 border, #F9F9F9 surface) */
+  --color-gray-50: #f9f9f9;
+  --color-gray-100: #f4f4f3;
+  --color-gray-200: #e4e4e4;
+  --color-gray-300: #c8c8c8;
+  --color-gray-400: #888888;
+  --color-gray-500: #737373;
+  --color-gray-600: #555653;
+  --color-gray-700: #464646;
+  --color-gray-800: #1c1c1c;
+  --color-gray-900: #171918;
+  --color-gray-950: #121212;
+
+  /* Status (design: #11B01E / #009933 success, #E65D48 / #A22714 / #F7EDED danger) */
+  --color-success-50: #e7f7e9;
+  --color-success-500: #11b01e;
+  --color-success-700: #067a1a;
+  --color-danger-50: #f7eded;
+  --color-danger-500: #e65d48;
+  --color-danger-700: #a22714;
+  --color-warning-50: #fff4e5;
+  --color-warning-500: #f79009;
+  --color-warning-700: #b54708;
+
+  /* Surfaces */
+  --color-surface: #ffffff;
+  --color-surface-subtle: #f9f9f9;
+  --color-surface-tint: #fbfdff;
+  --color-surface-dark: #0b0c0b;
+  --color-overlay: rgb(0 0 0 / 0.5);
+
+  /* Radii (design: 12 inputs/buttons, 20 cards, 24 modals, 32 panels, 4 chips) */
+  --radius-*: initial;
+  --radius-xs: 0.125rem;
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.25rem;
+  --radius-3xl: 1.5rem;
+  --radius-4xl: 2rem;
+  --radius-full: 9999px;
+
+  /* Shadows (design filters: 1px/1 blur at 5%, 8px+20px at 10%) */
+  --shadow-*: initial;
+  --shadow-xs: 0 1px 2px 0 rgb(16 24 40 / 0.05);
+  --shadow-sm: 0 1px 3px 0 rgb(16 24 40 / 0.1), 0 1px 2px -1px rgb(16 24 40 / 0.06);
+  --shadow-md: 0 4px 8px -2px rgb(16 24 40 / 0.1), 0 2px 4px -2px rgb(16 24 40 / 0.06);
+  --shadow-lg: 0 12px 16px -4px rgb(16 24 40 / 0.08), 0 4px 6px -2px rgb(16 24 40 / 0.03);
+  --shadow-xl: 0 20px 24px -4px rgb(16 24 40 / 0.1), 0 8px 8px -4px rgb(16 24 40 / 0.04);
+
+  /* Type additions (defaults kept: xs 12, sm 14, base 16, lg 18, xl 20, 2xl 24, 3xl 30) */
+  --text-display: 3.5rem;
+  --text-display--line-height: 1.05;
+  --text-display--letter-spacing: -0.02em;
+  --text-display-sm: 2.5rem;
+  --text-display-sm--line-height: 1.1;
+  --text-display-sm--letter-spacing: -0.02em;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+  }
+  body {
+    @apply bg-surface-subtle font-sans text-gray-900 antialiased;
+  }
+  ::placeholder {
+    @apply text-gray-500;
+  }
+}
+
+/* Shared focus treatment: visible ring, never removed. */
+@utility focus-ring {
+  @apply outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600;
 }
