@@ -67,7 +67,7 @@ export function AuthLayout({
               >
                 <CloseIcon />
               </Link>
-              <LogoMark size={40} className="mx-auto" />
+              <LogoMark size={40} tone="dark" className="mx-auto" />
               <h1 id="auth-title" className="mt-5 text-2xl font-semibold text-gray-900">
                 {title}
               </h1>

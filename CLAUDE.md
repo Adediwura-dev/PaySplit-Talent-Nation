@@ -277,8 +277,9 @@ if a frame arrives in `docs/design/`, named by screen):
     `LandingHero` (bottom sheet below `sm`), `CodeInput` is the six-box code field, `WelcomeModal`
     and the KYC "Identity Approved" modal share `CelebrationMark` via `Modal`'s hero
     `illustration` slot. Deviations: the sign-up frame's "Email or phone number" is "Email
-    address" (the signup contract takes email only); buttons use the AA `primary` blue; the
-    frame's black logo mark is the brand mark.
+    address" (the signup contract takes email only); buttons use the AA `primary` blue. The auth
+    card uses the black logo mark (`LogoMark tone="dark"`, user decision 2026-12-11); every other
+    frame keeps the brand-blue mark.
   - `docs/design/kyc/`: 5 KYC wizard frames (Profile Basics, Nigeria / International identity, Liveness)
     and `identity-approved-modal.png` (received 2026-12-11): starburst backdrop, large check in a
     dark-to-blue circle, centred "Identity Approved" + the API `detail` copy, full-width "Continue to

@@ -223,7 +223,12 @@ export function MenuIcon(props: IconProps) {
 }
 
 /** Paysplit logo mark. Approximation of the Figma mark; Needs Figma check. */
-export function LogoMark({ size = 28, ...props }: IconProps) {
+export interface LogoMarkProps extends IconProps {
+  /** `dark` is the black mark the auth-modal frames use; everywhere else keeps the brand blue. */
+  tone?: 'brand' | 'dark'
+}
+
+export function LogoMark({ size = 28, tone = 'brand', ...props }: LogoMarkProps) {
   return (
     <svg
       width={size}
@@ -233,7 +238,7 @@ export function LogoMark({ size = 28, ...props }: IconProps) {
       focusable="false"
       {...props}
     >
-      <circle cx="14" cy="14" r="14" fill="#33a7f5" />
+      <circle cx="14" cy="14" r="14" fill={tone === 'dark' ? '#000000' : '#33a7f5'} />
       <path d="M8 20 20 8" stroke="#ffffff" strokeWidth="3" strokeLinecap="round" />
       <path d="M11.5 8.5h5v3h-5z" fill="#0f324a" opacity="0.35" />
     </svg>
