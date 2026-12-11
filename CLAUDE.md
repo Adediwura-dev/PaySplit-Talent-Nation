@@ -138,11 +138,23 @@ rendered by `App` in dev until the router lands in Phase 2 (excluded from the pr
   - `docs/design/dashboard/`: `dashboard.png` populated dashboard (2x, 1440 logical), `dashboard-2.png`
     empty new-user dashboard with the "Complete Onboarding" banner and empty states, `dashboard-1.png`
     the same blurred (modal backdrop). SVG sources for the first two.
+  - `docs/design/transactions/`: `transactions` list page (Reference, Destination, Category,
+    Date | time, Status, Amount; All / Wallet / Beneficiary tabs; search; pagination; "Export
+    Statement CSV"). `receipt` is only the dimmed backdrop; the receipt modal itself is missing.
+  - `docs/design/destinations/`: `destinations` wallets tab (cards with target progress + "All
+    Wallet Activity" Money in / Money out), `destinations-1` wallet detail (balance, allocated,
+    moved back, goal, linked rule, history All / Allocated / Moved, Edit Wallet, Move),
+    `destinations-2` beneficiary tab (All / Active / Paused, masked account, view / edit / delete),
+    `destinations-3` beneficiary detail (full account number + copy, linked rule, transfer history
+    with per-row receipt download). `create-new-wallet` and `destinations-4` are dimmed backdrops
+    only; the Create Wallet, Add Beneficiary, Edit Wallet and Move modals are missing (reuse the
+    onboarding-modal step forms for create / add).
   - Nav label differs between frames: KYC frames say "My Wallet", dashboard frames say "Destination"
     (wallets + beneficiaries). Use "Destination" (newer frames) unless the user says otherwise.
   - Balance has a show/hide eye toggle; account number is masked to its last 4 digits.
-    Still missing: sign-in / sign-up, "Identity Approved" modal, split-rules
-    page, wallets, beneficiaries, transactions, settings, notifications, and any mobile frames.
+    Still missing: sign-in / sign-up, "Identity Approved" modal, receipt modal, Create Wallet /
+    Add Beneficiary / Edit Wallet / Move modals, split-rules page, settings, notifications, and any
+    mobile frames.
 - Figma SVG exports outline all text, so font family/size must be measured from the render.
   To rasterise an SVG frame: headless Edge, `--window-size=1440,951 --screenshot=out.png file:///...svg`.
 - Most 2xx responses in the contract have no response schema (only a description). Verify the
