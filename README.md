@@ -31,9 +31,26 @@ areas where it meets the rules. Ratios against white:
 
 ### Sessions
 
-The API issues one bearer access token and no refresh token. The token lives in Redux memory
-only, never in localStorage or cookies, so a page reload requires signing in again. Any 401
-clears all client state and returns to sign-in.
+The API issues one bearer access token (24h, or 30 days with "Remember for 30 days") and no
+refresh token or cookie. The token is kept in `sessionStorage` by default (survives reloads,
+dies with the tab) and in `localStorage` only when the user opts in to being remembered. Any
+401 clears all client state and returns to sign-in. See `CLAUDE.md` for the full trade-off.
+
+### Split rules: two calculations
+
+The API verifies rules against the **expected salary** (the "Planned split" card, from
+`GET /split-rules/summary`), but a run splits the **salary-account balance at the start of the
+run**: rules execute by priority, a percentage is taken from that base with fractional kobo
+rounded down, a rule that no longer fits is skipped whole and later rules still run. The
+"If split now" card and the Run Now confirmation reproduce this in `src/lib/split.ts` from
+runs recorded on the sandbox (`docs/api-notes.md`), and are labelled as estimates.
+
+### Not observed in the sandbox
+
+These behaviours could not be triggered on the sandbox and are handled defensively with mocked
+tests only: a split run that stays `processing` while beneficiary transfers settle, 409
+`SALARY_ACCOUNT_NOT_ACTIVE` on Run Now, 422 `DESTINATION_NOT_FOUND` on create, and the
+`linkedRule` shape on a wallet or beneficiary detail while a rule is attached.
 
 ## Scripts
 

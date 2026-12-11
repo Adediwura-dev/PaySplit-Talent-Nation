@@ -185,7 +185,7 @@ Path alias: `@/` -> `src/`.
 | Sign up / sign in (+ forgot password)     | done (Phase 2; re-matched to the modal frames 2026-12-11) |
 | KYC verification flow                     | done (Phase 3)                                            |
 | Dashboard                                 | done (Phase 4; setup modal steps 1–3)                     |
-| Split-rule builder (+ money tests)        | not started                                               |
+| Split-rule builder (+ money tests)        | done (Phase 6)                                            |
 | Beneficiaries and wallets                 | done (Phase 5)                                            |
 | Transactions, detail, receipts/statements | not started                                               |
 | Settings and notifications                | not started                                               |
@@ -199,7 +199,9 @@ recent activity, wallets panel, sandbox simulate-credit modal, "Configure your S
 modal with the Income step live): done. Phase 5 (Destinations: wallet cards + activity table,
 beneficiary table, wallet / beneficiary detail pages, Create / Edit Wallet, Add / Edit
 Beneficiary, Move and Delete modals, setup modal steps 2–3 wired to the real forms): done.
-Landing page at "/" (added 2026-12-11): done. Other routes render `PlaceholderPage` until
+Phase 6 (Split Rules: planned-split summary card, "If split now" estimate, rules table with
+pause / edit / delete, Create / Edit Split Rule modal, Run Now confirmation + result, setup modal
+step 4): done. Landing page at "/" (added 2026-12-11): done. Other routes render `PlaceholderPage` until
 their phase. The Phase 1 dev gallery was removed when the router landed.
 
 Phase 2 notes: `src/api/client.ts` exposes `configureClient({ getToken, onUnauthorized })` which
@@ -232,6 +234,24 @@ when a bank is chosen and the 10th digit is typed; lists show `maskedAccountNumb
 Destinations keeps the active tab in `?tab=beneficiaries`. Test setup rejects any unmocked API
 request (`src/test/setup.ts`): a late real 401 once reset the next test's store.
 
+Phase 6 notes: `rulesSlice` holds the paginated list (+ query), the summary, the salary account
+and `destinations` (all rules + wallets + beneficiaries in one `Resource`, used by the form to
+hide destinations that already have a rule, to disable used priorities and by the run preview).
+`createRule` applies the `onboarding` returned by the API, so the dashboard checklist advances
+without a refetch; `runSplitNow` refetches rules, summary, balance and the dashboard panels.
+Labels (user decision): "Planned split (based on your expected salary)" for API numbers,
+"If split now (based on your current balance)" + an "Estimate" badge for the client preview;
+percentages read "of your expected salary" in the plan and "of the amount being split" in the
+preview, never "of what is left". `RuleForm` blocks over-allocation client-side ("This rule would
+exceed your salary by ₦X", via `allocationRoom`) and only warns when the rule fits the salary but
+not today's balance; it maps 422 `ALLOCATION_EXCEEDS_SALARY` (using `details.unallocatedAmount`),
+409 `DESTINATION_HAS_RULE`, 422 `DESTINATION_NOT_FOUND` / `INVALID_RULE_VALUE` onto fields. New
+rules default to the lowest free priority (`nextFreePriority`); used priorities are disabled in
+the select, so duplicates cannot be created from the UI. Reordering was not added (PATCH priority
+is possible, but a multi-PATCH reorder has no atomic API). The Run Now confirm button is disabled
+while the request is in flight; `runMessages.ts` holds the 409 / 422 copy. Vitest's default
+timeout is 15 s (`vite.config.ts`) because form-flow tests share jsdom workers.
+
 Landing notes: "/" is `HomeRoute` (`src/features/auth/components/guards.tsx`): visitors get the
 lazy `LandingPage`; a restored session shows a spinner until `GET /auth/me` confirms it
 (`auth.sessionCheck`), then redirects to the dashboard; a 401 clears the session and the landing
@@ -256,7 +276,10 @@ if a frame arrives in `docs/design/`, named by screen):
   footer) and the CSS/SVG laptop mockup standing in for the MacBook render
 - Dashboard: receipt-less "Export" button (links to Transactions until Phase 7), account-details
   modal, notification carousel, setup modal steps 2–4 (placeholders), simulate-credit modal
-- Edit Rule modal (reuse Create Split Rule), Notifications page
+- Split Rules: Edit Split Rule modal (reuses the Create Split Rule frame), "Run split now"
+  button + confirmation / result modal, the "If split now" estimate card, the rules empty state,
+  the delete confirm, the "Priority N" sub-line and "Paused" badge in the table
+- Notifications page
 - All mobile layouts (360 / 768 / 1280 derived from the desktop frames): bottom tab pill, bottom-sheet
   modals, stacked dashboard cards, horizontally scrolling chart and tables
 
@@ -340,7 +363,7 @@ if a frame arrives in `docs/design/`, named by screen):
     (wallets + beneficiaries). Use "Destination" (newer frames) unless the user says otherwise.
   - Balance has a show/hide eye toggle; account number is masked to its last 4 digits.
     Still missing: forgot / reset password, set-password step, Edit Wallet / Edit Beneficiary /
-    Move modals, Edit Rule modal, notifications page, and any mobile frames.
+    Move modals, Edit Rule modal, Run Now modal, notifications page, and any mobile frames.
 - Figma SVG exports outline all text, so font family/size must be measured from the render.
   To rasterise an SVG frame: headless Edge, `--window-size=1440,951 --screenshot=out.png file:///...svg`.
 - Most 2xx responses in the contract have no response schema (only a description). Verify the
