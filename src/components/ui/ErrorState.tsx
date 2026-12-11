@@ -6,7 +6,7 @@ export interface ErrorStateProps {
   title?: string | undefined
   message?: string | undefined
   /** Shows an offline icon and copy. */
-  offline?: boolean
+  offline?: boolean | undefined
   onRetry?: () => void
   retrying?: boolean
   className?: string
