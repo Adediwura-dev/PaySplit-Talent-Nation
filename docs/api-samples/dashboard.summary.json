@@ -1,0 +1,69 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/dashboard/summary"
+  },
+  "status": 200,
+  "response": {
+    "firstName": "Ada",
+    "tier": 1,
+    "salaryAccount": {
+      "status": "not_issued",
+      "accountNumber": null,
+      "maskedAccountNumber": null,
+      "bankName": null,
+      "accounts": [],
+      "actionRequired": null,
+      "balance": 0,
+      "currency": "NGN",
+      "accountName": "Ada Okafor"
+    },
+    "income": null,
+    "splitAllocation": {
+      "amount": 0,
+      "activeRules": 0,
+      "percentOfSalary": 0
+    },
+    "wallets": {
+      "total": 0,
+      "activeCount": 0,
+      "withTargetCount": 0
+    },
+    "nextSplitRun": {
+      "date": null,
+      "fundStatus": "unavailable"
+    },
+    "partition": {
+      "baselineSalary": null,
+      "toWallets": 0,
+      "toBeneficiaries": 0,
+      "remaining": 0,
+      "remainingPercent": 0
+    },
+    "unreadNotifications": 0,
+    "onboarding": {
+      "emailVerified": true,
+      "passwordSet": true,
+      "profileCompleted": false,
+      "kycStatus": "not_started",
+      "kyc": {
+        "identityStatus": "not_started",
+        "livenessStatus": "not_started"
+      },
+      "setupChecklist": {
+        "salaryDateSet": false,
+        "hasWallet": false,
+        "hasBeneficiary": false,
+        "hasSplitRule": false,
+        "completed": false
+      },
+      "progress": {
+        "signupCompleted": true,
+        "kycCompleted": false,
+        "setupCompleted": false,
+        "percent": 34
+      },
+      "nextStep": "kyc"
+    }
+  }
+}

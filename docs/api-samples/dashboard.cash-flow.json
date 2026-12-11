@@ -1,0 +1,88 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/dashboard/cash-flow"
+  },
+  "status": 200,
+  "response": {
+    "from": "2026-04-01",
+    "to": "2026-12-11",
+    "granularity": "month",
+    "buckets": [
+      {
+        "period": "2026-04",
+        "inflow": 0,
+        "toWallets": 0,
+        "toBeneficiaries": 0,
+        "movedBack": 0
+      },
+      {
+        "period": "2026-05",
+        "inflow": 0,
+        "toWallets": 0,
+        "toBeneficiaries": 0,
+        "movedBack": 0
+      },
+      {
+        "period": "2026-06",
+        "inflow": 0,
+        "toWallets": 0,
+        "toBeneficiaries": 0,
+        "movedBack": 0
+      },
+      {
+        "period": "2026-07",
+        "inflow": 0,
+        "toWallets": 0,
+        "toBeneficiaries": 0,
+        "movedBack": 0
+      },
+      {
+        "period": "2026-08",
+        "inflow": 0,
+        "toWallets": 0,
+        "toBeneficiaries": 0,
+        "movedBack": 0
+      },
+      {
+        "period": "2026-09",
+        "inflow": 0,
+        "toWallets": 0,
+        "toBeneficiaries": 0,
+        "movedBack": 0
+      },
+      {
+        "period": "2026-10",
+        "inflow": 0,
+        "toWallets": 0,
+        "toBeneficiaries": 0,
+        "movedBack": 0
+      },
+      {
+        "period": "2026-11",
+        "inflow": 0,
+        "toWallets": 0,
+        "toBeneficiaries": 0,
+        "movedBack": 0
+      },
+      {
+        "period": "2026-12",
+        "inflow": 0,
+        "toWallets": 0,
+        "toBeneficiaries": 0,
+        "movedBack": 0
+      }
+    ],
+    "totals": {
+      "inflow": 0,
+      "toWallets": 0,
+      "toBeneficiaries": 0,
+      "movedBack": 0
+    },
+    "monthOverMonth": {
+      "current": 0,
+      "previous": 0,
+      "changePercent": null
+    }
+  }
+}

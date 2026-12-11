@@ -1,0 +1,17 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/auth/signup",
+    "body": {
+      "firstName": "Ada",
+      "lastName": "Okafor",
+      "email": "user@example.com"
+    }
+  },
+  "status": 409,
+  "response": {
+    "message": "An account with this email already exists. Please log in.",
+    "error": "Conflict",
+    "statusCode": 409
+  }
+}

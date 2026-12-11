@@ -1,0 +1,18 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/salary-account"
+  },
+  "status": 200,
+  "response": {
+    "status": "not_issued",
+    "accountNumber": null,
+    "maskedAccountNumber": null,
+    "bankName": null,
+    "accounts": [],
+    "actionRequired": null,
+    "balance": 0,
+    "currency": "NGN",
+    "accountName": "Ada Okafor"
+  }
+}

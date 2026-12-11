@@ -1,0 +1,13 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/wallets/{id}"
+  },
+  "status": 404,
+  "response": {
+    "statusCode": 404,
+    "error": "Not Found",
+    "code": "WALLET_NOT_FOUND",
+    "message": "Wallet not found."
+  }
+}

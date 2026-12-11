@@ -1,0 +1,33 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/setup/progress"
+  },
+  "status": 200,
+  "response": {
+    "onboarding": {
+      "emailVerified": true,
+      "passwordSet": true,
+      "profileCompleted": false,
+      "kycStatus": "not_started",
+      "kyc": {
+        "identityStatus": "not_started",
+        "livenessStatus": "not_started"
+      },
+      "setupChecklist": {
+        "salaryDateSet": false,
+        "hasWallet": false,
+        "hasBeneficiary": false,
+        "hasSplitRule": false,
+        "completed": false
+      },
+      "progress": {
+        "signupCompleted": true,
+        "kycCompleted": false,
+        "setupCompleted": false,
+        "percent": 34
+      },
+      "nextStep": "kyc"
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/auth/me"
+  },
+  "status": 401,
+  "response": {
+    "message": "Missing or invalid Authorization header",
+    "error": "Unauthorized",
+    "statusCode": 401
+  }
+}

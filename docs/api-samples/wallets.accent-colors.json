@@ -1,0 +1,41 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/wallets/accent-colors"
+  },
+  "status": 200,
+  "response": [
+    {
+      "key": "green",
+      "hex": "#22A447"
+    },
+    {
+      "key": "orange",
+      "hex": "#F5582A"
+    },
+    {
+      "key": "purple",
+      "hex": "#8B3DF5"
+    },
+    {
+      "key": "blue",
+      "hex": "#4BA3F2"
+    },
+    {
+      "key": "red",
+      "hex": "#E5484D"
+    },
+    {
+      "key": "yellow",
+      "hex": "#F5B82A"
+    },
+    {
+      "key": "teal",
+      "hex": "#14B8A6"
+    },
+    {
+      "key": "pink",
+      "hex": "#EC4899"
+    }
+  ]
+}

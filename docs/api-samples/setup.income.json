@@ -1,0 +1,10 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/setup/income"
+  },
+  "status": 200,
+  "response": {
+    "income": null
+  }
+}

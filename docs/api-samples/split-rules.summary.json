@@ -1,0 +1,19 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/split-rules/summary"
+  },
+  "status": 200,
+  "response": {
+    "baselineSalary": null,
+    "totalAllocated": 0,
+    "allocatedPercent": 0,
+    "remainder": 0,
+    "remainderPercent": 0,
+    "overAllocated": false,
+    "activeRules": 0,
+    "toWallets": 0,
+    "toBeneficiaries": 0,
+    "segments": []
+  }
+}

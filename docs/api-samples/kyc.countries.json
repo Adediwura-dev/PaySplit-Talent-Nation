@@ -6,9 +6,9 @@
   "status": 200,
   "response": [
     {
-      "code": "<redacted>",
+      "code": "NG",
       "name": "Nigeria",
-      "dialCode": "<redacted>",
+      "dialCode": "+234",
       "currency": "NGN",
       "region": "nigeria",
       "methods": [
@@ -17,9 +17,9 @@
       ]
     },
     {
-      "code": "<redacted>",
+      "code": "GH",
       "name": "Ghana",
-      "dialCode": "<redacted>",
+      "dialCode": "+233",
       "currency": "GHS",
       "region": "international",
       "methods": [
@@ -28,9 +28,9 @@
       ]
     },
     {
-      "code": "<redacted>",
+      "code": "KE",
       "name": "Kenya",
-      "dialCode": "<redacted>",
+      "dialCode": "+254",
       "currency": "KES",
       "region": "international",
       "methods": [
@@ -39,9 +39,9 @@
       ]
     },
     {
-      "code": "<redacted>",
+      "code": "ZA",
       "name": "South Africa",
-      "dialCode": "<redacted>",
+      "dialCode": "+27",
       "currency": "ZAR",
       "region": "international",
       "methods": [
@@ -50,9 +50,9 @@
       ]
     },
     {
-      "code": "<redacted>",
+      "code": "GB",
       "name": "United Kingdom",
-      "dialCode": "<redacted>",
+      "dialCode": "+44",
       "currency": "GBP",
       "region": "international",
       "methods": [
@@ -61,9 +61,9 @@
       ]
     },
     {
-      "code": "<redacted>",
+      "code": "US",
       "name": "United States",
-      "dialCode": "<redacted>",
+      "dialCode": "+1",
       "currency": "USD",
       "region": "international",
       "methods": [
