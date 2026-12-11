@@ -1,0 +1,64 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/kyc/liveness",
+    "contentType": "multipart/form-data",
+    "fields": [
+      "selfie"
+    ]
+  },
+  "status": 200,
+  "response": {
+    "message": "Identity approved",
+    "detail": "Your BVN and liveness check have been authenticated by the provider.",
+    "kycStatus": "approved",
+    "currentStep": "completed",
+    "steps": {
+      "profile": {
+        "completed": true,
+        "countryCode": "NG",
+        "phoneNumber": "+2348000000000",
+        "currencyCode": "NGN"
+      },
+      "identity": {
+        "status": "passed",
+        "region": "nigeria",
+        "method": "bvn",
+        "maskedIdNumber": "*******2222",
+        "failureReason": null,
+        "attemptsRemaining": 2,
+        "retryAvailableAt": null
+      },
+      "liveness": {
+        "status": "passed",
+        "failureReason": null,
+        "attemptsRemaining": 4,
+        "retryAvailableAt": null
+      }
+    },
+    "onboarding": {
+      "emailVerified": true,
+      "passwordSet": true,
+      "profileCompleted": true,
+      "kycStatus": "approved",
+      "kyc": {
+        "identityStatus": "passed",
+        "livenessStatus": "passed"
+      },
+      "setupChecklist": {
+        "salaryDateSet": false,
+        "hasWallet": false,
+        "hasBeneficiary": false,
+        "hasSplitRule": false,
+        "completed": false
+      },
+      "progress": {
+        "signupCompleted": true,
+        "kycCompleted": true,
+        "setupCompleted": false,
+        "percent": 67
+      },
+      "nextStep": "setup"
+    }
+  }
+}

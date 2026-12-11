@@ -8,18 +8,18 @@
     "user": {
       "id": "00000000-0000-4000-8000-000000000001",
       "createdAt": "2026-12-11T07:12:19.624Z",
-      "updatedAt": "2026-12-11T07:14:24.707Z",
+      "updatedAt": "2026-12-11T08:41:04.367Z",
       "deletedAt": null,
       "email": "user@example.com",
       "firstName": "Ada",
       "lastName": "Okafor",
-      "phoneNumber": null,
-      "countryCode": null,
-      "currencyCode": null,
+      "phoneNumber": "+2348030000000",
+      "countryCode": "<redacted>",
+      "currencyCode": "<redacted>",
       "profileImageUrl": null,
       "isEmailVerified": true,
       "passwordSetAt": "<redacted>",
-      "kycStatus": "not_started",
+      "kycStatus": "approved",
       "isActive": true,
       "roleId": "00000000-0000-4000-8000-000000000002",
       "lastLoginAt": "2026-12-11T07:14:24.707Z",
@@ -29,11 +29,11 @@
     "onboarding": {
       "emailVerified": true,
       "passwordSet": true,
-      "profileCompleted": false,
-      "kycStatus": "not_started",
+      "profileCompleted": true,
+      "kycStatus": "approved",
       "kyc": {
-        "identityStatus": "not_started",
-        "livenessStatus": "not_started"
+        "identityStatus": "passed",
+        "livenessStatus": "passed"
       },
       "setupChecklist": {
         "salaryDateSet": false,
@@ -44,11 +44,11 @@
       },
       "progress": {
         "signupCompleted": true,
-        "kycCompleted": false,
+        "kycCompleted": true,
         "setupCompleted": false,
-        "percent": 34
+        "percent": 67
       },
-      "nextStep": "kyc"
+      "nextStep": "setup"
     }
   }
 }

@@ -6,13 +6,24 @@
   "status": 200,
   "response": {
     "firstName": "Ada",
-    "tier": 1,
+    "tier": 2,
     "salaryAccount": {
-      "status": "not_issued",
-      "accountNumber": null,
-      "maskedAccountNumber": null,
-      "bankName": null,
-      "accounts": [],
+      "status": "active",
+      "accountNumber": "0123456789",
+      "maskedAccountNumber": "*****1234",
+      "bankName": "Wema bank",
+      "accounts": [
+        {
+          "bankName": "Wema bank",
+          "accountNumber": "0123456789",
+          "accountName": "Ada"
+        },
+        {
+          "bankName": "Sterling bank",
+          "accountNumber": "0123456789",
+          "accountName": "Ada"
+        }
+      ],
       "actionRequired": null,
       "balance": 0,
       "currency": "NGN",
@@ -40,15 +51,15 @@
       "remaining": 0,
       "remainingPercent": 0
     },
-    "unreadNotifications": 0,
+    "unreadNotifications": 2,
     "onboarding": {
       "emailVerified": true,
       "passwordSet": true,
-      "profileCompleted": false,
-      "kycStatus": "not_started",
+      "profileCompleted": true,
+      "kycStatus": "approved",
       "kyc": {
-        "identityStatus": "not_started",
-        "livenessStatus": "not_started"
+        "identityStatus": "passed",
+        "livenessStatus": "passed"
       },
       "setupChecklist": {
         "salaryDateSet": false,
@@ -59,11 +70,11 @@
       },
       "progress": {
         "signupCompleted": true,
-        "kycCompleted": false,
+        "kycCompleted": true,
         "setupCompleted": false,
-        "percent": 34
+        "percent": 67
       },
-      "nextStep": "kyc"
+      "nextStep": "setup"
     }
   }
 }

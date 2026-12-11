@@ -1,0 +1,62 @@
+{
+  "request": {
+    "method": "PUT",
+    "path": "/api/v1/kyc/profile",
+    "body": {
+      "countryCode": "<redacted>",
+      "phoneNumber": "+2348030000000"
+    }
+  },
+  "status": 200,
+  "response": {
+    "kycStatus": "not_started",
+    "currentStep": "identity",
+    "steps": {
+      "profile": {
+        "completed": true,
+        "countryCode": "<redacted>",
+        "phoneNumber": "+2348030000000",
+        "currencyCode": "<redacted>"
+      },
+      "identity": {
+        "status": "not_started",
+        "region": null,
+        "method": null,
+        "maskedIdNumber": null,
+        "failureReason": null,
+        "attemptsRemaining": 3,
+        "retryAvailableAt": null
+      },
+      "liveness": {
+        "status": "not_started",
+        "failureReason": null,
+        "attemptsRemaining": 5,
+        "retryAvailableAt": null
+      }
+    },
+    "onboarding": {
+      "emailVerified": true,
+      "passwordSet": true,
+      "profileCompleted": true,
+      "kycStatus": "not_started",
+      "kyc": {
+        "identityStatus": "not_started",
+        "livenessStatus": "not_started"
+      },
+      "setupChecklist": {
+        "salaryDateSet": false,
+        "hasWallet": false,
+        "hasBeneficiary": false,
+        "hasSplitRule": false,
+        "completed": false
+      },
+      "progress": {
+        "signupCompleted": true,
+        "kycCompleted": false,
+        "setupCompleted": false,
+        "percent": 34
+      },
+      "nextStep": "kyc"
+    }
+  }
+}

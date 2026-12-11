@@ -1,0 +1,58 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/kyc/status"
+  },
+  "status": 200,
+  "response": {
+    "kycStatus": "approved",
+    "currentStep": "completed",
+    "steps": {
+      "profile": {
+        "completed": true,
+        "countryCode": "<redacted>",
+        "phoneNumber": "+2348030000000",
+        "currencyCode": "<redacted>"
+      },
+      "identity": {
+        "status": "passed",
+        "region": "nigeria",
+        "method": "bvn",
+        "maskedIdNumber": "*******2222",
+        "failureReason": null,
+        "attemptsRemaining": 2,
+        "retryAvailableAt": null
+      },
+      "liveness": {
+        "status": "passed",
+        "failureReason": null,
+        "attemptsRemaining": 4,
+        "retryAvailableAt": null
+      }
+    },
+    "onboarding": {
+      "emailVerified": true,
+      "passwordSet": true,
+      "profileCompleted": true,
+      "kycStatus": "approved",
+      "kyc": {
+        "identityStatus": "passed",
+        "livenessStatus": "passed"
+      },
+      "setupChecklist": {
+        "salaryDateSet": false,
+        "hasWallet": false,
+        "hasBeneficiary": false,
+        "hasSplitRule": false,
+        "completed": false
+      },
+      "progress": {
+        "signupCompleted": true,
+        "kycCompleted": true,
+        "setupCompleted": false,
+        "percent": 67
+      },
+      "nextStep": "setup"
+    }
+  }
+}

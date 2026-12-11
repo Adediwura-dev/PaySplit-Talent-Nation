@@ -5,11 +5,22 @@
   },
   "status": 200,
   "response": {
-    "status": "not_issued",
-    "accountNumber": null,
-    "maskedAccountNumber": null,
-    "bankName": null,
-    "accounts": [],
+    "status": "active",
+    "accountNumber": "0123456789",
+    "maskedAccountNumber": "*****1234",
+    "bankName": "Wema bank",
+    "accounts": [
+      {
+        "bankName": "Wema bank",
+        "accountNumber": "0123456789",
+        "accountName": "Ada"
+      },
+      {
+        "bankName": "Sterling bank",
+        "accountNumber": "0123456789",
+        "accountName": "Ada"
+      }
+    ],
     "actionRequired": null,
     "balance": 0,
     "currency": "NGN",
