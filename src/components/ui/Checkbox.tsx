@@ -7,7 +7,7 @@ export interface CheckboxProps extends Omit<ComponentPropsWithRef<'input'>, 'typ
   hint?: string | undefined
 }
 
-/** Labelled checkbox with a 44px touch target; the label is the click area. */
+/** Labelled checkbox with a 44px touch target; the hint describes the box without naming it. */
 export function Checkbox({ id, label, hint, className, ...rest }: CheckboxProps) {
   const autoId = useId()
   const inputId = id ?? autoId
@@ -21,17 +21,19 @@ export function Checkbox({ id, label, hint, className, ...rest }: CheckboxProps)
         className="focus-ring mt-0.5 size-5 shrink-0 rounded border-gray-300 accent-primary"
         {...rest}
       />
-      <label
-        htmlFor={inputId}
-        className="touch-target -my-2 flex flex-col justify-center py-2 text-sm text-gray-900"
-      >
-        {label}
+      <div className="flex flex-col">
+        <label
+          htmlFor={inputId}
+          className="touch-target -my-2 flex items-center py-2 text-sm text-gray-900"
+        >
+          {label}
+        </label>
         {hint && (
           <span id={hintId} className="text-xs text-gray-600">
             {hint}
           </span>
         )}
-      </label>
+      </div>
     </div>
   )
 }

@@ -407,3 +407,23 @@ export function ReceiptIcon(props: IconProps) {
     </svg>
   )
 }
+
+export function StarIcon(props: IconProps) {
+  return (
+    <svg {...base(props)}>
+      <path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z" />
+    </svg>
+  )
+}
+
+export function ListChecksIcon(props: IconProps) {
+  return (
+    <svg {...base(props)}>
+      <path d="m3 7 2 2 4-4" />
+      <path d="m3 17 2 2 4-4" />
+      <path d="M13 6h8" />
+      <path d="M13 12h8" />
+      <path d="M13 18h8" />
+    </svg>
+  )
+}

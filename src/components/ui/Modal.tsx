@@ -14,6 +14,8 @@ export interface ModalProps {
   dismissible?: boolean
   /** `hero`: illustration (children) first, then the title and description centred under it. */
   layout?: 'default' | 'hero'
+  /** Hero layout only: rendered above the centred title; children then follow the title. */
+  illustration?: ReactNode
   className?: string
 }
 
@@ -33,6 +35,7 @@ export function Modal({
   size = 'md',
   dismissible = true,
   layout = 'default',
+  illustration,
   className,
 }: ModalProps) {
   const ref = useRef<HTMLDialogElement>(null)
@@ -118,13 +121,14 @@ export function Modal({
               layout === 'hero' ? 'pb-6' : 'px-6 pb-6',
             )}
           >
-            {children}
+            {layout === 'hero' ? (illustration ?? children) : children}
             {layout === 'hero' && (
               <div className="px-6 pt-5 text-center" aria-hidden="true">
                 <p className="text-2xl font-medium text-gray-900">{title}</p>
                 {description && <p className="mt-2 text-base text-gray-700">{description}</p>}
               </div>
             )}
+            {layout === 'hero' && illustration && <div className="px-6 pt-6">{children}</div>}
           </div>
           {footer && <footer className="border-t border-gray-200 px-6 py-4">{footer}</footer>}
         </div>

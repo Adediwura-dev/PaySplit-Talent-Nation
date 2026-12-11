@@ -1,29 +1,32 @@
 import { zodResolver } from '@hookform/resolvers/zod'
-import { useEffect } from 'react'
+import { useEffect, useId } from 'react'
 import { useForm } from 'react-hook-form'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { useAppDispatch, useAppSelector } from '@/app/hooks'
 import { paths } from '@/app/routes'
-import { ArrowRightIcon, Button, Input, useToast } from '@/components/ui'
+import { Button, Checkbox, Input, useToast } from '@/components/ui'
 import { applyFieldErrors } from '@/lib/formErrors'
+import { usePageMeta } from '@/lib/usePageMeta'
 import { signInSchema, type SignInForm } from '@/lib/validation'
 import { clearAuthError, login, selectAuth, startVerification } from '../authSlice'
 import { AuthLayout } from '../components/AuthLayout'
 import { PasswordInput } from '../components/PasswordInput'
 
+/** Sign in (docs/design/auth/sign-in-modal.png). */
 export function Component() {
+  usePageMeta('Sign in · PaySplit')
   const dispatch = useAppDispatch()
   const navigate = useNavigate()
   const location = useLocation()
   const { toast } = useToast()
   const { signedOutReason } = useAppSelector(selectAuth)
   const from = (location.state as { from?: string } | null)?.from
+  const formId = useId()
 
-  const form = useForm<SignInForm>({
+  const { register, handleSubmit, setError, formState } = useForm<SignInForm>({
     resolver: zodResolver(signInSchema),
     defaultValues: { email: '', password: '', rememberMe: false },
   })
-  const { register, handleSubmit, setError, formState } = form
 
   useEffect(() => {
     return () => {
@@ -56,16 +59,21 @@ export function Component() {
 
   return (
     <AuthLayout
-      title="Welcome back"
-      description="Sign in to manage your salary partitions."
+      title="Welcome back!"
+      description="Please enter your details, to log in to your account"
+      actions={
+        <Button type="submit" form={formId} size="lg" fullWidth loading={formState.isSubmitting}>
+          Confirm
+        </Button>
+      }
       footer={
         <>
-          New to Paysplit?{' '}
+          Don&apos;t have an account?{' '}
           <Link
             to={paths.signUp}
-            className="focus-ring rounded font-medium text-primary hover:underline"
+            className="focus-ring rounded font-medium text-primary underline hover:no-underline"
           >
-            Create an account
+            Create One
           </Link>
         </>
       }
@@ -80,52 +88,35 @@ export function Component() {
             : 'Your session expired. Please sign in again.'}
         </p>
       )}
-      <form onSubmit={handleSubmit(onSubmit)} noValidate className="grid gap-5">
+      <form id={formId} onSubmit={handleSubmit(onSubmit)} noValidate className="grid gap-5">
         <Input
-          label="Email address"
+          label="Email"
           type="email"
           autoComplete="email"
-          placeholder="you@example.com"
+          placeholder="Enter your email"
           error={formState.errors.email?.message}
           {...register('email')}
         />
         <PasswordInput
           label="Password"
           autoComplete="current-password"
+          placeholder="Enter your password"
           error={formState.errors.password?.message}
           {...register('password')}
         />
         <div className="flex items-start justify-between gap-4">
-          <div>
-            <label className="flex items-center gap-2 text-sm whitespace-nowrap text-gray-700">
-              <input
-                type="checkbox"
-                className="size-4 accent-primary"
-                aria-describedby="remember-hint"
-                {...register('rememberMe')}
-              />
-              Remember me
-            </label>
-            <p id="remember-hint" className="mt-1 text-xs text-gray-600">
-              Don&apos;t use on shared devices.
-            </p>
-          </div>
+          <Checkbox
+            label="Remember for 30 days"
+            hint="Don't use on shared devices."
+            {...register('rememberMe')}
+          />
           <Link
             to={paths.forgotPassword}
-            className="focus-ring rounded text-sm font-medium text-primary hover:underline"
+            className="focus-ring touch-target inline-flex items-center rounded text-sm font-medium whitespace-nowrap text-primary hover:underline"
           >
-            Forgot password?
+            Forgot password
           </Link>
         </div>
-        <Button
-          type="submit"
-          size="lg"
-          fullWidth
-          loading={formState.isSubmitting}
-          trailingIcon={<ArrowRightIcon size={18} />}
-        >
-          Login
-        </Button>
       </form>
     </AuthLayout>
   )

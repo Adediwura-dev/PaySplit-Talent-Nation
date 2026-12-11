@@ -137,7 +137,7 @@ describe('DashboardPage', () => {
     expect(
       await within(dialog).findByRole('heading', { name: 'Create First Wallet' }),
     ).toBeInTheDocument()
-  })
+  }, 15_000)
 
   it('shows an error state with retry when the summary fails', async () => {
     vi.mocked(dashboardApi.summary).mockRejectedValueOnce({

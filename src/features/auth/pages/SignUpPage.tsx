@@ -1,11 +1,12 @@
 import { zodResolver } from '@hookform/resolvers/zod'
-import { useState } from 'react'
-import { useForm } from 'react-hook-form'
+import { useId, useState } from 'react'
+import { Controller, useForm } from 'react-hook-form'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { useAppDispatch, useAppSelector } from '@/app/hooks'
 import { paths } from '@/app/routes'
-import { ArrowRightIcon, Button, Input, Modal, useToast } from '@/components/ui'
+import { Button, CodeInput, Input, useToast } from '@/components/ui'
 import { applyFieldErrors } from '@/lib/formErrors'
+import { usePageMeta } from '@/lib/usePageMeta'
 import {
   createPasswordSchema,
   signUpDetailsSchema,
@@ -18,15 +19,22 @@ import { resendCode, selectAuth, setPassword, signup, verifyEmail, welcomeSeen }
 import { AuthLayout } from '../components/AuthLayout'
 import { PasswordInput } from '../components/PasswordInput'
 import { ResendCodeButton } from '../components/ResendCodeButton'
+import { WelcomeModal } from '../components/WelcomeModal'
 
 type Step = 'details' | 'verify' | 'password'
 
+/**
+ * Sign up in three steps: details (docs/design/auth/sign-up-modal.png), code
+ * (verify-code-modal.png) and password (no frame; same card), then the Welcome modal.
+ */
 export function Component() {
+  usePageMeta('Create an account · PaySplit')
   const dispatch = useAppDispatch()
   const navigate = useNavigate()
   const location = useLocation()
   const { toast } = useToast()
   const auth = useAppSelector(selectAuth)
+  const formId = useId()
 
   const requestedStep = (location.state as { step?: Step } | null)?.step
   const [step, setStep] = useState<Step>(() =>
@@ -130,71 +138,78 @@ export function Component() {
     navigate(destination, { replace: true })
   }
 
-  const stepTitles: Record<Step, { title: string; description: string }> = {
+  const copy: Record<Step, { title: string; description: string; action: string }> = {
     details: {
-      title: 'Create your account',
-      description: 'Tell us who you are. We’ll email you a verification code.',
+      title: 'Create an account',
+      description: 'Please enter your details to create an account',
+      action: 'Confirm',
     },
     verify: {
-      title: 'Verify your email',
-      description: `Enter the 6-digit code we sent to ${auth.pendingEmail ?? 'your email'}.`,
+      title: 'Please check your email',
+      description: `We've sent a code to ${auth.pendingEmail ?? 'your email'}`,
+      action: 'Verify email',
     },
     password: {
       title: 'Create a password',
       description: 'Use at least 8 characters with uppercase, lowercase, a number and a symbol.',
+      action: 'Create account',
     },
   }
+  const submitting =
+    detailsForm.formState.isSubmitting ||
+    codeForm.formState.isSubmitting ||
+    passwordForm.formState.isSubmitting
 
   return (
     <AuthLayout
-      title={stepTitles[step].title}
-      description={stepTitles[step].description}
+      title={copy[step].title}
+      description={copy[step].description}
+      actions={
+        <Button type="submit" form={formId} size="lg" fullWidth loading={submitting}>
+          {copy[step].action}
+        </Button>
+      }
       footer={
         step === 'details' ? (
           <>
             Already have an account?{' '}
             <Link
               to={paths.signIn}
-              className="focus-ring rounded font-medium text-primary hover:underline"
+              className="focus-ring rounded font-medium text-primary underline hover:no-underline"
             >
-              Login
+              Sign in
             </Link>
           </>
+        ) : step === 'verify' ? (
+          <Button variant="link" onClick={() => setStep('details')} className="text-sm">
+            Use a different email
+          </Button>
         ) : undefined
       }
     >
-      <ol
-        className="mb-6 flex items-center gap-2 text-xs text-gray-600"
-        aria-label="Sign-up progress"
-      >
-        {(['details', 'verify', 'password'] as Step[]).map((s, i) => (
-          <li
-            key={s}
-            className="flex items-center gap-2"
-            aria-current={s === step ? 'step' : undefined}
-          >
-            <span
-              className={`flex size-6 items-center justify-center rounded-full ${s === step ? 'bg-primary text-white' : 'bg-gray-100 text-gray-700'}`}
-            >
-              {i + 1}
-            </span>
-            {i < 2 && <span aria-hidden="true" className="h-px w-6 bg-gray-200" />}
-          </li>
-        ))}
-      </ol>
+      <p className="sr-only" aria-live="polite">
+        Step {step === 'details' ? 1 : step === 'verify' ? 2 : 3} of 3
+      </p>
 
       {step === 'details' && (
-        <form onSubmit={detailsForm.handleSubmit(submitDetails)} noValidate className="grid gap-5">
+        <form
+          id={formId}
+          onSubmit={detailsForm.handleSubmit(submitDetails)}
+          noValidate
+          className="grid gap-5"
+        >
           <div className="grid gap-5 sm:grid-cols-2">
             <Input
-              label="First name"
+              label="First Name"
               autoComplete="given-name"
+              placeholder="Enter your first name"
               error={detailsForm.formState.errors.firstName?.message}
               {...detailsForm.register('firstName')}
             />
             <Input
-              label="Last name"
+              label="Last Name"
               autoComplete="family-name"
+              placeholder="Enter your last name"
               error={detailsForm.formState.errors.lastName?.message}
               {...detailsForm.register('lastName')}
             />
@@ -203,60 +218,45 @@ export function Component() {
             label="Email address"
             type="email"
             autoComplete="email"
-            placeholder="you@example.com"
+            placeholder="Enter your email"
             error={detailsForm.formState.errors.email?.message}
             {...detailsForm.register('email')}
           />
-          <Button
-            type="submit"
-            size="lg"
-            fullWidth
-            loading={detailsForm.formState.isSubmitting}
-            trailingIcon={<ArrowRightIcon size={18} />}
-          >
-            Continue
-          </Button>
         </form>
       )}
 
       {step === 'verify' && (
-        <form onSubmit={codeForm.handleSubmit(submitCode)} noValidate className="grid gap-5">
-          <Input
-            label="Verification code"
-            inputMode="numeric"
-            autoComplete="one-time-code"
-            maxLength={6}
-            placeholder="184269"
-            className="tracking-[0.3em]"
-            error={codeForm.formState.errors.code?.message}
-            {...codeForm.register('code')}
+        <form
+          id={formId}
+          onSubmit={codeForm.handleSubmit(submitCode)}
+          noValidate
+          className="grid gap-5"
+        >
+          <Controller
+            control={codeForm.control}
+            name="code"
+            render={({ field, fieldState }) => (
+              <CodeInput
+                label="Verification code"
+                name={field.name}
+                value={field.value}
+                onChange={field.onChange}
+                error={fieldState.error?.message}
+                focusOnMount
+              />
+            )}
           />
           <ResendCodeButton
             cooldownSeconds={auth.resendAvailableInSeconds}
             onResend={handleResend}
             busy={resending}
           />
-          <Button
-            type="submit"
-            size="lg"
-            fullWidth
-            loading={codeForm.formState.isSubmitting}
-            trailingIcon={<ArrowRightIcon size={18} />}
-          >
-            Verify email
-          </Button>
-          <Button
-            variant="link"
-            onClick={() => setStep('details')}
-            className="justify-self-center text-sm"
-          >
-            Use a different email
-          </Button>
         </form>
       )}
 
       {step === 'password' && (
         <form
+          id={formId}
           onSubmit={passwordForm.handleSubmit(submitPassword)}
           noValidate
           className="grid gap-5"
@@ -264,53 +264,26 @@ export function Component() {
           <PasswordInput
             label="Password"
             autoComplete="new-password"
+            placeholder="Create a password"
             error={passwordForm.formState.errors.password?.message}
             {...passwordForm.register('password')}
           />
           <PasswordInput
             label="Confirm password"
             autoComplete="new-password"
+            placeholder="Repeat your password"
             error={passwordForm.formState.errors.confirmPassword?.message}
             {...passwordForm.register('confirmPassword')}
           />
-          <Button
-            type="submit"
-            size="lg"
-            fullWidth
-            loading={passwordForm.formState.isSubmitting}
-            trailingIcon={<ArrowRightIcon size={18} />}
-          >
-            Create account
-          </Button>
         </form>
       )}
 
-      <Modal
+      <WelcomeModal
         open={auth.justSignedUp}
-        onClose={() => finishWelcome(paths.dashboard)}
-        title="Welcome to PaySplit"
-        description="Your account is ready. Verify your identity to unlock salary splitting, or look around first."
-        dismissible={false}
-        size="sm"
-        footer={
-          <div className="grid gap-3 sm:grid-cols-2">
-            <Button variant="secondary" size="lg" onClick={() => finishWelcome(paths.dashboard)}>
-              Go to Dashboard
-            </Button>
-            <Button
-              size="lg"
-              onClick={() => finishWelcome(paths.kyc)}
-              trailingIcon={<ArrowRightIcon size={18} />}
-            >
-              Continue to KYC
-            </Button>
-          </div>
-        }
-      >
-        <p className="text-sm text-gray-700">
-          Verification takes a few minutes and needs a valid ID and a quick selfie.
-        </p>
-      </Modal>
+        firstName={auth.user?.firstName}
+        onDashboard={() => finishWelcome(paths.dashboard)}
+        onKyc={() => finishWelcome(paths.kyc)}
+      />
     </AuthLayout>
   )
 }

@@ -1,12 +1,13 @@
 import { zodResolver } from '@hookform/resolvers/zod'
-import { useState } from 'react'
-import { useForm } from 'react-hook-form'
+import { useId, useState } from 'react'
+import { Controller, useForm } from 'react-hook-form'
 import { Link, useNavigate } from 'react-router-dom'
 import { authApi } from '@/api/auth'
 import { normalizeError } from '@/api/errors'
 import { paths } from '@/app/routes'
-import { ArrowRightIcon, Button, Input, useToast } from '@/components/ui'
+import { Button, CodeInput, Input, useToast } from '@/components/ui'
 import { applyFieldErrors } from '@/lib/formErrors'
+import { usePageMeta } from '@/lib/usePageMeta'
 import {
   createPasswordSchema,
   forgotPasswordSchema,
@@ -23,7 +24,9 @@ type Step = 'email' | 'code' | 'password'
 
 /** Reset flow is stateless on the server side beyond the code, so it stays local to this page. */
 export function Component() {
+  usePageMeta('Reset your password · PaySplit')
   const navigate = useNavigate()
+  const formId = useId()
   const { toast } = useToast()
   const [step, setStep] = useState<Step>('email')
   const [email, setEmail] = useState('')
@@ -122,33 +125,54 @@ export function Component() {
     }
   }
 
-  const copy: Record<Step, { title: string; description: string }> = {
+  const copy: Record<Step, { title: string; description: string; action: string }> = {
     email: {
       title: 'Reset your password',
       description: 'Enter your email and we’ll send a 6-digit code.',
+      action: 'Send code',
     },
-    code: { title: 'Enter the reset code', description: `We sent a code to ${email}.` },
+    code: {
+      title: 'Please check your email',
+      description: `We've sent a code to ${email}`,
+      action: 'Verify code',
+    },
     password: {
       title: 'Choose a new password',
       description: 'Use at least 8 characters with uppercase, lowercase, a number and a symbol.',
+      action: 'Reset password',
     },
   }
+  const submitting =
+    emailForm.formState.isSubmitting ||
+    codeForm.formState.isSubmitting ||
+    passwordForm.formState.isSubmitting
 
   return (
     <AuthLayout
       title={copy[step].title}
       description={copy[step].description}
+      closeTo={paths.signIn}
+      actions={
+        <Button type="submit" form={formId} size="lg" fullWidth loading={submitting}>
+          {copy[step].action}
+        </Button>
+      }
       footer={
         <Link
           to={paths.signIn}
-          className="focus-ring rounded font-medium text-primary hover:underline"
+          className="focus-ring rounded font-medium text-primary underline hover:no-underline"
         >
-          Back to login
+          Back to sign in
         </Link>
       }
     >
       {step === 'email' && (
-        <form onSubmit={emailForm.handleSubmit(submitEmail)} noValidate className="grid gap-5">
+        <form
+          id={formId}
+          onSubmit={emailForm.handleSubmit(submitEmail)}
+          noValidate
+          className="grid gap-5"
+        >
           <Input
             label="Email address"
             type="email"
@@ -156,42 +180,35 @@ export function Component() {
             error={emailForm.formState.errors.email?.message}
             {...emailForm.register('email')}
           />
-          <Button
-            type="submit"
-            size="lg"
-            fullWidth
-            loading={emailForm.formState.isSubmitting}
-            trailingIcon={<ArrowRightIcon size={18} />}
-          >
-            Send code
-          </Button>
         </form>
       )}
       {step === 'code' && (
-        <form onSubmit={codeForm.handleSubmit(submitCode)} noValidate className="grid gap-5">
-          <Input
-            label="Reset code"
-            inputMode="numeric"
-            autoComplete="one-time-code"
-            maxLength={6}
-            className="tracking-[0.3em]"
-            error={codeForm.formState.errors.code?.message}
-            {...codeForm.register('code')}
+        <form
+          id={formId}
+          onSubmit={codeForm.handleSubmit(submitCode)}
+          noValidate
+          className="grid gap-5"
+        >
+          <Controller
+            control={codeForm.control}
+            name="code"
+            render={({ field, fieldState }) => (
+              <CodeInput
+                label="Reset code"
+                name={field.name}
+                value={field.value}
+                onChange={field.onChange}
+                error={fieldState.error?.message}
+                focusOnMount
+              />
+            )}
           />
           <ResendCodeButton cooldownSeconds={cooldown} onResend={handleResend} busy={resending} />
-          <Button
-            type="submit"
-            size="lg"
-            fullWidth
-            loading={codeForm.formState.isSubmitting}
-            trailingIcon={<ArrowRightIcon size={18} />}
-          >
-            Verify code
-          </Button>
         </form>
       )}
       {step === 'password' && (
         <form
+          id={formId}
           onSubmit={passwordForm.handleSubmit(submitPassword)}
           noValidate
           className="grid gap-5"
@@ -208,15 +225,6 @@ export function Component() {
             error={passwordForm.formState.errors.confirmPassword?.message}
             {...passwordForm.register('confirmPassword')}
           />
-          <Button
-            type="submit"
-            size="lg"
-            fullWidth
-            loading={passwordForm.formState.isSubmitting}
-            trailingIcon={<ArrowRightIcon size={18} />}
-          >
-            Reset password
-          </Button>
         </form>
       )}
     </AuthLayout>

@@ -18,8 +18,8 @@ describe('SignInPage', () => {
 
   it('validates before calling the API and links errors to fields', async () => {
     renderRoutes(routes, { initialEntries: ['/sign-in'] })
-    await userEvent.click(screen.getByRole('button', { name: 'Login' }))
-    const email = screen.getByLabelText('Email address')
+    await userEvent.click(screen.getByRole('button', { name: 'Confirm' }))
+    const email = screen.getByLabelText('Email')
     expect(email).toHaveAttribute('aria-invalid', 'true')
     expect(screen.getByText('Enter your email address')).toBeInTheDocument()
     expect(screen.getByText('Enter your password')).toBeInTheDocument()
@@ -35,9 +35,9 @@ describe('SignInPage', () => {
       onboarding: { kycStatus: 'not_started' } as never,
     })
     const { router } = renderRoutes(routes, { initialEntries: ['/sign-in'] })
-    await userEvent.type(screen.getByLabelText('Email address'), 'user@example.com')
+    await userEvent.type(screen.getByLabelText('Email'), 'user@example.com')
     await userEvent.type(screen.getByLabelText('Password'), 'P@ssw0rd!')
-    await userEvent.click(screen.getByRole('button', { name: 'Login' }))
+    await userEvent.click(screen.getByRole('button', { name: 'Confirm' }))
     await waitFor(() => expect(router.state.location.pathname).toBe('/dashboard'))
     expect(authApi.login).toHaveBeenCalledWith({
       email: 'user@example.com',
@@ -55,9 +55,9 @@ describe('SignInPage', () => {
       offline: false,
     })
     renderRoutes(routes, { initialEntries: ['/sign-in'] })
-    await userEvent.type(screen.getByLabelText('Email address'), 'user@example.com')
+    await userEvent.type(screen.getByLabelText('Email'), 'user@example.com')
     await userEvent.type(screen.getByLabelText('Password'), 'wrong')
-    await userEvent.click(screen.getByRole('button', { name: 'Login' }))
+    await userEvent.click(screen.getByRole('button', { name: 'Confirm' }))
     expect(await screen.findByText('Invalid email or password')).toBeInTheDocument()
     expect(screen.getByLabelText('Password')).toHaveAttribute('aria-invalid', 'true')
   })
@@ -72,16 +72,16 @@ describe('SignInPage', () => {
       details: { resendAvailableInSeconds: 60 },
     })
     const { router, store } = renderRoutes(routes, { initialEntries: ['/sign-in'] })
-    await userEvent.type(screen.getByLabelText('Email address'), 'user@example.com')
+    await userEvent.type(screen.getByLabelText('Email'), 'user@example.com')
     await userEvent.type(screen.getByLabelText('Password'), 'P@ssw0rd!')
-    await userEvent.click(screen.getByRole('button', { name: 'Login' }))
+    await userEvent.click(screen.getByRole('button', { name: 'Confirm' }))
     await waitFor(() => expect(router.state.location.pathname).toBe('/sign-up'))
     expect(store.getState().auth.pendingEmail).toBe('user@example.com')
   })
 
   it('describes the remember-me checkbox with the shared-device warning', () => {
     renderRoutes(routes, { initialEntries: ['/sign-in'] })
-    expect(screen.getByRole('checkbox', { name: 'Remember me' })).toHaveAccessibleDescription(
+    expect(screen.getByRole('checkbox', { name: 'Remember for 30 days' })).toHaveAccessibleDescription(
       "Don't use on shared devices.",
     )
   })

@@ -178,7 +178,7 @@ Path alias: `@/` -> `src/`.
 | Screen                                    | Status                                  |
 | ----------------------------------------- | --------------------------------------- |
 | Landing page ("/")                        | done (hero from frame; rest designed)   |
-| Sign up / sign in (+ forgot password)     | done (Phase 2; modal frames received 2026-12-11, re-match pending) |
+| Sign up / sign in (+ forgot password)     | done (Phase 2; re-matched to the modal frames 2026-12-11) |
 | KYC verification flow                     | done (Phase 3)                          |
 | Dashboard                                 | done (Phase 4; setup modal steps 1–3)   |
 | Split-rule builder (+ money tests)        | not started                             |
@@ -243,8 +243,8 @@ real money helpers. Page title / meta description via `usePageMeta`.
 Screens and parts built from tokens + components with no frame (listed for the README; re-match
 if a frame arrives in `docs/design/`, named by screen):
 
-- Sign in, sign up (names + email, 6-digit code, create password), forgot / reset password
-- "Welcome to PaySplit" modal after password set, "Sign out of Paysplit?" modal
+- Sign-up "Create a password" step and the forgot / reset password flow (same auth card as
+  the framed sign-in / sign-up / verify-code screens), "Sign out of Paysplit?" modal
 - The KYC left-panel illustration (an icon stands in)
 - Create Wallet / Edit Wallet / Add Beneficiary / Edit Beneficiary / Move money / Delete confirm
   modals (the create / add forms reuse the onboarding-modal step frames; the rest follow the same
@@ -273,8 +273,12 @@ if a frame arrives in `docs/design/`, named by screen):
     `verify-code-modal.png` ("Please check your email", six code boxes, "Didn't get a code? Click to
     resend.", Verify email) and `welcome-modal.png` ("Welcome to PaySplit, <name>", starburst +
     check, Step 1 Profile & Identity Verification / Step 2 Setup Checklist cards, Go to Dashboard /
-    Continue to KYC). The auth pages still use the Phase 2 card layout; re-matching them as modals
-    over the blurred landing page is the next visual task.
+    Continue to KYC). Matched 2026-12-11: `AuthLayout` renders the card over a blurred, inert
+    `LandingHero` (bottom sheet below `sm`), `CodeInput` is the six-box code field, `WelcomeModal`
+    and the KYC "Identity Approved" modal share `CelebrationMark` via `Modal`'s hero
+    `illustration` slot. Deviations: the sign-up frame's "Email or phone number" is "Email
+    address" (the signup contract takes email only); buttons use the AA `primary` blue; the
+    frame's black logo mark is the brand mark.
   - `docs/design/kyc/`: 5 KYC wizard frames (Profile Basics, Nigeria / International identity, Liveness)
     and `identity-approved-modal.png` (received 2026-12-11): starburst backdrop, large check in a
     dark-to-blue circle, centred "Identity Approved" + the API `detail` copy, full-width "Continue to
