@@ -1,9 +1,13 @@
 import { render, screen } from '@testing-library/react'
-import App from '@/App'
+import App from './App'
 
 describe('App', () => {
-  it('renders a level-1 heading', async () => {
+  it('boots to the sign-in page for anonymous users', async () => {
+    window.history.pushState({}, '', '/')
     render(<App />)
-    expect(await screen.findByRole('heading', { level: 1 })).toBeInTheDocument()
+    expect(
+      await screen.findByRole('heading', { level: 1, name: 'Welcome back' }),
+    ).toBeInTheDocument()
+    expect(window.location.pathname).toBe('/sign-in')
   })
 })
