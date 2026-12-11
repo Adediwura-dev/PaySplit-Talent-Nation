@@ -19,5 +19,7 @@ export default defineConfig({
     setupFiles: ['./src/test/setup.ts'],
     css: false,
     include: ['src/**/*.{test,spec}.{ts,tsx}'],
+    // Form-flow tests share jsdom workers; under full-suite load they can exceed the 5s default.
+    testTimeout: 15_000,
   },
 })

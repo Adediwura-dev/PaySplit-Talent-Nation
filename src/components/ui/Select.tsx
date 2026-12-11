@@ -18,7 +18,7 @@ export interface SelectProps extends Omit<ComponentPropsWithRef<'select'>, 'size
   size?: 'md' | 'lg'
   options: SelectOption[]
   /** Rendered as a disabled first option when no value is selected. */
-  placeholder?: string
+  placeholder?: string | undefined
   wrapperClassName?: string
 }
 

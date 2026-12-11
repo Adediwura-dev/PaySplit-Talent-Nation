@@ -1,14 +1,12 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useId, useState, type ReactNode } from 'react'
 import { Controller, useForm } from 'react-hook-form'
-import { Link } from 'react-router-dom'
 import { z } from 'zod'
 import type { ApiError } from '@/api/errors'
 import type { Income } from '@/api/setup'
 import type { Onboarding } from '@/api/types'
 import { useAppDispatch, useAppSelector } from '@/app/hooks'
-import { paths } from '@/app/routes'
-import { Button, buttonClasses, CheckIcon, Input, Modal, MoneyInput, Select } from '@/components/ui'
+import { Button, CheckIcon, Input, Modal, MoneyInput, Select } from '@/components/ui'
 import { cx } from '@/lib/cx'
 import { ordinal } from '@/lib/format'
 import { applyFieldErrors } from '@/lib/formErrors'
@@ -19,6 +17,8 @@ import {
   createBeneficiary,
   selectBeneficiaryMutation,
 } from '@/features/beneficiaries/beneficiariesSlice'
+import { RuleForm } from '@/features/rules/components/RuleForm'
+import { createRule, selectRuleMutation } from '@/features/rules/rulesSlice'
 import { WalletForm } from '@/features/wallets/components/WalletForm'
 import { createWallet, selectWalletMutation } from '@/features/wallets/walletsSlice'
 import { firstIncompleteStep, steps, type SetupStep } from '../setupSteps'
@@ -49,7 +49,7 @@ export interface SetupModalProps {
 
 /**
  * "Configure your Salary Partitions" (docs/design/onboarding-modal). Steps 1–3 save income, the
- * first wallet and the first beneficiary in place; step 4 links to Split Rules until Phase 6.
+ * first wallet, the first beneficiary and the first split rule in place.
  */
 export function SetupModal({
   open,
@@ -64,6 +64,8 @@ export function SetupModal({
   const beneficiaryMutation = useAppSelector(selectBeneficiaryMutation)
   const walletFormId = useId()
   const beneficiaryFormId = useId()
+  const ruleFormId = useId()
+  const ruleMutation = useAppSelector(selectRuleMutation)
   const [step, setStep] = useState<SetupStep>(() => firstIncompleteStep(onboarding))
   const index = steps.findIndex((s) => s.key === step)
 
@@ -181,29 +183,28 @@ export function SetupModal({
         </FormStep>
       )}
       {step === 'rules' && (
-        <div className="grid gap-5">
-          <h3 className="text-lg font-medium text-gray-900">Create First Split Rule</h3>
-          <p className="text-sm text-gray-700">
-            {steps[index]?.done(onboarding)
-              ? 'Done. You can add more rules from the Split Rules page any time.'
-              : 'Rules decide how much goes where on every payday. Create one from the Split Rules page.'}
-          </p>
-          <Link
-            to={paths.splitRules}
-            className={buttonClasses({ variant: 'outline', size: 'lg' })}
-            onClick={onClose}
-          >
-            Go to split rules
-          </Link>
-          <div className="grid grid-cols-2 gap-3 border-t border-gray-200 pt-5">
-            <Button variant="secondary" size="lg" onClick={back}>
-              Go Back
-            </Button>
-            <Button size="lg" onClick={next}>
-              Finish for now
-            </Button>
-          </div>
-        </div>
+        <FormStep
+          title="Create First Split Rule"
+          done={steps[index]?.done(onboarding) ?? false}
+          doneText="Done. You can add more rules from the Split Rules page any time."
+          formId={ruleFormId}
+          saving={ruleMutation.status === 'loading'}
+          onBack={back}
+          onNext={next}
+          nextLabel="Complete Setup & Launch Dashboard"
+        >
+          <RuleForm
+            id={ruleFormId}
+            onSubmit={async (input) => {
+              const result = await dispatch(createRule(input))
+              if (createRule.fulfilled.match(result)) {
+                next()
+                return null
+              }
+              return result.payload ?? null
+            }}
+          />
+        </FormStep>
       )}
     </Modal>
   )
@@ -308,6 +309,8 @@ interface FormStepProps {
   saving: boolean
   onBack: () => void
   onNext: () => void
+  /** Label of the submit / next button (the last step says "Complete Setup & Launch Dashboard"). */
+  nextLabel?: string
   children: ReactNode
 }
 
@@ -320,6 +323,7 @@ function FormStep({
   saving,
   onBack,
   onNext,
+  nextLabel = 'Next',
   children,
 }: FormStepProps) {
   return (
@@ -332,11 +336,11 @@ function FormStep({
         </Button>
         {done ? (
           <Button size="lg" onClick={onNext}>
-            Next
+            {nextLabel}
           </Button>
         ) : (
           <Button size="lg" type="submit" form={formId} loading={saving}>
-            Next
+            {nextLabel}
           </Button>
         )}
       </div>
