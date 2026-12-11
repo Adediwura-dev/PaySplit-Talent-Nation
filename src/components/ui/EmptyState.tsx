@@ -4,7 +4,7 @@ import { InboxIcon } from './icons'
 
 export interface EmptyStateProps {
   title: string
-  description?: string
+  description?: string | undefined
   icon?: ReactNode
   action?: ReactNode
   className?: string

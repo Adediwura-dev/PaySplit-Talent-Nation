@@ -3,8 +3,8 @@ import { Button } from './Button'
 import { AlertCircleIcon, RefreshIcon, WifiOffIcon } from './icons'
 
 export interface ErrorStateProps {
-  title?: string
-  message?: string
+  title?: string | undefined
+  message?: string | undefined
   /** Shows an offline icon and copy. */
   offline?: boolean
   onRetry?: () => void
