@@ -134,6 +134,28 @@ export const setPassword = createAsyncThunk<
   }
 })
 
+/**
+ * POST /auth/password/change returns a fresh token and invalidates the old one at once
+ * (verified on the sandbox), so the new session is persisted in place: the user stays signed in
+ * here and is signed out everywhere else.
+ */
+export const changePassword = createAsyncThunk<
+  SessionPayload,
+  { currentPassword: string; newPassword: string; confirmPassword: string },
+  { rejectValue: ApiError; state: { auth: AuthState } }
+>('auth/changePassword', async (input, { getState, rejectWithValue }) => {
+  try {
+    const session = await authApi.changePassword(
+      input.currentPassword,
+      input.newPassword,
+      input.confirmPassword,
+    )
+    return persist(session, getState().auth.remember)
+  } catch (e) {
+    return rejectWithValue(normalizeError(e))
+  }
+})
+
 export const fetchMe = createAsyncThunk<
   { user: User; onboarding: Onboarding },
   void,
@@ -269,6 +291,9 @@ const authSlice = createSlice({
       })
       .addCase(fetchMe.rejected, (state) => {
         state.sessionCheck = 'failed'
+      })
+      .addCase(changePassword.fulfilled, (state, action) => {
+        applySession(state, action.payload)
       })
       .addCase(logout.fulfilled, (state) => {
         Object.assign(state, initialAuthState)

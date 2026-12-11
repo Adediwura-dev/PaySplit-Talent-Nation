@@ -81,9 +81,9 @@ describe('SignInPage', () => {
 
   it('describes the remember-me checkbox with the shared-device warning', () => {
     renderRoutes(routes, { initialEntries: ['/sign-in'] })
-    expect(screen.getByRole('checkbox', { name: 'Remember for 30 days' })).toHaveAccessibleDescription(
-      "Don't use on shared devices.",
-    )
+    expect(
+      screen.getByRole('checkbox', { name: 'Remember for 30 days' }),
+    ).toHaveAccessibleDescription("Don't use on shared devices.")
   })
 
   it('toggles password visibility with an accessible button', async () => {
