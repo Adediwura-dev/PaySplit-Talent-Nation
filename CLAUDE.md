@@ -216,7 +216,7 @@ Screens built from tokens + components without a frame; re-match when the frame 
 - Create Wallet / Add Beneficiary / Edit Wallet / Move modals (standalone)
 - Dashboard: receipt-less "Export" button (links to Transactions until Phase 7), account-details
   modal, notification carousel, setup modal steps 2–4 (placeholders), simulate-credit modal
-- Split rules page, Settings, Notifications, all mobile layouts (dashboard checked at ~500px only;
+- Edit Rule modal (reuse Create Split Rule), Notifications page, all mobile layouts (dashboard checked at ~500px only;
   headless Edge clamps narrower viewports, see below)
 
 ## Known issues / TODOs
@@ -248,11 +248,36 @@ Screens built from tokens + components without a frame; re-match when the frame 
     with per-row receipt download). `create-new-wallet` and `destinations-4` are dimmed backdrops
     only; the Create Wallet, Add Beneficiary, Edit Wallet and Move modals are missing (reuse the
     onboarding-modal step forms for create / add).
+  - `docs/design/split-rules/` (received 2026-12-11): `split-rules` list page (summary card: Monthly
+    Salary Baseline, Total Allocated, Spend Account Remainder in green, "Allocation Progress: 72% of
+    Salary" stacked bar with one colour per rule + "Spend Balance" remainder; "All Salary Rules"
+    table: Rule Name, Destination "(wallet)" / "(GTBank)", Method (₦ or %), Date Created, Allocated
+    This Month, Action = pause / edit / delete icons; search; All / Active / Paused; "+ Add New
+    Rule"). `split-rules-1` is a dimmed alternative with extra Condition / Mode columns ("Apex Digital
+    Solutions Ltd", "Monthly Target" / "As Money Arrives") that the contract has no fields for: ignore.
+    `create-rule-modal` (cropped at 1:1 from the Figma canvas) is the "Create Split Rule" modal: Rule
+    Name, Priority select (default 10), Destination Type cards Move to Wallet / Send to Beneficiary,
+    Select Wallet "(current bal: ₦0.00)", "Allocation Method & Value" segmented Fix Amount (₦) /
+    Percentage (%) + value input, full-width "Activate Split Rule".
+  - `docs/design/settings/` (received 2026-12-11): "Profile & Setting" page. Left column: avatar,
+    name, "Tier 2", Account ID + copy, Member since, "Change profile photo" outline button; Account
+    Details card (Account Number large + copy, Account Name, Bank Name); Wallets list; "Here to help"
+    with "Contact support". Right column: Personal details (first / last name, email, phone with dial
+    code), Salary Income Source (Employer, Monthly Salary Amount with NGN prefix, Expected Payday
+    select), Notifications (Push / SMS / Email tabs, four toggles, copy is lorem ipsum: use the
+    contract's `salaryReceived` / `splitCompleted` / `transferUpdates` / `accountUpdates`), Security
+    (Password, last updated, "Change password" outline button). Maps to `GET /users/me/profile`,
+    `PATCH /users/me`, `PUT /users/me/notification-preferences`, `PUT /users/me/profile-image`,
+    `PUT /setup/income`, `POST /auth/password/change`. First / last name lock after KYC approval.
+  - `docs/design/flow/user-flow-overview.png`: the whole Figma canvas at 3600px (the 32676px original
+    is 12 MB and stays out of the repo). It shows a dimmed 5-step onboarding variant with a "Link
+    Account / Payout Source" card step and a payment-methods card list (Visa / Mastercard) near
+    settings; neither has an API, so the 4-step modal and the settings frame above stand.
   - Nav label differs between frames: KYC frames say "My Wallet", dashboard frames say "Destination"
     (wallets + beneficiaries). Use "Destination" (newer frames) unless the user says otherwise.
   - Balance has a show/hide eye toggle; account number is masked to its last 4 digits.
     Still missing: sign-in / sign-up, "Identity Approved" modal, Create Wallet /
-    Add Beneficiary / Edit Wallet / Move modals, split-rules page, settings, notifications, and any
+    Add Beneficiary / Edit Wallet / Move modals, Edit Rule modal, notifications page, and any
     mobile frames.
 - Figma SVG exports outline all text, so font family/size must be measured from the render.
   To rasterise an SVG frame: headless Edge, `--window-size=1440,951 --screenshot=out.png file:///...svg`.
