@@ -6,6 +6,7 @@ import { kycReducer } from '@/features/kyc/kycSlice'
 import { referenceReducer } from '@/features/reference/referenceSlice'
 import { walletsReducer } from '@/features/wallets/walletsSlice'
 import { beneficiariesReducer } from '@/features/beneficiaries/beneficiariesSlice'
+import { rulesReducer } from '@/features/rules/rulesSlice'
 import { clearSession, loadSession, onSessionRemovedElsewhere } from '@/features/auth/tokenStorage'
 
 const appReducer = combineReducers({
@@ -15,6 +16,7 @@ const appReducer = combineReducers({
   reference: referenceReducer,
   wallets: walletsReducer,
   beneficiaries: beneficiariesReducer,
+  rules: rulesReducer,
 })
 
 export type RootState = ReturnType<typeof appReducer>

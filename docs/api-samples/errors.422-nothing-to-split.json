@@ -1,0 +1,13 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/split-runs"
+  },
+  "status": 422,
+  "response": {
+    "statusCode": 422,
+    "error": "Unprocessable Entity",
+    "code": "<redacted>",
+    "message": "Your salary account is empty."
+  }
+}

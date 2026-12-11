@@ -128,19 +128,19 @@ export function allocationRoom(
 
 export type SkipReason = 'insufficient_funds'
 
-export interface RunLine {
-  rule: SplitRuleInput
+export interface RunLine<T extends SplitRuleInput = SplitRuleInput> {
+  rule: T
   /** What the rule asked for against the run's base amount. */
   amount: Kobo
   /** Set when the rule did not fit in what was left; the amount above was still requested. */
   skipped: SkipReason | null
 }
 
-export interface RunPreview {
+export interface RunPreview<T extends SplitRuleInput = SplitRuleInput> {
   baseAmount: Kobo
-  lines: RunLine[]
+  lines: RunLine<T>[]
   allocated: Kobo
-  skipped: RunLine[]
+  skipped: RunLine<T>[]
   /** What stays in the salary account after the run. */
   remainder: Kobo
   status: 'completed' | 'partial' | 'nothing'
@@ -150,9 +150,12 @@ export interface RunPreview {
  * Simulate `POST /split-runs` on a balance: priority order, percentages of the base, floor
  * rounding, whole-rule skips when the amount exceeds what is left, paused rules ignored.
  */
-export function previewRun(rules: readonly SplitRuleInput[], baseAmount: Kobo): RunPreview {
+export function previewRun<T extends SplitRuleInput>(
+  rules: readonly T[],
+  baseAmount: Kobo,
+): RunPreview<T> {
   let remaining = baseAmount
-  const lines: RunLine[] = []
+  const lines: RunLine<T>[] = []
   for (const rule of orderRules(rules)) {
     const amount = ruleAmount(rule, baseAmount)
     if (amount > remaining) {

@@ -1,0 +1,55 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/split-runs"
+  },
+  "status": 200,
+  "response": {
+    "id": "00000000-0000-4000-8000-000000000002",
+    "trigger": "manual",
+    "status": "partial",
+    "baseAmount": 100000003,
+    "availableAmount": 100000003,
+    "toWallets": 60000001,
+    "toBeneficiaries": 0,
+    "fees": 0,
+    "skipped": [
+      {
+        "amount": 60000001,
+        "reason": "insufficient_funds",
+        "ruleId": "00000000-0000-4000-8000-000000000003",
+        "ruleName": "TEST second at 1"
+      }
+    ],
+    "creditTransactionId": null,
+    "createdAt": "2026-12-11T20:12:45.804Z",
+    "completedAt": "2026-12-11T20:12:46.908Z",
+    "transactions": [
+      {
+        "id": "00000000-0000-4000-8000-000000000004",
+        "reference": "PAY-20261211-XXXX",
+        "type": "wallet_allocation",
+        "status": "success",
+        "title": "TEST X Wallet",
+        "direction": "out",
+        "amount": 60000001,
+        "signedAmount": -60000001,
+        "fee": 0,
+        "currency": "NGN",
+        "category": {
+          "id": "00000000-0000-4000-8000-000000000005",
+          "name": "Emergency",
+          "slug": "emergency"
+        },
+        "destination": {
+          "type": "wallet",
+          "id": "00000000-0000-4000-8000-000000000006",
+          "name": "TEST X"
+        },
+        "narration": "TEST all of it",
+        "createdAt": "2026-12-11T20:12:46.406Z",
+        "completedAt": "2026-12-11T20:12:46.406Z"
+      }
+    ]
+  }
+}
