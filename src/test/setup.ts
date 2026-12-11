@@ -1,6 +1,8 @@
 import '@testing-library/jest-dom/vitest'
 import { cleanup } from '@testing-library/react'
 import { afterEach } from 'vitest'
+import { AxiosError } from 'axios'
+import { client } from '@/api/client'
 
 afterEach(() => {
   cleanup()
@@ -19,3 +21,14 @@ if (typeof HTMLDialogElement !== 'undefined' && !HTMLDialogElement.prototype.sho
     this.dispatchEvent(new Event('close'))
   }
 }
+
+// Tests must never reach the real API: an unmocked request would leak across tests (a late 401
+// resets whichever store is current). Reject it instead so the failure is local and immediate.
+client.defaults.adapter = (config) =>
+  Promise.reject(
+    new AxiosError(
+      `Unmocked API request in test: ${config.method?.toUpperCase()} ${config.url}`,
+      'ERR_UNMOCKED',
+      config,
+    ),
+  )
