@@ -1,0 +1,17 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/wallets/{id}/move",
+    "body": {
+      "amount": 100000
+    }
+  },
+  "status": 422,
+  "response": {
+    "statusCode": 422,
+    "error": "Unprocessable Entity",
+    "code": "INSUFFICIENT_BALANCE",
+    "message": "This wallet does not have enough money for that amount.",
+    "available": 0
+  }
+}

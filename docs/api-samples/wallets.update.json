@@ -1,0 +1,28 @@
+{
+  "request": {
+    "method": "PATCH",
+    "path": "/api/v1/wallets/{id}",
+    "body": {
+      "name": "Dec Trip Fund",
+      "accentColor": "teal"
+    }
+  },
+  "status": 200,
+  "response": {
+    "id": "00000000-0000-4000-8000-000000000001",
+    "name": "Dec Trip Fund",
+    "category": {
+      "id": "00000000-0000-4000-8000-000000000002",
+      "name": "Vacation",
+      "slug": "vacation"
+    },
+    "accentColor": "teal",
+    "accentHex": "#14B8A6",
+    "targetAmount": 150000000,
+    "balance": 0,
+    "progressPercent": 0,
+    "currency": "NGN",
+    "createdAt": "2026-12-11T09:21:55.985Z",
+    "updatedAt": "2026-12-11T17:48:14.026Z"
+  }
+}

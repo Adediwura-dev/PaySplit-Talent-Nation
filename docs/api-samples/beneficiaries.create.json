@@ -1,0 +1,32 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/beneficiaries",
+    "body": {
+      "bankCode": "044",
+      "accountNumber": "0123456789",
+      "categoryId": "00000000-0000-4000-8000-000000000001",
+      "narration": "Monthly support"
+    }
+  },
+  "status": 201,
+  "response": {
+    "id": "00000000-0000-4000-8000-000000000002",
+    "accountName": "ADA OKAFOR",
+    "bankCode": "044",
+    "bankName": "Access bank",
+    "maskedAccountNumber": "*****6789",
+    "category": {
+      "id": "00000000-0000-4000-8000-000000000001",
+      "name": "Family Support",
+      "slug": "family-support"
+    },
+    "status": "active",
+    "nextSplitDate": null,
+    "createdAt": "2026-12-11T17:47:56.691Z",
+    "accountNumber": "0123456789",
+    "narration": "Monthly support",
+    "totalAllocated": 0,
+    "linkedRule": null
+  }
+}

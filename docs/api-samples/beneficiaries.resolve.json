@@ -1,0 +1,17 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/beneficiaries/resolve",
+    "body": {
+      "bankCode": "044",
+      "accountNumber": "0123456789"
+    }
+  },
+  "status": 200,
+  "response": {
+    "bankCode": "044",
+    "bankName": "Access bank",
+    "accountNumber": "0123456789",
+    "accountName": "ADA OKAFOR"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/beneficiaries/resolve",
+    "body": {
+      "bankCode": "<redacted>",
+      "accountNumber": "0123456789"
+    }
+  },
+  "status": 422,
+  "response": {
+    "statusCode": 422,
+    "error": "Unprocessable Entity",
+    "code": "ACCOUNT_NOT_FOUND",
+    "message": "We couldn't find an account with these details. Check the bank and account number."
+  }
+}
