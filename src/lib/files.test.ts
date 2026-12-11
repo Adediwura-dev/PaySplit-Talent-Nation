@@ -27,3 +27,15 @@ describe('formatBytes', () => {
     expect(formatBytes(2.5 * 1024 * 1024)).toBe('2.5 MB')
   })
 })
+
+describe('validateImageFile with WebP allowed', () => {
+  const rules = { types: ['image/png', 'image/jpeg', 'image/webp'], maxBytes: 5 * 1024 * 1024 }
+  it('names every allowed type in the error and accepts WebP', () => {
+    const make = (name: string, type: string, size: number) =>
+      new File([new Uint8Array(size)], name, { type })
+    expect(validateImageFile(make('a.webp', 'image/webp', 10), rules)).toBeNull()
+    expect(validateImageFile(make('a.svg', 'image/svg+xml', 10), rules)).toBe(
+      'Use a PNG, JPG or WebP image.',
+    )
+  })
+})

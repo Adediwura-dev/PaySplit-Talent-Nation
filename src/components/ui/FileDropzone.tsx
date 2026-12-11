@@ -10,6 +10,8 @@ export interface FileDropzoneProps {
   hint?: string | undefined
   error?: string | undefined
   accept?: string
+  /** Formats line under the prompt. */
+  formats?: string
   required?: boolean
   disabled?: boolean
   /** Currently selected file, controlled by the parent. */
@@ -30,6 +32,7 @@ export function FileDropzone({
   hint,
   error,
   accept = 'image/png,image/jpeg',
+  formats = 'PNG, JPG (up to 2MB)',
   required,
   disabled,
   file,
@@ -110,7 +113,7 @@ export function FileDropzone({
             <p className="text-sm text-gray-800">
               <span className="font-semibold text-primary">Click to upload</span> or drag and drop
             </p>
-            <p className="text-xs text-gray-600">PNG, JPG (up to 2MB)</p>
+            <p className="text-xs text-gray-600">{formats}</p>
           </>
         )}
       </div>

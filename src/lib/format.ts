@@ -62,6 +62,23 @@ export function ordinal(n: number): string {
   return `${n}${suffix}`
 }
 
+/**
+ * "Just now", "5 min ago", "3 hours ago", "Yesterday", "4 days ago"; older than a week falls
+ * back to the full date. Pair it with <time dateTime> so the exact moment stays available.
+ */
+export function formatRelativeTime(value: string | Date, now: Date = new Date()): string {
+  const diffMs = now.getTime() - toDate(value).getTime()
+  const minutes = Math.round(diffMs / 60_000)
+  if (minutes < 1) return 'Just now'
+  if (minutes < 60) return `${minutes} min ago`
+  const hours = Math.round(minutes / 60)
+  if (hours < 24) return `${hours} hour${hours === 1 ? '' : 's'} ago`
+  const days = Math.round(hours / 24)
+  if (days === 1) return 'Yesterday'
+  if (days < 7) return `${days} days ago`
+  return formatDate(value)
+}
+
 /** "2026-12" -> "Dec 26"; "2026-12-05" -> "Dec 5" */
 export function formatPeriod(period: string): string {
   const [y, m, d] = period.split('-').map(Number)

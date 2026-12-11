@@ -3,6 +3,7 @@ import {
   formatDateTime,
   formatLongDate,
   formatPercent,
+  formatRelativeTime,
   formatPeriod,
   greetingFor,
   maskAccountNumber,
@@ -45,5 +46,18 @@ describe('format helpers', () => {
     expect(formatPercent(null)).toBe('–')
     expect(maskAccountNumber('0123456789')).toBe('******6789')
     expect(maskAccountNumber(null)).toBe('')
+  })
+})
+
+describe('formatRelativeTime', () => {
+  const now = new Date('2026-12-11T12:00:00.000Z')
+  it('reads naturally up to a week, then shows the date', () => {
+    expect(formatRelativeTime('2026-12-11T11:59:40.000Z', now)).toBe('Just now')
+    expect(formatRelativeTime('2026-12-11T11:55:00.000Z', now)).toBe('5 min ago')
+    expect(formatRelativeTime('2026-12-11T09:00:00.000Z', now)).toBe('3 hours ago')
+    expect(formatRelativeTime('2026-12-11T11:00:00.000Z', now)).toBe('1 hour ago')
+    expect(formatRelativeTime('2026-12-10T12:00:00.000Z', now)).toBe('Yesterday')
+    expect(formatRelativeTime('2026-12-07T12:00:00.000Z', now)).toBe('4 days ago')
+    expect(formatRelativeTime('2026-11-20T12:00:00.000Z', now)).toBe('Nov 20, 2026')
   })
 })

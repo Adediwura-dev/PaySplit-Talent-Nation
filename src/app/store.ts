@@ -8,6 +8,8 @@ import { walletsReducer } from '@/features/wallets/walletsSlice'
 import { beneficiariesReducer } from '@/features/beneficiaries/beneficiariesSlice'
 import { rulesReducer } from '@/features/rules/rulesSlice'
 import { transactionsReducer } from '@/features/transactions/transactionsSlice'
+import { settingsReducer } from '@/features/settings/settingsSlice'
+import { notificationsReducer } from '@/features/notifications/notificationsSlice'
 import { clearSession, loadSession, onSessionRemovedElsewhere } from '@/features/auth/tokenStorage'
 
 const appReducer = combineReducers({
@@ -19,6 +21,8 @@ const appReducer = combineReducers({
   beneficiaries: beneficiariesReducer,
   rules: rulesReducer,
   transactions: transactionsReducer,
+  settings: settingsReducer,
+  notifications: notificationsReducer,
 })
 
 export type RootState = ReturnType<typeof appReducer>

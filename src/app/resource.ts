@@ -35,12 +35,25 @@ export interface Mutation {
 
 export const idleMutation = (): Mutation => ({ status: 'idle', error: null })
 
+/** The parts of the thunk API a payload creator may need besides rejecting. */
+export interface ThunkTools {
+  dispatch: (action: { type: string }) => unknown
+  getState: () => unknown
+}
+
 /** Standard `createAsyncThunk` payload creator that rejects with a normalised `ApiError`. */
 export const withApiError =
-  <A, R>(fn: (arg: A) => Promise<R>) =>
-  async (arg: A, { rejectWithValue }: { rejectWithValue: (e: ApiError) => unknown }) => {
+  <A, R>(fn: (arg: A, tools: ThunkTools) => Promise<R>) =>
+  async (
+    arg: A,
+    {
+      rejectWithValue,
+      dispatch,
+      getState,
+    }: ThunkTools & { rejectWithValue: (e: ApiError) => unknown },
+  ) => {
     try {
-      return await fn(arg)
+      return await fn(arg, { dispatch, getState })
     } catch (e) {
       return rejectWithValue(normalizeError(e)) as never
     }
