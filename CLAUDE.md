@@ -166,19 +166,23 @@ Path alias: `@/` -> `src/`.
 
 ## Feature status
 
-| Screen                                    | Status                                 |
-| ----------------------------------------- | -------------------------------------- |
-| Sign up / sign in (+ forgot password)     | done (Phase 2; visuals pending frames) |
-| KYC verification flow                     | not started                            |
-| Dashboard                                 | not started                            |
-| Split-rule builder (+ money tests)        | not started                            |
-| Beneficiaries and wallets                 | not started                            |
-| Transactions, detail, receipts/statements | not started                            |
-| Settings and notifications                | not started                            |
+| Screen                                    | Status                                  |
+| ----------------------------------------- | --------------------------------------- |
+| Sign up / sign in (+ forgot password)     | done (Phase 2; visuals pending frames)  |
+| KYC verification flow                     | done (Phase 3)                          |
+| Dashboard                                 | done (Phase 4; setup modal step 1 only) |
+| Split-rule builder (+ money tests)        | not started                             |
+| Beneficiaries and wallets                 | not started                             |
+| Transactions, detail, receipts/statements | not started                             |
+| Settings and notifications                | not started                             |
 
 Phase 1 (setup, design tokens, UI components): done. Phase 2 (API client, auth, protected routing,
 app shell with nav + sign-out modal): done. Phase 3 (KYC stepper: profile, Nigeria BVN/NIN,
-international uploads, liveness with camera + upload fallback, Identity Approved modal): done. Other routes render `PlaceholderPage` until their phase.
+international uploads, liveness with camera + upload fallback, Identity Approved modal): done.
+Phase 4 (dashboard: hero + notification carousel, onboarding banner / setup-progress card,
+balance with show/hide + account-details modal, stat cards, cash-flow chart, partition donut,
+recent activity, wallets panel, sandbox simulate-credit modal, "Configure your Salary Partitions"
+modal with the Income step live): done. Other routes render `PlaceholderPage` until their phase.
 The Phase 1 dev gallery was removed when the router landed.
 
 Phase 2 notes: `src/api/client.ts` exposes `configureClient({ getToken, onUnauthorized })` which
@@ -187,6 +191,18 @@ Phase 2 notes: `src/api/client.ts` exposes `configureClient({ getToken, onUnauth
 set password) pass `skipAuthHandling: true`. The root reducer resets every slice on
 `auth/sessionExpired` and `auth/logout/fulfilled`. `KycGate` wraps KYC-gated features. Route pages
 export `Component` (React Router `lazy`), which is the only allowed non-default page export.
+
+Phase 4 notes: `src/lib/money.ts` exports a branded `Kobo` type; `kobo()` throws on non-integers,
+`percentOfKobo` works in basis points and rounds down (direction still to confirm against the
+sandbox in Phase 6), `parseNaira` parses strings without floats, `formatNaira` shows kobo only when
+non-zero (`showKobo: true` for the hero balance). `MoneyInput` keeps the naira string in the form
+and converts with `parseNaira` on submit. Date wording follows the frames ("Nov 21, 2025", en-US
+order) in Lagos time via `src/lib/format.ts`. `dashboardSlice` holds one `Resource<T>` per panel so
+each loads / errors independently; a stale activity-tab response is discarded. The setup modal
+auto-opens once per page load for KYC-approved users with an unfinished checklist; steps 2–4 link
+to Destination / Split Rules until Phases 5–6 drop their forms in. The cash-flow chart is inline
+SVG (wallets = blue-600, beneficiaries = gray-900 on a shared zero line, hover/focus tooltip, "View
+as table" twin); on narrow screens it scrolls horizontally at 600px rather than shrinking labels.
 
 ## Needs Figma check
 
@@ -198,7 +214,10 @@ Screens built from tokens + components without a frame; re-match when the frame 
 - "Welcome to PaySplit" modal after password set, "Sign out of Paysplit?" modal
 - "Identity Approved" modal after liveness; the KYC left-panel illustration (an icon stands in)
 - Receipt modal, Create Wallet / Add Beneficiary / Edit Wallet / Move modals (standalone)
-- Split rules page, Settings, Notifications, all mobile layouts
+- Dashboard: receipt-less "Export" button (links to Transactions until Phase 7), account-details
+  modal, notification carousel, setup modal steps 2–4 (placeholders), simulate-credit modal
+- Split rules page, Settings, Notifications, all mobile layouts (dashboard checked at ~500px only;
+  headless Edge clamps narrower viewports, see below)
 
 ## Known issues / TODOs
 

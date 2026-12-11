@@ -34,16 +34,31 @@ When the backend changes a response shape, re-capture the sample and update the 
 
 ## Captured samples
 
-| File                                                                                            | Notes                                                        |
-| ----------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
-| `auth.*`                                                                                        | Full signup → verify → set password → login → me chain       |
-| `errors.*`                                                                                      | 400 validation, 401 unauthorized / bad credentials, 404, 409 |
-| `dashboard.*`, `split-rules.*`, `setup.*`, `kyc.status`, `salary-account.get`                   | Empty new-user shapes (no KYC yet)                           |
-| `wallets.*`, `beneficiaries.list`, `transactions.list`, `split-runs.list`, `notifications.list` | Empty paginated lists                                        |
-| `banks.list`, `categories.list`, `kyc.countries`, `wallets.accent-colors`                       | Reference data                                               |
+| File                                                                                                                                    | Notes                                                                         |
+| --------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| `auth.*`                                                                                                                                | Full signup → verify → set password → login → me chain                        |
+| `errors.*`                                                                                                                              | 400 validation, 401 unauthorized / bad credentials, 404, 409                  |
+| `dashboard.*`, `setup.*`, `salary-account.*`, `wallets.list` / `wallets.create`, `transactions.*`, `split-runs.*`, `notifications.list` | Populated (KYC approved, income set, one wallet, one simulated salary credit) |
+| `split-rules.*`, `beneficiaries.list`, `wallets.activity`                                                                               | Still empty lists (Phases 5–6 will populate them)                             |
+| `banks.list`, `categories.list`, `kyc.countries`, `wallets.accent-colors`                                                               | Reference data                                                                |
 
-Populated shapes (wallets with balances, rules, transactions) will be captured once the sandbox
-account passes KYC and has data; types marked `// TODO verify populated shape` are provisional.
+Populated shapes were captured on 2026-12-11 after KYC approval, `PUT /setup/income`, one
+`POST /wallets` and one `POST /salary-account/simulate-credit`. Still provisional: `SplitRun.skipped`
+item shape (no run has skipped a rule yet) and split-rule / beneficiary responses.
+
+## Dashboard (Phase 4)
+
+- `GET /dashboard/summary`: `salaryAccount` (status, account list with full numbers, masked number,
+  balance), `income` (null until set), `splitAllocation`, `wallets` (`total` is kobo; counts are
+  wallets), `nextSplitRun` (`date` null without income; `fundStatus` 'available' | 'unavailable'),
+  `partition` (`baselineSalary` null without income, `remainingPercent` 0–100), `unreadNotifications`,
+  `onboarding`. The response's `onboarding` is pushed into the auth slice.
+- `GET /dashboard/cash-flow?from&to`: default last 9 months, monthly buckets; daily when the window
+  is ≤ 62 days. `monthOverMonth.changePercent` is null when the previous month is 0.
+- `GET /wallets` returns a bare array (not paginated). `GET /transactions` is paginated with
+  `type=all|wallet|beneficiary|salary`, `direction`, `status`, `search`, `from`, `to`.
+- `GET /notifications` adds `unreadCount` to the page; mark-read endpoints are `POST`.
+- `PUT /setup/income` returns `{ income, onboarding }`; `income.nextPayday` is computed server-side.
 
 ## KYC (decided 2026-12-11)
 
@@ -94,3 +109,10 @@ simulate-credit → run → compare) and record the result here:
 credit flow and auto-splits when the amount is at least half the expected salary. The UI exposes
 it only when `VITE_ENABLE_SIMULATION=true`, labelled as a sandbox / testing feature. 403 codes:
 `SIMULATION_DISABLED`, `KYC_REQUIRED`.
+
+Observed 2026-12-11 (`salary-account.simulate-credit.json`): 201 with `{ transaction, autoSplit,
+splitRun }`. With income ₦850,000 and a credit of the same amount, `autoSplit: true` and a run was
+created immediately; with no split rules its `status` is `failed`, `toWallets`/`toBeneficiaries` 0,
+`skipped: []`, `transactions: []`. The UI explains that case ("add an active split rule first").
+Below half the expected salary no run is created (`splitRun: null`, per the contract; not yet
+observed).
