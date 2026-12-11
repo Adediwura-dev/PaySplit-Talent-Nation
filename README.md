@@ -45,12 +45,27 @@ rounded down, a rule that no longer fits is skipped whole and later rules still 
 "If split now" card and the Run Now confirmation reproduce this in `src/lib/split.ts` from
 runs recorded on the sandbox (`docs/api-notes.md`), and are labelled as estimates.
 
+### Known limitations
+
+- Split rules cannot be reordered by drag or Up / Down buttons. Each rule's priority is edited
+  in the Edit Split Rule modal instead; the API has no atomic multi-rule reorder, so a reorder
+  would be several `PATCH` calls that could partially fail.
+
 ### Not observed in the sandbox
 
 These behaviours could not be triggered on the sandbox and are handled defensively with mocked
 tests only: a split run that stays `processing` while beneficiary transfers settle, 409
-`SALARY_ACCOUNT_NOT_ACTIVE` on Run Now, 422 `DESTINATION_NOT_FOUND` on create, and the
-`linkedRule` shape on a wallet or beneficiary detail while a rule is attached.
+`SALARY_ACCOUNT_NOT_ACTIVE` on Run Now, 422 `DESTINATION_NOT_FOUND` on create, the
+`linkedRule` shape on a wallet or beneficiary detail while a rule is attached, transactions in
+the `pending` / `failed` / `reversed` states and of type `beneficiary_transfer` (no payouts
+were triggered), and a statement export hitting the 5,000-row cap.
+
+### Statements and receipts
+
+"Export Statement CSV" downloads `GET /transactions/export` for the active filters through the
+authenticated client (a plain link cannot carry the bearer token) and saves it unchanged through a
+temporary object URL. Up to 5,000 rows are included; the page says so when the filters match more.
+Receipts use the browser's print dialog (save as PDF there) instead of a PDF library.
 
 ## Scripts
 

@@ -167,6 +167,26 @@ against the expected salary; the run preview must use the balance. Both are show
 blocks) when a rule fits the salary but not the current balance, because the API only skips it
 at run time.
 
+## Transactions (verified on the sandbox 2026-12-11)
+
+Probed with the dev account after a 10% wallet rule and one Run Now, then the money was moved
+back and the rule deleted. Samples: `transactions.list.*.json`, `transactions.get.*.json`,
+`transactions.export*.json`, `errors.400-*.json`, `errors.404-transaction.json`.
+
+| Topic         | Observed behaviour                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Row fields    | `id, reference ("PAY-YYYYMMDD-XXXXXX"), type, status, title, direction, amount, signedAmount, fee, currency, category, destination { type, id, name }, narration, createdAt, completedAt`. `signedAmount` is negative for money leaving the salary account. Wallet moves show the category of the wallet; salary credits have `category: null`.                                                                                              |
+| Types seen    | `salary_credit` (in), `wallet_allocation` (out, a split), `wallet_withdrawal` (in, money moved back from a wallet; title "Moved from <wallet>"). `beneficiary_transfer` is in the contract but could not be produced (no payouts were triggered). The CSV labels them "Salary credit" / "Split to wallet" / "Moved back to salary".                                                                                                          |
+| Statuses seen | Only `success`. Wallet moves settle synchronously; `pending` (shown as "Processing") / `failed` / `reversed` are contract values handled from mocks only.                                                                                                                                                                                                                                                                                    |
+| Filters       | `type=wallet` includes both allocations and move-backs; `type=salary` = credits only; `type=beneficiary` returned nothing (none exist). `direction=out`, `status=success`, `search=trip` (matched the narration / title) and `from=…&to=…` (inclusive, Lagos) all worked. `page` beyond the last page returns an empty `data` with the real `total`.                                                                                         |
+| 400s          | `from=yesterday` → 400 "from must be YYYY-MM-DD" (validation array, no code); `from` after `to` → 400 `INVALID_DATE_RANGE` "\`from\` must be on or before \`to\`." (the UI checks this before sending); `limit=101` → 400; `type=nope` → 400; a non-UUID id → 400 "Validation failed (uuid is expected)". The reference cannot be used as the id.                                                                                            |
+| Detail        | `GET /transactions/{id}` = the row plus `recipient { name, type, bankName, maskedAccountNumber }`, `settlementReference` (= `reference` so far), `providerReference` ("sim:…" on the sandbox, never shown) and `splitRuleId` (set on allocations, null otherwise). There is no split-run id on a transaction. 404 `TRANSACTION_NOT_FOUND` "Transaction not found.".                                                                          |
+| Export        | `GET /transactions/export` → 200 `text/csv; charset=utf-8`, `content-disposition: attachment; filename="paysplit-statement-YYYYMMDD.csv"`, CRLF rows, columns Reference, Date (WAT), Type, Description, Destination, Category, Status, Direction, Amount (NGN), Fee (NGN), Narration. Same filters as the list (no page / limit). No matches → the header row only. A bad date → 400 JSON. The 5,000-row cap could not be reached (26 rows). |
+
+The file is saved exactly as received (fetched through the axios client with the bearer token as
+a blob, saved via an object URL that is revoked afterwards). No CSV is generated client-side, so
+there is no formula-injection surface in the app; the API's own quoting is its responsibility.
+
 ## Auth details
 
 - `POST /auth/email/verify`: a code is invalidated after 5 wrong attempts; show remaining attempts

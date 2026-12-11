@@ -187,7 +187,7 @@ Path alias: `@/` -> `src/`.
 | Dashboard                                 | done (Phase 4; setup modal steps 1–3)                     |
 | Split-rule builder (+ money tests)        | done (Phase 6)                                            |
 | Beneficiaries and wallets                 | done (Phase 5)                                            |
-| Transactions, detail, receipts/statements | not started                                               |
+| Transactions, detail, receipts/statements | done (Phase 7)                                            |
 | Settings and notifications                | not started                                               |
 
 Phase 1 (setup, design tokens, UI components): done. Phase 2 (API client, auth, protected routing,
@@ -201,7 +201,8 @@ beneficiary table, wallet / beneficiary detail pages, Create / Edit Wallet, Add 
 Beneficiary, Move and Delete modals, setup modal steps 2–3 wired to the real forms): done.
 Phase 6 (Split Rules: planned-split summary card, "If split now" estimate, rules table with
 pause / edit / delete, Create / Edit Split Rule modal, Run Now confirmation + result, setup modal
-step 4): done. Landing page at "/" (added 2026-12-11): done. Other routes render `PlaceholderPage` until
+step 4): done. Phase 7 (Transactions: URL-backed filters, shared rows + mobile cards, receipt modal with print
+CSS, CSV statement download): done. Landing page at "/" (added 2026-12-11): done. Other routes render `PlaceholderPage` until
 their phase. The Phase 1 dev gallery was removed when the router landed.
 
 Phase 2 notes: `src/api/client.ts` exposes `configureClient({ getToken, onUnauthorized })` which
@@ -249,8 +250,28 @@ not today's balance; it maps 422 `ALLOCATION_EXCEEDS_SALARY` (using `details.una
 rules default to the lowest free priority (`nextFreePriority`); used priorities are disabled in
 the select, so duplicates cannot be created from the UI. Reordering was not added (PATCH priority
 is possible, but a multi-PATCH reorder has no atomic API). The Run Now confirm button is disabled
-while the request is in flight; `runMessages.ts` holds the 409 / 422 copy. Vitest's default
-timeout is 15 s (`vite.config.ts`) because form-flow tests share jsdom workers.
+while the request is in flight; `runMessages.ts` holds the 409 / 422 copy. Slow multi-step page
+tests raise their own file timeout with `vi.setConfig({ testTimeout })`; the global default stays
+at 5 s so hangs are not hidden.
+
+Phase 7 notes: the Transactions page keeps tab / direction / status / search (`q`) / from / to /
+page in the URL (`transactionsQuery.ts`: parse with fallbacks, serialise without defaults, map to
+the API query); the search box is debounced and written with `replace` so typing does not pile up
+history. `transactionsSlice` discards stale list / detail responses by query key / id.
+`TransactionTable` (shared by Transactions, wallet / beneficiary detail, wallet activity and the
+dashboard's Recent Activity via `variant="compact"`) renders `TransactionRow`s on `md`+ and
+`TransactionCard`s below (`useMediaQuery`, desktop fallback in jsdom); every amount carries its
+sign, a colour and an sr-only "Money in / out". `pending` reads "Processing"; while any row is
+processing the page shows a banner with a Refresh button and re-fetches every 30 s (visible tab
+only). The receipt is a modal at `/transactions/:id` (same lazy page; closing navigates back to
+the list with the query string kept); 404 → "Transaction not found". "Print receipt" calls
+`window.print()` and `src/styles/index.css` prints only the `.print-area` (no PDF library).
+"Export Statement CSV" goes through `exportStatement` (blob via axios, filename from
+`content-disposition`, `downloadBlob` with a revoked object URL; a header-only CSV is reported
+as "Nothing to export", a total above 5,000 is flagged as truncated). The axios interceptor decodes
+Blob error bodies so blob requests still yield `ApiError`. An inverted date range is blocked
+client-side (the API's `INVALID_DATE_RANGE`). The frame's row checkboxes were dropped (no bulk
+action exists).
 
 Landing notes: "/" is `HomeRoute` (`src/features/auth/components/guards.tsx`): visitors get the
 lazy `LandingPage`; a restored session shows a spinner until `GET /auth/me` confirms it
@@ -279,6 +300,8 @@ if a frame arrives in `docs/design/`, named by screen):
 - Split Rules: Edit Split Rule modal (reuses the Create Split Rule frame), "Run split now"
   button + confirmation / result modal, the "If split now" estimate card, the rules empty state,
   the delete confirm, the "Priority N" sub-line and "Paused" badge in the table
+- Transactions: direction / status / date filters row, mobile card list, processing banner,
+  first-time and filtered empty states, "Transaction not found" state, print layout of the receipt
 - Notifications page
 - All mobile layouts (360 / 768 / 1280 derived from the desktop frames): bottom tab pill, bottom-sheet
   modals, stacked dashboard cards, horizontally scrolling chart and tables
@@ -363,7 +386,8 @@ if a frame arrives in `docs/design/`, named by screen):
     (wallets + beneficiaries). Use "Destination" (newer frames) unless the user says otherwise.
   - Balance has a show/hide eye toggle; account number is masked to its last 4 digits.
     Still missing: forgot / reset password, set-password step, Edit Wallet / Edit Beneficiary /
-    Move modals, Edit Rule modal, Run Now modal, notifications page, and any mobile frames.
+    Move modals, Edit Rule modal, Run Now modal, transaction filters, notifications page, and any
+    mobile frames.
 - Figma SVG exports outline all text, so font family/size must be measured from the render.
   To rasterise an SVG frame: headless Edge, `--window-size=1440,951 --screenshot=out.png file:///...svg`.
 - Most 2xx responses in the contract have no response schema (only a description). Verify the
