@@ -84,10 +84,20 @@ Path alias: `@/` -> `src/`.
   not been released since Oct 2024. Pinning avoids `--legacy-peer-deps`.
 - **TypeScript pinned to 5.9.x**: `typescript-eslint` 8.x does not yet support TS 7 (current npm
   `latest`).
-- **Colour contrast vs. design:** the design's brand blue (#33A7F5) is 2.6:1 on white and fails
-  WCAG AA for text, including white button labels. Text on brand and brand-coloured text use
-  brand-600 (#1372C2, 5.0:1); #33A7F5 is kept for non-text uses (active-tab underline, icons on
-  light tints, progress, decoration). Placeholders use gray-500 (4.8:1), not the design's #888888.
+- **Colours come from the official style guide** (`docs/design/style-guide/colors.png`): Blue 50–850,
+  Gray 50–850, accents red #FF383C / green #34C759 / orange #FF9538, whites #F7F7F7 / #FBFBFB.
+  Status _text_ uses derived darker -700 shades because the accents fail AA on white.
+- **Colour contrast vs. style guide:** white on blue-500 (#33A7F5) is 2.6:1 and on blue-600 is
+  4.0:1, both below WCAG AA for normal text. The semantic token `primary` (one line in
+  `src/styles/index.css`) currently points at blue-700 (#1F6493, 6.4:1) and is used for text on
+  brand and brand-coloured text. Blue-500 stays for non-text uses (active-tab underline, icons on
+  light tints, progress, decoration). Flip the token if the user chooses pixel-match over AA.
+- **Buttons (style guide):** Primary (white on primary), Inactive = disabled (blue-50 bg, blue
+  text), Outline (brand text on white), Textlink. Sizes Large 56px (`lg`) and Small 48px (`md`);
+  `sm` 36px is ours for dense rows only.
+- **Navigation (style guide):** desktop top bar: Dashboard, Transactions, Destination, Split Rules
+  - search, bell, avatar. Mobile: bottom tab bar pill with Home, History, Wallet, Split Rules
+    (active item: blue icon in a white circle + blue label).
 - **Font:** Inter Variable, self-hosted via `@fontsource-variable/inter` (no third-party request).
   The SVG exports outline text, so the family is inferred from the renders; swap the token if the
   Figma file says otherwise.
@@ -124,6 +134,7 @@ rendered by `App` in dev until the router lands in Phase 2 (excluded from the pr
   - `docs/design/onboarding-modal/`: 4 frames of the "Configure your Salary Partitions" modal
     (Income, Wallets, Recipients, Rules) over a dimmed dashboard. Modal copy says "5 steps" but
     shows 4; contract says 4-step. Use 4.
+  - `docs/design/style-guide/`: colours, navigation and button sheets (official).
   - `docs/design/dashboard/`: `dashboard.png` populated dashboard (2x, 1440 logical), `dashboard-2.png`
     empty new-user dashboard with the "Complete Onboarding" banner and empty states, `dashboard-1.png`
     the same blurred (modal backdrop). SVG sources for the first two.
