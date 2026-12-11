@@ -17,13 +17,9 @@ import { transactionsApi, type Transaction, type TransactionsQuery } from '@/api
 import { walletsApi, type Wallet } from '@/api/wallets'
 import { updateOnboarding, type AsyncStatus } from '@/features/auth/authSlice'
 
-export interface Resource<T> {
-  data: T | null
-  status: AsyncStatus
-  error: ApiError | null
-}
+import { idleResource as idle, withApiError as wrap, type Resource } from '@/app/resource'
 
-const idle = <T>(): Resource<T> => ({ data: null, status: 'idle', error: null })
+export type { Resource }
 
 export type ActivityTab = 'all' | 'wallet' | 'beneficiary'
 export type CashFlowRange = '9m' | '3m' | 'month'
@@ -55,15 +51,6 @@ export const initialDashboardState: DashboardState = {
 }
 
 type Cfg = { rejectValue: ApiError }
-const wrap =
-  <A, R>(fn: (arg: A) => Promise<R>) =>
-  async (arg: A, { rejectWithValue }: { rejectWithValue: (e: ApiError) => unknown }) => {
-    try {
-      return await fn(arg)
-    } catch (e) {
-      return rejectWithValue(normalizeError(e)) as never
-    }
-  }
 
 export const fetchSummary = createAsyncThunk<DashboardSummary, void, Cfg>(
   'dashboard/fetchSummary',

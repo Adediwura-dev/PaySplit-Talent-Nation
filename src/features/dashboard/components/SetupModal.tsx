@@ -1,11 +1,12 @@
 import { zodResolver } from '@hookform/resolvers/zod'
-import { useState } from 'react'
+import { useId, useState, type ReactNode } from 'react'
 import { Controller, useForm } from 'react-hook-form'
 import { Link } from 'react-router-dom'
 import { z } from 'zod'
 import type { ApiError } from '@/api/errors'
 import type { Income } from '@/api/setup'
 import type { Onboarding } from '@/api/types'
+import { useAppDispatch, useAppSelector } from '@/app/hooks'
 import { paths } from '@/app/routes'
 import { Button, buttonClasses, CheckIcon, Input, Modal, MoneyInput, Select } from '@/components/ui'
 import { cx } from '@/lib/cx'
@@ -13,8 +14,14 @@ import { ordinal } from '@/lib/format'
 import { applyFieldErrors } from '@/lib/formErrors'
 import { parseNaira, toNairaInputValue, type Kobo } from '@/lib/money'
 
-import { steps, type SetupStep } from '../setupSteps'
-import { firstIncompleteStep } from '../setupSteps'
+import { AddBeneficiaryForm } from '@/features/beneficiaries/components/BeneficiaryForm'
+import {
+  createBeneficiary,
+  selectBeneficiaryMutation,
+} from '@/features/beneficiaries/beneficiariesSlice'
+import { WalletForm } from '@/features/wallets/components/WalletForm'
+import { createWallet, selectWalletMutation } from '@/features/wallets/walletsSlice'
+import { firstIncompleteStep, steps, type SetupStep } from '../setupSteps'
 
 const incomeSchema = z.object({
   employerName: z
@@ -41,9 +48,8 @@ export interface SetupModalProps {
 }
 
 /**
- * "Configure your Salary Partitions" (docs/design/onboarding-modal). Step 1 saves income here;
- * steps 2–4 reuse the wallet, beneficiary and rule forms once those features land (Phases 5–6)
- * and link to their pages until then.
+ * "Configure your Salary Partitions" (docs/design/onboarding-modal). Steps 1–3 save income, the
+ * first wallet and the first beneficiary in place; step 4 links to Split Rules until Phase 6.
  */
 export function SetupModal({
   open,
@@ -53,6 +59,11 @@ export function SetupModal({
   savingIncome,
   onSaveIncome,
 }: SetupModalProps) {
+  const dispatch = useAppDispatch()
+  const walletMutation = useAppSelector(selectWalletMutation)
+  const beneficiaryMutation = useAppSelector(selectBeneficiaryMutation)
+  const walletFormId = useId()
+  const beneficiaryFormId = useId()
   const [step, setStep] = useState<SetupStep>(() => firstIncompleteStep(onboarding))
   const index = steps.findIndex((s) => s.key === step)
 
@@ -123,41 +134,73 @@ export function SetupModal({
           onSkip={next}
         />
       )}
-      {step !== 'income' && (
+      {step === 'wallets' && (
+        <FormStep
+          title="Create First Wallet"
+          done={steps[index]?.done(onboarding) ?? false}
+          doneText="Done. You can add more wallets from the Destination page any time."
+          formId={walletFormId}
+          saving={walletMutation.status === 'loading'}
+          onBack={back}
+          onNext={next}
+        >
+          <WalletForm
+            id={walletFormId}
+            onSubmit={async (input) => {
+              const result = await dispatch(createWallet(input))
+              if (createWallet.fulfilled.match(result)) {
+                next()
+                return null
+              }
+              return result.payload ?? null
+            }}
+          />
+        </FormStep>
+      )}
+      {step === 'recipients' && (
+        <FormStep
+          title="Create First Recipient/Beneficiary"
+          done={steps[index]?.done(onboarding) ?? false}
+          doneText="Done. You can add more beneficiaries from the Destination page any time."
+          formId={beneficiaryFormId}
+          saving={beneficiaryMutation.status === 'loading'}
+          onBack={back}
+          onNext={next}
+        >
+          <AddBeneficiaryForm
+            id={beneficiaryFormId}
+            onSubmit={async (input) => {
+              const result = await dispatch(createBeneficiary(input))
+              if (createBeneficiary.fulfilled.match(result)) {
+                next()
+                return null
+              }
+              return result.payload ?? null
+            }}
+          />
+        </FormStep>
+      )}
+      {step === 'rules' && (
         <div className="grid gap-5">
-          <h3 className="text-lg font-medium text-gray-900">
-            {step === 'wallets'
-              ? 'Create First Wallet'
-              : step === 'recipients'
-                ? 'Create First Recipient/Beneficiary'
-                : 'Create First Split Rule'}
-          </h3>
+          <h3 className="text-lg font-medium text-gray-900">Create First Split Rule</h3>
           <p className="text-sm text-gray-700">
             {steps[index]?.done(onboarding)
-              ? 'Done. You can add more from the page below any time.'
-              : step === 'wallets'
-                ? 'Wallets are savings pockets your salary is split into. Create one from the Destination page.'
-                : step === 'recipients'
-                  ? 'Beneficiaries are people or accounts you send part of your salary to. Add one from the Destination page.'
-                  : 'Rules decide how much goes where on every payday. Create one from the Split Rules page.'}
+              ? 'Done. You can add more rules from the Split Rules page any time.'
+              : 'Rules decide how much goes where on every payday. Create one from the Split Rules page.'}
           </p>
           <Link
-            to={step === 'rules' ? paths.splitRules : paths.destinations}
+            to={paths.splitRules}
             className={buttonClasses({ variant: 'outline', size: 'lg' })}
             onClick={onClose}
           >
-            {step === 'wallets'
-              ? 'Go to wallets'
-              : step === 'recipients'
-                ? 'Go to beneficiaries'
-                : 'Go to split rules'}
+            Go to split rules
           </Link>
           <div className="grid grid-cols-2 gap-3 border-t border-gray-200 pt-5">
             <Button variant="secondary" size="lg" onClick={back}>
               Go Back
             </Button>
             <Button size="lg" onClick={next}>
-              {index === steps.length - 1 ? 'Finish for now' : 'Next'}
+              Finish for now
             </Button>
           </div>
         </div>
@@ -254,5 +297,49 @@ function IncomeStep({
         </Button>
       </div>
     </form>
+  )
+}
+
+interface FormStepProps {
+  title: string
+  done: boolean
+  doneText: string
+  formId: string
+  saving: boolean
+  onBack: () => void
+  onNext: () => void
+  children: ReactNode
+}
+
+/** Steps 2–3: the feature form in the body, "Go Back" / "Next" in the footer (Next submits the form). */
+function FormStep({
+  title,
+  done,
+  doneText,
+  formId,
+  saving,
+  onBack,
+  onNext,
+  children,
+}: FormStepProps) {
+  return (
+    <div className="grid gap-5">
+      <h3 className="text-lg font-medium text-gray-900">{title}</h3>
+      {done ? <p className="text-sm text-gray-700">{doneText}</p> : children}
+      <div className="grid grid-cols-2 gap-3 border-t border-gray-200 pt-5">
+        <Button variant="secondary" size="lg" onClick={onBack} disabled={saving}>
+          Go Back
+        </Button>
+        {done ? (
+          <Button size="lg" onClick={onNext}>
+            Next
+          </Button>
+        ) : (
+          <Button size="lg" type="submit" form={formId} loading={saving}>
+            Next
+          </Button>
+        )}
+      </div>
+    </div>
   )
 }

@@ -27,7 +27,11 @@ vi.mock('@/api/salaryAccount', () => ({
   salaryAccountApi: { get: vi.fn(), simulateCredit: vi.fn() },
 }))
 vi.mock('@/api/transactions', () => ({ transactionsApi: { list: vi.fn(), get: vi.fn() } }))
-vi.mock('@/api/wallets', () => ({ walletsApi: { list: vi.fn() } }))
+vi.mock('@/api/wallets', () => ({
+  walletsApi: { list: vi.fn(), accentColors: vi.fn().mockResolvedValue([]) },
+}))
+vi.mock('@/api/categories', () => ({ categoriesApi: { list: vi.fn().mockResolvedValue([]) } }))
+vi.mock('@/api/banks', () => ({ banksApi: { list: vi.fn().mockResolvedValue([]) } }))
 vi.mock('@/api/notifications', () => ({ notificationsApi: { list: vi.fn() } }))
 
 const routes: RouteObject[] = [

@@ -1,6 +1,6 @@
-import { createBrowserRouter, Navigate, type RouteObject } from 'react-router-dom'
+import { createBrowserRouter, type RouteObject } from 'react-router-dom'
 import { paths } from './routes'
-import { RequireAuth, RedirectIfAuthenticated } from '@/features/auth/components/guards'
+import { HomeRoute, RequireAuth, RedirectIfAuthenticated } from '@/features/auth/components/guards'
 import { AppShell } from '@/components/layout/AppShell'
 import { RouteErrorBoundary } from '@/components/layout/RouteErrorBoundary'
 import { NotFoundPage } from '@/components/layout/NotFoundPage'
@@ -10,7 +10,11 @@ export const routes: RouteObject[] = [
   {
     errorElement: <RouteErrorBoundary />,
     children: [
-      { path: paths.home, element: <Navigate to={paths.dashboard} replace /> },
+      {
+        path: paths.home,
+        element: <HomeRoute />,
+        children: [{ index: true, lazy: () => import('@/features/landing/pages/LandingPage') }],
+      },
       {
         element: <RedirectIfAuthenticated />,
         children: [
@@ -40,6 +44,14 @@ export const routes: RouteObject[] = [
               {
                 path: paths.destinations,
                 lazy: () => import('@/features/wallets/pages/DestinationsPage'),
+              },
+              {
+                path: paths.wallet(':id'),
+                lazy: () => import('@/features/wallets/pages/WalletDetailPage'),
+              },
+              {
+                path: paths.beneficiary(':id'),
+                lazy: () => import('@/features/beneficiaries/pages/BeneficiaryDetailPage'),
               },
               {
                 path: paths.splitRules,
