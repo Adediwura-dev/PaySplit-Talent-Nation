@@ -12,6 +12,8 @@ export interface ModalProps {
   size?: 'sm' | 'md' | 'lg'
   /** Hide the close button and ignore Escape / backdrop clicks (use for mandatory steps). */
   dismissible?: boolean
+  /** `hero`: illustration (children) first, then the title and description centred under it. */
+  layout?: 'default' | 'hero'
   className?: string
 }
 
@@ -30,6 +32,7 @@ export function Modal({
   footer,
   size = 'md',
   dismissible = true,
+  layout = 'default',
   className,
 }: ModalProps) {
   const ref = useRef<HTMLDialogElement>(null)
@@ -80,8 +83,13 @@ export function Modal({
     >
       {open && (
         <div className="flex max-h-[calc(100dvh-2rem)] flex-col">
-          <header className="flex items-start justify-between gap-4 px-6 pt-6 pb-4">
-            <div className="min-w-0">
+          <header
+            className={cx(
+              'flex items-start justify-between gap-4 px-6',
+              layout === 'hero' ? 'absolute top-0 right-0 pt-4' : 'pt-6 pb-4',
+            )}
+          >
+            <div className={cx('min-w-0', layout === 'hero' && 'sr-only')}>
               <h2 id={titleId} className="text-2xl font-semibold text-gray-900">
                 {title}
               </h2>
@@ -102,7 +110,20 @@ export function Modal({
               </button>
             )}
           </header>
-          <div className="min-h-0 flex-1 overflow-y-auto px-6 pb-6">{children}</div>
+          <div
+            className={cx(
+              'min-h-0 flex-1 overflow-y-auto',
+              layout === 'hero' ? 'pb-6' : 'px-6 pb-6',
+            )}
+          >
+            {children}
+            {layout === 'hero' && (
+              <div className="px-6 pt-5 text-center" aria-hidden="true">
+                <p className="text-2xl font-medium text-gray-900">{title}</p>
+                {description && <p className="mt-2 text-base text-gray-700">{description}</p>}
+              </div>
+            )}
+          </div>
           {footer && <footer className="border-t border-gray-200 px-6 py-4">{footer}</footer>}
         </div>
       )}

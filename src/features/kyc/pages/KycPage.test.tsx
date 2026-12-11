@@ -173,7 +173,9 @@ describe('KycPage', () => {
     expect(kycApi.verifyLiveness).toHaveBeenCalledWith(selfie)
     const dialog = await screen.findByRole('dialog')
     expect(within(dialog).getByRole('heading', { name: 'Identity approved' })).toBeInTheDocument()
-    await userEvent.click(within(dialog).getByRole('button', { name: 'Continue to dashboard' }))
+    await userEvent.click(
+      within(dialog).getByRole('button', { name: 'Continue to Setup Checklist' }),
+    )
     await waitFor(() => expect(router.state.location.pathname).toBe('/dashboard'))
   })
 

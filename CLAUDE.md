@@ -212,7 +212,7 @@ Screens built from tokens + components without a frame; re-match when the frame 
 
 - Sign in, sign up (names + email, 6-digit code, create password), forgot / reset password
 - "Welcome to PaySplit" modal after password set, "Sign out of Paysplit?" modal
-- "Identity Approved" modal after liveness; the KYC left-panel illustration (an icon stands in)
+- The KYC left-panel illustration (an icon stands in)
 - Create Wallet / Add Beneficiary / Edit Wallet / Move modals (standalone)
 - Dashboard: receipt-less "Export" button (links to Transactions until Phase 7), account-details
   modal, notification carousel, setup modal steps 2–4 (placeholders), simulate-credit modal
@@ -226,7 +226,10 @@ Screens built from tokens + components without a frame; re-match when the frame 
   27 schemas), so the YAML is the single copy.
 - Design exports received (all 1440px desktop, SVG source + PNG render):
   - `docs/design/auth/`: landing page + blurred backdrop.
-  - `docs/design/kyc/`: 5 KYC wizard frames (Profile Basics, Nigeria / International identity, Liveness).
+  - `docs/design/kyc/`: 5 KYC wizard frames (Profile Basics, Nigeria / International identity, Liveness)
+    and `identity-approved-modal.png` (received 2026-12-11): starburst backdrop, large check in a
+    dark-to-blue circle, centred "Identity Approved" + the API `detail` copy, full-width "Continue to
+    Setup Checklist". `Modal` gained `layout="hero"` for this centred title-under-illustration form.
   - `docs/design/onboarding-modal/`: 4 frames of the "Configure your Salary Partitions" modal
     (Income, Wallets, Recipients, Rules) over a dimmed dashboard. Modal copy says "5 steps" but
     shows 4; contract says 4-step. Use 4.
@@ -276,7 +279,7 @@ Screens built from tokens + components without a frame; re-match when the frame 
   - Nav label differs between frames: KYC frames say "My Wallet", dashboard frames say "Destination"
     (wallets + beneficiaries). Use "Destination" (newer frames) unless the user says otherwise.
   - Balance has a show/hide eye toggle; account number is masked to its last 4 digits.
-    Still missing: sign-in / sign-up, "Identity Approved" modal, Create Wallet /
+    Still missing: sign-in / sign-up, Create Wallet /
     Add Beneficiary / Edit Wallet / Move modals, Edit Rule modal, notifications page, and any
     mobile frames.
 - Figma SVG exports outline all text, so font family/size must be measured from the render.
