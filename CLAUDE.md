@@ -121,11 +121,16 @@ rendered by `App` in dev until the router lands in Phase 2 (excluded from the pr
 - Design exports received (all 1440px desktop, SVG source + PNG render):
   - `docs/design/auth/`: landing page + blurred backdrop.
   - `docs/design/kyc/`: 5 KYC wizard frames (Profile Basics, Nigeria / International identity, Liveness).
-  - `docs/design/dashboard/`: 4 frames of the "Configure your Salary Partitions" onboarding modal
-    (Income, Wallets, Recipients, Rules) over a dimmed dashboard. `dashboard-3` is tallest and
-    shows Recent Activity table + Wallets list underneath. Modal copy says "5 steps" but shows 4;
-    contract says 4-step. Use 4.
-    Still missing: an un-dimmed dashboard, sign-in / sign-up, "Identity Approved" modal, split-rules
+  - `docs/design/onboarding-modal/`: 4 frames of the "Configure your Salary Partitions" modal
+    (Income, Wallets, Recipients, Rules) over a dimmed dashboard. Modal copy says "5 steps" but
+    shows 4; contract says 4-step. Use 4.
+  - `docs/design/dashboard/`: `dashboard.png` populated dashboard (2x, 1440 logical), `dashboard-2.png`
+    empty new-user dashboard with the "Complete Onboarding" banner and empty states, `dashboard-1.png`
+    the same blurred (modal backdrop). SVG sources for the first two.
+  - Nav label differs between frames: KYC frames say "My Wallet", dashboard frames say "Destination"
+    (wallets + beneficiaries). Use "Destination" (newer frames) unless the user says otherwise.
+  - Balance has a show/hide eye toggle; account number is masked to its last 4 digits.
+    Still missing: sign-in / sign-up, "Identity Approved" modal, split-rules
     page, wallets, beneficiaries, transactions, settings, notifications, and any mobile frames.
 - Figma SVG exports outline all text, so font family/size must be measured from the render.
   To rasterise an SVG frame: headless Edge, `--window-size=1440,951 --screenshot=out.png file:///...svg`.
