@@ -1,0 +1,126 @@
+{
+  "request": {
+    "method": "PATCH",
+    "path": "/api/v1/users/me",
+    "body": {
+      "phoneNumber": "+2348030000000"
+    }
+  },
+  "status": 200,
+  "response": {
+    "user": {
+      "id": "00000000-0000-4000-8000-000000000001",
+      "createdAt": "2026-12-11T07:12:19.624Z",
+      "updatedAt": "2026-12-11T21:47:21.683Z",
+      "deletedAt": null,
+      "email": "user@example.com",
+      "firstName": "Ada",
+      "lastName": "Okafor",
+      "phoneNumber": "+2348030000000",
+      "countryCode": "<redacted>",
+      "currencyCode": "<redacted>",
+      "profileImageUrl": null,
+      "isEmailVerified": true,
+      "passwordSetAt": "<redacted>",
+      "kycStatus": "approved",
+      "isActive": true,
+      "roleId": "00000000-0000-4000-8000-000000000002",
+      "lastLoginAt": "2026-12-11T07:14:24.707Z",
+      "deactivatedAt": null,
+      "role": "user"
+    },
+    "accountId": "USER68B696B9",
+    "memberSince": "2026-12-11T07:12:19.624Z",
+    "tier": 2,
+    "namesLocked": true,
+    "salaryAccount": {
+      "status": "active",
+      "accountNumber": "0123456789",
+      "maskedAccountNumber": "*****4732",
+      "bankName": "Wema bank",
+      "accounts": [
+        {
+          "bankName": "Wema bank",
+          "accountNumber": "0123456789",
+          "accountName": "Ada Okafor"
+        },
+        {
+          "bankName": "Sterling bank",
+          "accountNumber": "0123456789",
+          "accountName": "Ada Okafor"
+        }
+      ],
+      "actionRequired": null,
+      "balance": 100000003,
+      "currency": "NGN",
+      "accountName": "Ada Okafor"
+    },
+    "income": {
+      "employerName": "Talent Nation",
+      "monthlyAmount": 85000000,
+      "currency": "NGN",
+      "paydayDay": 28,
+      "paydayLabel": "28th",
+      "nextPayday": "2026-12-28",
+      "updatedAt": "2026-12-11T20:12:57.884Z"
+    },
+    "security": {
+      "passwordLastUpdated": "2026-12-11T07:14:22.223Z"
+    },
+    "notificationPreferences": {
+      "preferences": {
+        "push": {
+          "salaryReceived": true,
+          "splitCompleted": true,
+          "transferUpdates": true,
+          "accountUpdates": true
+        },
+        "sms": {
+          "salaryReceived": true,
+          "splitCompleted": false,
+          "transferUpdates": true,
+          "accountUpdates": true
+        },
+        "email": {
+          "salaryReceived": true,
+          "splitCompleted": true,
+          "transferUpdates": true,
+          "accountUpdates": true
+        }
+      },
+      "topics": {
+        "salaryReceived": "Salary received in your PaySplit account",
+        "splitCompleted": "Split rules ran and money was distributed",
+        "transferUpdates": "Beneficiary transfer succeeded, failed or was reversed",
+        "accountUpdates": "Security and account updates (KYC, password, setup)"
+      },
+      "deliveredChannels": [
+        "email"
+      ]
+    },
+    "onboarding": {
+      "emailVerified": true,
+      "passwordSet": true,
+      "profileCompleted": true,
+      "kycStatus": "approved",
+      "kyc": {
+        "identityStatus": "passed",
+        "livenessStatus": "passed"
+      },
+      "setupChecklist": {
+        "salaryDateSet": true,
+        "hasWallet": true,
+        "hasBeneficiary": true,
+        "hasSplitRule": false,
+        "completed": false
+      },
+      "progress": {
+        "signupCompleted": true,
+        "kycCompleted": true,
+        "setupCompleted": false,
+        "percent": 67
+      },
+      "nextStep": "setup"
+    }
+  }
+}

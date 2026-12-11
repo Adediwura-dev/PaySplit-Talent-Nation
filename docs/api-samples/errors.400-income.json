@@ -1,0 +1,22 @@
+{
+  "request": {
+    "method": "PUT",
+    "path": "/api/v1/setup/income",
+    "body": {
+      "employerName": "",
+      "monthlyAmount": 0,
+      "paydayDay": 32
+    }
+  },
+  "status": 400,
+  "response": {
+    "message": [
+      "employerName must be longer than or equal to 2 characters",
+      "employerName should not be empty",
+      "monthlyAmount must not be less than 100",
+      "paydayDay must not be greater than 31"
+    ],
+    "error": "Bad Request",
+    "statusCode": 400
+  }
+}

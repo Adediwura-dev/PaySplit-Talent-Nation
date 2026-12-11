@@ -1,0 +1,16 @@
+{
+  "request": {
+    "method": "PATCH",
+    "path": "/api/v1/users/me",
+    "body": {
+      "phoneNumber": "+2348030000000"
+    }
+  },
+  "status": 422,
+  "response": {
+    "statusCode": 422,
+    "error": "Unprocessable Entity",
+    "code": "INVALID_PHONE",
+    "message": "Enter a valid phone number."
+  }
+}

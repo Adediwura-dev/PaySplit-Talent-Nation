@@ -1,0 +1,19 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/notifications/{id}/read"
+  },
+  "status": 200,
+  "response": {
+    "id": "00000000-0000-4000-8000-000000000003",
+    "type": "split_completed",
+    "title": "Salary split complete",
+    "body": "Your salary was split: ₦100,000.00 to wallets.",
+    "data": {
+      "splitRunId": "00000000-0000-4000-8000-000000000004"
+    },
+    "read": true,
+    "readAt": "2026-12-11T21:47:38.899Z",
+    "createdAt": "2026-12-11T20:58:46.138Z"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "request": {
+    "method": "DELETE",
+    "path": "/api/v1/users/me/profile-image"
+  },
+  "status": 200,
+  "response": {
+    "message": "Profile picture removed",
+    "profileImageUrl": null
+  }
+}

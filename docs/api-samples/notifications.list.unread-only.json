@@ -1,0 +1,78 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/notifications?unreadOnly=true&limit=5"
+  },
+  "status": 200,
+  "response": {
+    "data": [
+      {
+        "id": "00000000-0000-4000-8000-000000000003",
+        "type": "split_completed",
+        "title": "Salary split complete",
+        "body": "Your salary was split: ₦100,000.00 to wallets.",
+        "data": {
+          "splitRunId": "00000000-0000-4000-8000-000000000004"
+        },
+        "read": false,
+        "readAt": null,
+        "createdAt": "2026-12-11T20:58:46.138Z"
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000000005",
+        "type": "split_partial",
+        "title": "Salary split partly complete",
+        "body": "₦600,000.01 was split (₦600,000.01 to wallets), but some rules were skipped or failed. Open the split details to see why.",
+        "data": {
+          "splitRunId": "00000000-0000-4000-8000-000000000006"
+        },
+        "read": false,
+        "readAt": null,
+        "createdAt": "2026-12-11T20:12:47.113Z"
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000000007",
+        "type": "split_completed",
+        "title": "Salary split complete",
+        "body": "Your salary was split: ₦1,000,000.03 to wallets.",
+        "data": {
+          "splitRunId": "00000000-0000-4000-8000-000000000008"
+        },
+        "read": false,
+        "readAt": null,
+        "createdAt": "2026-12-11T20:12:28.829Z"
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000000009",
+        "type": "split_partial",
+        "title": "Salary split partly complete",
+        "body": "₦160,300.93 was split (₦160,300.93 to wallets), but some rules were skipped or failed. Open the split details to see why.",
+        "data": {
+          "splitRunId": "00000000-0000-4000-8000-000000000010"
+        },
+        "read": false,
+        "readAt": null,
+        "createdAt": "2026-12-11T20:00:58.513Z"
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000000011",
+        "type": "split_partial",
+        "title": "Salary split partly complete",
+        "body": "₦128,047.65 was split (₦128,047.65 to wallets), but some rules were skipped or failed. Open the split details to see why.",
+        "data": {
+          "splitRunId": "00000000-0000-4000-8000-000000000012"
+        },
+        "read": false,
+        "readAt": null,
+        "createdAt": "2026-12-11T19:59:59.033Z"
+      }
+    ],
+    "pagination": {
+      "total": 15,
+      "page": 1,
+      "limit": 5,
+      "pages": 3
+    },
+    "unreadCount": 15
+  }
+}

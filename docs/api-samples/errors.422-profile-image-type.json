@@ -1,0 +1,14 @@
+{
+  "request": {
+    "method": "PUT",
+    "path": "/api/v1/users/me/profile-image",
+    "body": "multipart/form-data: image=<x.svg, image/svg+xml, 41 bytes>"
+  },
+  "status": 422,
+  "response": {
+    "statusCode": 422,
+    "error": "Unprocessable Entity",
+    "code": "INVALID_IMAGE",
+    "message": "Image must be a PNG, JPG or WebP"
+  }
+}

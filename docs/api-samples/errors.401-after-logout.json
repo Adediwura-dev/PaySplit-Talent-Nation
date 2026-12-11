@@ -1,0 +1,12 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/auth/me"
+  },
+  "status": 401,
+  "response": {
+    "message": "Your session has ended. Please sign in again.",
+    "error": "Unauthorized",
+    "statusCode": 401
+  }
+}

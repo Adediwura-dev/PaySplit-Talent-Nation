@@ -1,0 +1,13 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/notifications/{id}/read"
+  },
+  "status": 404,
+  "response": {
+    "statusCode": 404,
+    "error": "Not Found",
+    "code": "NOTIFICATION_NOT_FOUND",
+    "message": "Notification not found."
+  }
+}

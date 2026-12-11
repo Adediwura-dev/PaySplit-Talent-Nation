@@ -1,0 +1,13 @@
+{
+  "request": {
+    "method": "PUT",
+    "path": "/api/v1/users/me/profile-image",
+    "body": "multipart/form-data: image=<big.png, image/png, 5243904 bytes>"
+  },
+  "status": 413,
+  "response": {
+    "message": "File too large",
+    "error": "Payload Too Large",
+    "statusCode": 413
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "request": {
+    "method": "PUT",
+    "path": "/api/v1/users/me/notification-preferences",
+    "body": {
+      "sms": {
+        "splitCompleted": "yes"
+      }
+    }
+  },
+  "status": 400,
+  "response": {
+    "message": [
+      "sms.splitCompleted must be a boolean value"
+    ],
+    "error": "Bad Request",
+    "statusCode": 400
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "request": {
+    "method": "PUT",
+    "path": "/api/v1/setup/income",
+    "body": {
+      "employerName": "Talent Nation",
+      "monthlyAmount": 85000000,
+      "paydayDay": 31
+    }
+  },
+  "status": 200,
+  "response": {
+    "income": {
+      "employerName": "Talent Nation",
+      "monthlyAmount": 85000000,
+      "currency": "NGN",
+      "paydayDay": 31,
+      "paydayLabel": "31st",
+      "nextPayday": "2026-12-31",
+      "updatedAt": "2026-12-11T21:47:27.428Z"
+    },
+    "onboarding": {
+      "emailVerified": true,
+      "passwordSet": true,
+      "profileCompleted": true,
+      "kycStatus": "approved",
+      "kyc": {
+        "identityStatus": "passed",
+        "livenessStatus": "passed"
+      },
+      "setupChecklist": {
+        "salaryDateSet": true,
+        "hasWallet": true,
+        "hasBeneficiary": true,
+        "hasSplitRule": false,
+        "completed": false
+      },
+      "progress": {
+        "signupCompleted": true,
+        "kycCompleted": true,
+        "setupCompleted": false,
+        "percent": 67
+      },
+      "nextStep": "setup"
+    }
+  }
+}

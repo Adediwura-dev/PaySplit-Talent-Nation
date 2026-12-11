@@ -1,0 +1,43 @@
+{
+  "request": {
+    "method": "PUT",
+    "path": "/api/v1/users/me/notification-preferences",
+    "body": {
+      "sms": {
+        "splitCompleted": true
+      }
+    }
+  },
+  "status": 200,
+  "response": {
+    "preferences": {
+      "push": {
+        "salaryReceived": true,
+        "splitCompleted": true,
+        "transferUpdates": true,
+        "accountUpdates": true
+      },
+      "sms": {
+        "salaryReceived": true,
+        "splitCompleted": true,
+        "transferUpdates": true,
+        "accountUpdates": true
+      },
+      "email": {
+        "salaryReceived": true,
+        "splitCompleted": true,
+        "transferUpdates": true,
+        "accountUpdates": true
+      }
+    },
+    "topics": {
+      "salaryReceived": "Salary received in your PaySplit account",
+      "splitCompleted": "Split rules ran and money was distributed",
+      "transferUpdates": "Beneficiary transfer succeeded, failed or was reversed",
+      "accountUpdates": "Security and account updates (KYC, password, setup)"
+    },
+    "deliveredChannels": [
+      "email"
+    ]
+  }
+}

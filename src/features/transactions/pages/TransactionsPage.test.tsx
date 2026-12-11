@@ -172,7 +172,7 @@ describe('TransactionsPage', () => {
     expect(within(dialog).getByText('Emergency Buffer <b>rule</b>')).toBeInTheDocument()
     expect(dialog.querySelector('b')).toBeNull()
     expect(within(dialog).getByRole('link', { name: 'View your split rules' })).toBeInTheDocument()
-    await userEvent.click(within(dialog).getByRole('button', { name: 'Print receipt' }))
+    await userEvent.click(within(dialog).getByRole('button', { name: 'Export receipt' }))
     expect(print).toHaveBeenCalledTimes(1)
     await userEvent.click(within(dialog).getByRole('button', { name: 'Close' }))
     expect(router.state.location.pathname).toBe('/transactions')

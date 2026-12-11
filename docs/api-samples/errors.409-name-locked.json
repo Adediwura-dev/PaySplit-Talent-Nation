@@ -1,0 +1,16 @@
+{
+  "request": {
+    "method": "PATCH",
+    "path": "/api/v1/users/me",
+    "body": {
+      "firstName": "Ada"
+    }
+  },
+  "status": 409,
+  "response": {
+    "statusCode": 409,
+    "error": "Conflict",
+    "code": "NAME_LOCKED",
+    "message": "Your name is verified against your ID and can no longer be changed. Contact support if it is wrong."
+  }
+}

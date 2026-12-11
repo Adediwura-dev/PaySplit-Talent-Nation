@@ -1,0 +1,12 @@
+{
+  "request": {
+    "method": "PUT",
+    "path": "/api/v1/users/me/profile-image",
+    "body": "multipart/form-data: image=<avatar.png, image/png, 70 bytes>"
+  },
+  "status": 200,
+  "response": {
+    "message": "Profile picture updated",
+    "profileImageUrl": "<redacted>"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/notifications/read-all"
+  },
+  "status": 200,
+  "response": {
+    "updated": 14
+  }
+}

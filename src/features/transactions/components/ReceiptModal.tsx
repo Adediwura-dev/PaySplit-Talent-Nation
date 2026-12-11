@@ -12,7 +12,7 @@ export interface ReceiptModalProps {
 
 /**
  * "Transaction Details" modal (docs/design/transactions/receipt-modal.png). The frame's "Export"
- * is "Print receipt": the browser's print dialog, where the user can save a PDF.
+ * is "Export receipt": the browser's print dialog, where the user can save a PDF.
  */
 export function ReceiptModal({ id, onClose }: ReceiptModalProps) {
   const dispatch = useAppDispatch()
@@ -40,7 +40,7 @@ export function ReceiptModal({ id, onClose }: ReceiptModalProps) {
         ) : (
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
             <p className="text-xs text-gray-600">
-              Choose “Save as PDF” in the print dialog to download it.
+              Opens the print dialog. Choose Save as PDF to download.
             </p>
             <Button
               variant="outline"
@@ -49,7 +49,7 @@ export function ReceiptModal({ id, onClose }: ReceiptModalProps) {
               leadingIcon={<ReceiptIcon size={18} />}
               onClick={() => window.print()}
             >
-              Print receipt
+              Export receipt
             </Button>
           </div>
         )
