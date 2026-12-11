@@ -34,8 +34,8 @@ export function ErrorState({
       <div className="mb-4 flex size-12 items-center justify-center rounded-full bg-danger-50 text-danger-700">
         {offline ? <WifiOffIcon size={24} /> : <AlertCircleIcon size={24} />}
       </div>
-      <h3 className="text-base font-semibold text-gray-900">{heading}</h3>
-      <p className="mt-1 max-w-sm text-sm text-gray-600">{body}</p>
+      <h2 className="text-base font-semibold text-gray-900">{heading}</h2>
+      <p className="mt-1 max-w-sm text-sm text-gray-700">{body}</p>
       {onRetry && (
         <Button
           variant="secondary"

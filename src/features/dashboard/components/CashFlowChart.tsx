@@ -131,7 +131,7 @@ export function CashFlowChart({ cashFlow, loading, range, onRangeChange }: CashF
           <svg
             viewBox={`0 0 ${W} ${H}`}
             className="h-auto w-full min-w-[600px]"
-            role="img"
+            role="group"
             aria-label={`Bar chart: money to wallets above the line and to beneficiaries below, per ${cashFlow?.granularity === 'day' ? 'day' : 'month'}. Use the table view for exact figures.`}
           >
             {ticks.map((t) => {
@@ -168,7 +168,7 @@ export function CashFlowChart({ cashFlow, loading, range, onRangeChange }: CashF
                   onMouseLeave={() => setActive(null)}
                   onFocus={() => setActive(i)}
                   onBlur={() => setActive(null)}
-                  className="outline-none"
+                  className="rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                 >
                   <rect
                     x={PAD.left + slot * i}

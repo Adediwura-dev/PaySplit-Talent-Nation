@@ -95,33 +95,37 @@ export function PartitionCard({ partition }: PartitionCardProps) {
           </figcaption>
         </figure>
 
-        <dl className="mt-2 grid grid-cols-2 gap-3">
-          <Link
-            to={paths.destinations}
-            className="focus-ring flex items-center justify-between rounded border-l-4 pl-3 text-gray-900"
-            style={{ borderColor: '#2986c4' }}
-          >
-            <div>
-              <dd className="text-lg font-semibold">
-                {partition ? formatNaira(partition.toWallets) : '–'}
-              </dd>
-              <dt className="text-xs text-gray-700">Wallets</dt>
-            </div>
-            <ChevronRightIcon size={16} />
-          </Link>
-          <Link
-            to={paths.destinations}
-            className="focus-ring flex items-center justify-between rounded border-l-4 border-gray-900 pl-3 text-gray-900"
-          >
-            <div>
-              <dd className="text-lg font-semibold">
-                {partition ? formatNaira(partition.toBeneficiaries) : '–'}
-              </dd>
-              <dt className="text-xs text-gray-700">Beneficiaries</dt>
-            </div>
-            <ChevronRightIcon size={16} />
-          </Link>
-        </dl>
+        <ul className="mt-2 grid grid-cols-2 gap-3">
+          <li>
+            <Link
+              to={paths.destinations}
+              className="focus-ring flex items-center justify-between rounded border-l-4 pl-3 text-gray-900"
+              style={{ borderColor: '#2986c4' }}
+            >
+              <span>
+                <span className="block text-lg font-semibold">
+                  {partition ? formatNaira(partition.toWallets) : '–'}
+                </span>
+                <span className="block text-xs text-gray-700">Wallets</span>
+              </span>
+              <ChevronRightIcon size={16} />
+            </Link>
+          </li>
+          <li>
+            <Link
+              to={paths.destinations}
+              className="focus-ring flex items-center justify-between rounded border-l-4 border-gray-900 pl-3 text-gray-900"
+            >
+              <span>
+                <span className="block text-lg font-semibold">
+                  {partition ? formatNaira(partition.toBeneficiaries) : '–'}
+                </span>
+                <span className="block text-xs text-gray-700">Beneficiaries</span>
+              </span>
+              <ChevronRightIcon size={16} />
+            </Link>
+          </li>
+        </ul>
       </div>
     </section>
   )

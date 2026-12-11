@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { useAppSelector } from '@/app/hooks'
 import { paths } from '@/app/routes'
-import { Card, Button, ChevronRightIcon } from '@/components/ui'
+import { Card, ChevronRightIcon, buttonClasses } from '@/components/ui'
 import { selectIsKycApproved, selectOnboarding } from '../authSlice'
 
 export interface KycGateProps {
@@ -35,10 +35,9 @@ export function KycGate({ featureLabel, children }: KycGateProps) {
           </p>
         </div>
         {!pending && (
-          <Link to={paths.kyc} className="shrink-0">
-            <Button trailingIcon={<ChevronRightIcon size={18} />} tabIndex={-1}>
-              Complete verification
-            </Button>
+          <Link to={paths.kyc} className={buttonClasses({ className: 'shrink-0' })}>
+            Complete verification
+            <ChevronRightIcon size={18} />
           </Link>
         )}
       </div>

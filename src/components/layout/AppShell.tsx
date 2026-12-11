@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react'
-import { NavLink, Outlet } from 'react-router-dom'
+import { useEffect, useRef, useState } from 'react'
+import { NavLink, Outlet, useLocation } from 'react-router-dom'
 import { useAppDispatch, useAppSelector } from '@/app/hooks'
 import { paths } from '@/app/routes'
 import {
@@ -36,6 +36,17 @@ export function AppShell() {
   const unreadCount = useAppSelector(selectUnreadCount)
   const [menuOpen, setMenuOpen] = useState(false)
   const [signOutOpen, setSignOutOpen] = useState(false)
+  const mainRef = useRef<HTMLElement>(null)
+  const { pathname } = useLocation()
+  const firstPath = useRef(pathname)
+
+  // In-app navigation keeps focus wherever it was (often a link that no longer exists), so each
+  // route change moves it to the main region; the first render leaves the browser's focus alone.
+  useEffect(() => {
+    if (pathname === firstPath.current) return
+    firstPath.current = pathname
+    mainRef.current?.focus({ preventScroll: true })
+  }, [pathname])
 
   // Unread count for the bell: fetched once per app load (plus whenever a page refetches the
   // list); no polling, by design.
@@ -164,7 +175,9 @@ export function AppShell() {
 
       <main
         id="main"
-        className="mx-auto w-full max-w-[1440px] flex-1 px-4 pt-6 pb-24 sm:px-9 md:pb-10"
+        ref={mainRef}
+        tabIndex={-1}
+        className="mx-auto w-full max-w-[1440px] flex-1 px-4 pt-6 pb-24 outline-none sm:px-9 md:pb-10"
       >
         <Suspense
           fallback={

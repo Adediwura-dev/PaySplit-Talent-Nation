@@ -101,7 +101,7 @@ export function IdentityStep({
           />
         </div>
         {country && (!nigeriaAllowed || !internationalAllowed) && (
-          <p className="mt-2 text-xs text-gray-600">
+          <p className="mt-2 text-xs text-gray-700">
             Based on your country ({country.name}),{' '}
             {nigeriaAllowed ? 'BVN or NIN' : 'a passport or driver’s license'} is accepted.
           </p>
@@ -169,7 +169,7 @@ function RegionCard({
         className={cx('flex-1', disabled ? 'cursor-not-allowed' : 'cursor-pointer')}
       >
         <span className="block text-sm font-medium text-gray-900">{label}</span>
-        <span className="block text-xs text-gray-600">{sub}</span>
+        <span className="block text-xs text-gray-700">{sub}</span>
       </label>
       <input
         id={id}
@@ -178,7 +178,7 @@ function RegionCard({
         checked={checked}
         disabled={disabled}
         onChange={onChange}
-        className="size-5 accent-gray-900"
+        className="focus-ring size-5 accent-gray-900"
       />
     </div>
   )
@@ -208,7 +208,7 @@ function SegmentedControl<T extends string>({
               'touch-target cursor-pointer rounded-md px-3 py-1.5 text-sm transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-primary',
               value === opt.value
                 ? 'bg-gray-200 font-medium text-gray-900'
-                : 'text-gray-600 hover:text-gray-900',
+                : 'text-gray-700 hover:text-gray-900',
             )}
           >
             <input

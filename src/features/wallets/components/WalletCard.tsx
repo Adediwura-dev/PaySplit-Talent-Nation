@@ -30,9 +30,9 @@ export function WalletCard({ wallet }: WalletCardProps) {
           <CategoryIcon slug={wallet.category.slug} size={24} />
         </span>
         <div className="min-w-0 flex-1">
-          <h3 id={`wallet-${wallet.id}`} className="truncate text-lg font-medium text-gray-900">
+          <h2 id={`wallet-${wallet.id}`} className="truncate text-lg font-medium text-gray-900">
             {wallet.name}
-          </h3>
+          </h2>
           <p className="text-sm text-gray-700">{wallet.category.name}</p>
         </div>
         <p className="shrink-0 text-xl font-semibold whitespace-nowrap text-gray-900 tabular-nums max-sm:basis-full sm:text-2xl">
