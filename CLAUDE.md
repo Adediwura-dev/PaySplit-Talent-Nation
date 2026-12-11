@@ -119,18 +119,26 @@ Path alias: `@/` -> `src/`.
 
 ## Feature status
 
-| Screen                                    | Status      |
-| ----------------------------------------- | ----------- |
-| Sign up / sign in                         | not started |
-| KYC verification flow                     | not started |
-| Dashboard                                 | not started |
-| Split-rule builder (+ money tests)        | not started |
-| Beneficiaries and wallets                 | not started |
-| Transactions, detail, receipts/statements | not started |
-| Settings and notifications                | not started |
+| Screen                                    | Status                                 |
+| ----------------------------------------- | -------------------------------------- |
+| Sign up / sign in (+ forgot password)     | done (Phase 2; visuals pending frames) |
+| KYC verification flow                     | not started                            |
+| Dashboard                                 | not started                            |
+| Split-rule builder (+ money tests)        | not started                            |
+| Beneficiaries and wallets                 | not started                            |
+| Transactions, detail, receipts/statements | not started                            |
+| Settings and notifications                | not started                            |
 
-Phase 1 (setup, design tokens, UI components): done. Dev-only gallery at `src/dev/UiGallery.tsx` is
-rendered by `App` in dev until the router lands in Phase 2 (excluded from the production bundle).
+Phase 1 (setup, design tokens, UI components): done. Phase 2 (API client, auth, protected routing,
+app shell with nav + sign-out modal): done. Other routes render `PlaceholderPage` until their phase.
+The Phase 1 dev gallery was removed when the router landed.
+
+Phase 2 notes: `src/api/client.ts` exposes `configureClient({ getToken, onUnauthorized })` which
+`makeStore()` wires up (no store import inside the client). `retryPolicy` (GET-only, max 2, 300ms
+× 3^n) is mutable for tests. Requests that must not trigger the global 401 handler (login, verify,
+set password) pass `skipAuthHandling: true`. The root reducer resets every slice on
+`auth/sessionExpired` and `auth/logout/fulfilled`. `KycGate` wraps KYC-gated features. Route pages
+export `Component` (React Router `lazy`), which is the only allowed non-default page export.
 
 ## Needs Figma check
 
