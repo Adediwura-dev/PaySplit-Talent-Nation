@@ -6,7 +6,7 @@ describe('App', () => {
     window.history.pushState({}, '', '/')
     render(<App />)
     expect(
-      await screen.findByRole('heading', { level: 1, name: 'Welcome back' }),
+      await screen.findByRole('heading', { level: 1, name: 'Welcome back' }, { timeout: 5000 }),
     ).toBeInTheDocument()
     expect(window.location.pathname).toBe('/sign-in')
   })

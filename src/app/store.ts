@@ -1,12 +1,14 @@
 import { combineReducers, configureStore, type Action } from '@reduxjs/toolkit'
 import { configureClient } from '@/api/client'
 import { authReducer, initialAuthState, logout, signedOut } from '@/features/auth/authSlice'
+import { dashboardReducer } from '@/features/dashboard/dashboardSlice'
 import { kycReducer } from '@/features/kyc/kycSlice'
 import { clearSession, loadSession, onSessionRemovedElsewhere } from '@/features/auth/tokenStorage'
 
 const appReducer = combineReducers({
   auth: authReducer,
   kyc: kycReducer,
+  dashboard: dashboardReducer,
 })
 
 export type RootState = ReturnType<typeof appReducer>
