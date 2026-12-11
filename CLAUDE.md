@@ -188,7 +188,7 @@ Path alias: `@/` -> `src/`.
 | Split-rule builder (+ money tests)        | done (Phase 6)                                            |
 | Beneficiaries and wallets                 | done (Phase 5)                                            |
 | Transactions, detail, receipts/statements | done (Phase 7)                                            |
-| Settings and notifications                | not started                                               |
+| Settings and notifications                | done (Phase 8)                                            |
 
 Phase 1 (setup, design tokens, UI components): done. Phase 2 (API client, auth, protected routing,
 app shell with nav + sign-out modal): done. Phase 3 (KYC stepper: profile, Nigeria BVN/NIN,
@@ -264,14 +264,40 @@ dashboard's Recent Activity via `variant="compact"`) renders `TransactionRow`s o
 sign, a colour and an sr-only "Money in / out". `pending` reads "Processing"; while any row is
 processing the page shows a banner with a Refresh button and re-fetches every 30 s (visible tab
 only). The receipt is a modal at `/transactions/:id` (same lazy page; closing navigates back to
-the list with the query string kept); 404 → "Transaction not found". "Print receipt" calls
+the list with the query string kept); 404 → "Transaction not found". "Export receipt" calls
 `window.print()` and `src/styles/index.css` prints only the `.print-area` (no PDF library).
 "Export Statement CSV" goes through `exportStatement` (blob via axios, filename from
 `content-disposition`, `downloadBlob` with a revoked object URL; a header-only CSV is reported
 as "Nothing to export", a total above 5,000 is flagged as truncated). The axios interceptor decodes
 Blob error bodies so blob requests still yield `ApiError`. An inverted date range is blocked
-client-side (the API's `INVALID_DATE_RANGE`). The frame's row checkboxes were dropped (no bulk
-action exists).
+client-side (the API's `INVALID_DATE_RANGE`). The frame's row checkboxes were dropped (see
+"Deviations from Figma").
+
+Phase 8 notes: `src/api/users.ts` (profile, personal details, notification preferences, profile
+image) and the rewritten `src/api/notifications.ts` are typed from the Phase 8 samples. The
+Settings page follows `docs/design/settings/settings.png` (two columns, stacking below `lg`).
+`settingsSlice` holds the profile `Resource` plus one `Mutation` per form; personal details
+sends only the changed fields (`changedFields`), maps 409 `NAME_LOCKED` / 422 `INVALID_PHONE` onto
+the fields and locks the name inputs when `namesLocked`; the income form converts naira with
+`parseNaira`, flags a salary change in the hint and, after `PUT /setup/income`, reads
+`GET /split-rules/summary` and shows an inline over-allocation warning linking to Split Rules.
+Notification toggles are the new `Switch` (native checkbox with `role="switch"`, visible On / Off
+text), optimistic with per-request rollback in the slice; the channel tabs use short labels below
+`sm` so the card fits 360px. Profile image: `validateImageFile` now takes the allowed types (PNG /
+JPG / WebP, 5MB for avatars), one object URL at a time (revoked on replace, close and unmount),
+remove behind `ConfirmModal`, `Avatar` falls back to initials. Change password: live checklist
+from `passwordRequirements`, `PasswordInput` with `current-password` / `new-password`, and the
+`changePassword` auth thunk persists the fresh token the API returns (the old one is revoked at
+once, verified on the sandbox), so the user stays signed in here and other devices drop. The
+"Sign out of Paysplit?" modal moved to `SignOutModal` (shared by the header menu and Settings).
+`notificationsSlice` is the single store for notifications: `AppShell` fetches once per app load
+for the bell badge (`aria-label="Notifications, N unread"`), the dashboard hero reads the three
+newest from it, the page refetches on open and pages with "Load more"; mark-read / mark-all are
+optimistic with snapshot rollback (plain copies, since the drafts are mutated in place). No
+polling anywhere. `notificationLinks.ts` derives a destination only from `data`
+(`transactionId` → receipt, `splitRunId` → ledger, `nextStep` → KYC / dashboard); unknown
+shapes get no link. `withApiError` now passes `{ dispatch, getState }` to payload creators.
+`formatRelativeTime` ("5 min ago" … "Yesterday", then the date) pairs with `<time dateTime>`.
 
 Landing notes: "/" is `HomeRoute` (`src/features/auth/components/guards.tsx`): visitors get the
 lazy `LandingPage`; a restored session shows a spinner until `GET /auth/me` confirms it
@@ -302,9 +328,33 @@ if a frame arrives in `docs/design/`, named by screen):
   the delete confirm, the "Priority N" sub-line and "Paused" badge in the table
 - Transactions: direction / status / date filters row, mobile card list, processing banner,
   first-time and filtered empty states, "Transaction not found" state, print layout of the receipt
-- Notifications page
-- All mobile layouts (360 / 768 / 1280 derived from the desktop frames): bottom tab pill, bottom-sheet
-  modals, stacked dashboard cards, horizontally scrolling chart and tables
+- Settings: Change password modal, Change profile photo modal + remove confirm, the salary
+  over-allocation warning, the "salary account not issued yet" and empty-wallets states, the
+  loading skeleton and error state (the frame shows the populated page only)
+- Notifications page (list, "Load more", empty "You're all caught up", error with retry) and the
+  header bell's unread badge
+- All mobile layouts (360 / 768 / 1280 derived from the desktop frames): bottom tab pill,
+  bottom-sheet modals, stacked dashboard and settings cards, horizontally scrolling chart and tables
+
+## Deviations from Figma
+
+Frame elements changed on purpose (reused in the README):
+
+- Transactions list: the per-row checkboxes were dropped because the contract has no bulk
+  action (no multi-select delete, export or mark), so they would do nothing.
+- Receipt modal: "Export" became "Export receipt" with the helper text "Opens the print dialog.
+  Choose Save as PDF to download.", because there is no receipt-file endpoint and the browser's
+  print dialog is the download.
+- Sign-up modal: "Email or phone number" is "Email address" because the signup contract takes
+  email only.
+- Buttons use the AA-compliant `primary` blue instead of the frames' brand blue (contrast).
+- Landing hero: the App Store / Google Play badges became the two CTAs (no mobile apps exist);
+  "Blog" and "Contact" nav items were dropped (no pages).
+- Settings: the frame's notification toggle copy is lorem ipsum, so the labels and descriptions
+  come from the contract's four topics and the API's `topics` text; the "Here to help" card links
+  to a mailto (no support endpoint or page exists); the title reads "Profile & Settings".
+- Settings: the Account ID is shown in full (it is a public handle, not a bank detail); the salary
+  account number is masked to its last 4 digits with a copy button for the full number.
 
 ## Known issues / TODOs
 
