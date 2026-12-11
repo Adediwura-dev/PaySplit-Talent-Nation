@@ -1,0 +1,16 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/transactions?page=99&limit=10"
+  },
+  "status": 200,
+  "response": {
+    "data": [],
+    "pagination": {
+      "total": 26,
+      "page": 99,
+      "limit": 10,
+      "pages": 3
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/transactions?limit=101"
+  },
+  "status": 400,
+  "response": {
+    "message": [
+      "limit must not be greater than 100"
+    ],
+    "error": "Bad Request",
+    "statusCode": 400
+  }
+}

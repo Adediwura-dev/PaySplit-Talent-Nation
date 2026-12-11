@@ -1,0 +1,12 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/transactions/not-a-uuid"
+  },
+  "status": 400,
+  "response": {
+    "message": "Validation failed (uuid is expected)",
+    "error": "Bad Request",
+    "statusCode": 400
+  }
+}

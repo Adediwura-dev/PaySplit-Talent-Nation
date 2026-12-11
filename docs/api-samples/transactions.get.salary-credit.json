@@ -1,0 +1,37 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/transactions/{id}"
+  },
+  "status": 200,
+  "response": {
+    "id": "00000000-0000-4000-8000-000000000017",
+    "reference": "PAY-20261211-XXXX",
+    "type": "salary_credit",
+    "status": "success",
+    "title": "Transfer from Talent Nation",
+    "direction": "in",
+    "amount": 15000003,
+    "signedAmount": 15000003,
+    "fee": 0,
+    "currency": "NGN",
+    "category": null,
+    "destination": {
+      "type": "salary_account",
+      "id": null,
+      "name": "Salary Account"
+    },
+    "narration": "Rounding test",
+    "createdAt": "2026-12-11T19:57:48.987Z",
+    "completedAt": "2026-12-11T19:57:48.987Z",
+    "recipient": {
+      "name": "Salary Account",
+      "type": "salary_account",
+      "bankName": null,
+      "maskedAccountNumber": null
+    },
+    "settlementReference": "PAY-20261211-XXXX",
+    "providerReference": "sim:<id>",
+    "splitRuleId": null
+  }
+}

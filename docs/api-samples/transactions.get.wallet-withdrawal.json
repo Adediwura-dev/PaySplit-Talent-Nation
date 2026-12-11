@@ -1,0 +1,41 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/transactions/{id}"
+  },
+  "status": 200,
+  "response": {
+    "id": "00000000-0000-4000-8000-000000000004",
+    "reference": "PAY-20261211-XXXX",
+    "type": "wallet_withdrawal",
+    "status": "success",
+    "title": "Moved from TEST X",
+    "direction": "in",
+    "amount": 60000001,
+    "signedAmount": 60000001,
+    "fee": 0,
+    "currency": "NGN",
+    "category": {
+      "id": "00000000-0000-4000-8000-000000000005",
+      "name": "Emergency",
+      "slug": "emergency"
+    },
+    "destination": {
+      "type": "salary_account",
+      "id": null,
+      "name": "Salary Account"
+    },
+    "narration": "Moved from TEST X to salary account",
+    "createdAt": "2026-12-11T20:12:53.342Z",
+    "completedAt": "2026-12-11T20:12:53.342Z",
+    "recipient": {
+      "name": "Salary Account",
+      "type": "salary_account",
+      "bankName": null,
+      "maskedAccountNumber": null
+    },
+    "settlementReference": "PAY-20261211-XXXX",
+    "providerReference": null,
+    "splitRuleId": null
+  }
+}

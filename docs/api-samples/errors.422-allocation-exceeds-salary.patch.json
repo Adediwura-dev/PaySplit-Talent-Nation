@@ -11,7 +11,7 @@
   "response": {
     "statusCode": 422,
     "error": "Unprocessable Entity",
-    "code": "<redacted>",
+    "code": "ALLOCATION_EXCEEDS_SALARY",
     "message": "Your split rules would add up to more than 100% of your salary.",
     "unallocatedAmount": 40000000,
     "unallocatedPercent": 40

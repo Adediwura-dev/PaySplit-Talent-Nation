@@ -1,0 +1,42 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/transactions?search=trip"
+  },
+  "status": 200,
+  "response": {
+    "data": [
+      {
+        "id": "00000000-0000-4000-8000-000000000001",
+        "reference": "PAY-20261211-XXXX",
+        "type": "wallet_allocation",
+        "status": "success",
+        "title": "Dec Trip Fund Wallet",
+        "direction": "out",
+        "amount": 10000000,
+        "signedAmount": -10000000,
+        "fee": 0,
+        "currency": "NGN",
+        "category": {
+          "id": "00000000-0000-4000-8000-000000000002",
+          "name": "Vacation",
+          "slug": "vacation"
+        },
+        "destination": {
+          "type": "wallet",
+          "id": "00000000-0000-4000-8000-000000000003",
+          "name": "Dec Trip Fund"
+        },
+        "narration": "TEST 10% trip",
+        "createdAt": "2026-12-11T20:58:45.436Z",
+        "completedAt": "2026-12-11T20:58:45.436Z"
+      }
+    ],
+    "pagination": {
+      "total": 1,
+      "page": 1,
+      "limit": 10,
+      "pages": 1
+    }
+  }
+}

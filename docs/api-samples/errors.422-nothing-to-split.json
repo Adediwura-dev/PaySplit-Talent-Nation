@@ -7,7 +7,7 @@
   "response": {
     "statusCode": 422,
     "error": "Unprocessable Entity",
-    "code": "<redacted>",
+    "code": "NOTHING_TO_SPLIT",
     "message": "Your salary account is empty."
   }
 }

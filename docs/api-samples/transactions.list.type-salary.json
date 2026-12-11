@@ -1,0 +1,59 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/transactions?type=salary"
+  },
+  "status": 200,
+  "response": {
+    "data": [
+      {
+        "id": "00000000-0000-4000-8000-000000000017",
+        "reference": "PAY-20261211-XXXX",
+        "type": "salary_credit",
+        "status": "success",
+        "title": "Transfer from Talent Nation",
+        "direction": "in",
+        "amount": 15000003,
+        "signedAmount": 15000003,
+        "fee": 0,
+        "currency": "NGN",
+        "category": null,
+        "destination": {
+          "type": "salary_account",
+          "id": null,
+          "name": "Salary Account"
+        },
+        "narration": "Rounding test",
+        "createdAt": "2026-12-11T19:57:48.987Z",
+        "completedAt": "2026-12-11T19:57:48.987Z"
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000000018",
+        "reference": "PAY-20261211-XXXX",
+        "type": "salary_credit",
+        "status": "success",
+        "title": "Transfer from Acme Ltd",
+        "direction": "in",
+        "amount": 85000000,
+        "signedAmount": 85000000,
+        "fee": 0,
+        "currency": "NGN",
+        "category": null,
+        "destination": {
+          "type": "salary_account",
+          "id": null,
+          "name": "Salary Account"
+        },
+        "narration": "December salary",
+        "createdAt": "2026-12-11T09:21:58.272Z",
+        "completedAt": "2026-12-11T09:21:58.270Z"
+      }
+    ],
+    "pagination": {
+      "total": 2,
+      "page": 1,
+      "limit": 10,
+      "pages": 1
+    }
+  }
+}

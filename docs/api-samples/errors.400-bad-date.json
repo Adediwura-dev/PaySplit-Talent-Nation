@@ -1,0 +1,14 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/transactions?from=yesterday"
+  },
+  "status": 400,
+  "response": {
+    "message": [
+      "from must be YYYY-MM-DD"
+    ],
+    "error": "Bad Request",
+    "statusCode": 400
+  }
+}

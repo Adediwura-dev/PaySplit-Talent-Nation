@@ -1,0 +1,13 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/transactions/export"
+  },
+  "status": 200,
+  "headers": {
+    "content-disposition": "attachment; filename=\"paysplit-statement-20261211.csv\"",
+    "content-length": "4430",
+    "content-type": "text/csv; charset=utf-8"
+  },
+  "response": "Reference,Date (WAT),Type,Description,Destination,Category,Status,Direction,Amount (NGN),Fee (NGN),Narration\r\n\"PAY-20261211-XXXX\",\"2026-12-11 21:58\",\"Split to wallet\",\"Dec Trip Fund Wallet\",\"Dec Trip Fund\",\"Vacation\",\"success\",\"out\",\"-100,000.00\",\"0.00\",\"TEST 10% trip\"\r\n\"PAY-20261211-XXXX\",\"2026-12-11 21:12\",\"Moved back to salary\",\"Moved from TEST X\",\"Salary Account\",\"Emergency\",\"success\",\"in\",\"600,000.01\",\"0.00\",\"Moved from TEST X to salary account\"\r\n\"PAY-20261211-XXXX\",\"2026-12-11 21:12\",\"Split to wallet\",\"TEST X Wallet\",\"TEST X\",\"Emergency\",\"success\",\"out\",\"-600,000.01\",\"0.00\",\"TEST all of it\"\r\n\"PAY-20261211-XXXX\",\"2026-12-11 21:12\",\"Moved back to salary\",\"Moved from TEST X\",\"Salary Account\",\"Emergency\",\"success\",\"in\",\"1,000,000.03\",\"0.00\",\"Moved from TEST X to salary account\"\r\n\"PAY-20261211-XXXX\",\"2026-12-11 21:12\",\"Split to wallet\",\"TEST X Wallet\",\"TEST X\",\"Emergency\",\"success\",\"out\",\"-1,000,000.03\",\"0.00\",\"TEST all of it\"\r\n…"
+}

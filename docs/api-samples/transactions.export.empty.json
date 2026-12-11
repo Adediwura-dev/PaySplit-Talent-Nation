@@ -1,0 +1,13 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/transactions/export?search=zzzzzz"
+  },
+  "status": 200,
+  "headers": {
+    "content-disposition": "attachment; filename=\"paysplit-statement-20261211.csv\"",
+    "content-length": "113",
+    "content-type": "text/csv; charset=utf-8"
+  },
+  "response": "Reference,Date (WAT),Type,Description,Destination,Category,Status,Direction,Amount (NGN),Fee (NGN),Narration\r\n"
+}

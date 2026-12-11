@@ -15,7 +15,7 @@
   "response": {
     "statusCode": 409,
     "error": "Conflict",
-    "code": "<redacted>",
+    "code": "DESTINATION_HAS_RULE",
     "message": "This destination already has a split rule. Edit that rule instead."
   }
 }

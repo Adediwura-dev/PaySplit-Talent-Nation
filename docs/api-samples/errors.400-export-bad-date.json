@@ -1,0 +1,18 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/transactions/export?from=yesterday"
+  },
+  "status": 400,
+  "headers": {
+    "content-length": "78",
+    "content-type": "application/json; charset=utf-8"
+  },
+  "response": {
+    "message": [
+      "from must be YYYY-MM-DD"
+    ],
+    "error": "Bad Request",
+    "statusCode": 400
+  }
+}

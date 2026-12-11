@@ -1,0 +1,13 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/transactions?from=2026-12-12&to=2026-12-01"
+  },
+  "status": 400,
+  "response": {
+    "statusCode": 400,
+    "error": "Bad Request",
+    "code": "INVALID_DATE_RANGE",
+    "message": "`from` must be on or before `to`."
+  }
+}

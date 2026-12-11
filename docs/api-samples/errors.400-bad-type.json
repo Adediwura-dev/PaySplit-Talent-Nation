@@ -1,0 +1,14 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/transactions?type=nope"
+  },
+  "status": 400,
+  "response": {
+    "message": [
+      "type must be one of the following values: all, wallet, beneficiary, salary"
+    ],
+    "error": "Bad Request",
+    "statusCode": 400
+  }
+}
