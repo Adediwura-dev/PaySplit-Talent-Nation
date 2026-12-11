@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { PageHeader } from '@/components/layout/PageHeader'
+import { usePageMeta } from '@/lib/usePageMeta'
 import { Button, Card, PlusIcon } from '@/components/ui'
 import { KycGate } from '@/features/auth/components/KycGate'
 import { BeneficiariesTab } from '@/features/beneficiaries/components/BeneficiariesTab'
@@ -18,6 +19,7 @@ const tabs: ReadonlyArray<[Tab, string]> = [
 export function Component() {
   const [params, setParams] = useSearchParams()
   const tab: Tab = params.get('tab') === 'beneficiaries' ? 'beneficiaries' : 'wallets'
+  usePageMeta(tab === 'wallets' ? 'Wallets · PaySplit' : 'Beneficiaries · PaySplit')
   const [createOpen, setCreateOpen] = useState(false)
 
   function selectTab(next: Tab) {

@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import type { KycStep } from '@/api/kyc'
 import type { ApiError } from '@/api/errors'
 import { useAppDispatch, useAppSelector } from '@/app/hooks'
+import { usePageMeta } from '@/lib/usePageMeta'
 import { paths } from '@/app/routes'
 import { ErrorState, Skeleton, useToast } from '@/components/ui'
 import { fetchMe } from '@/features/auth/authSlice'
@@ -45,6 +46,7 @@ const copy: Record<Exclude<KycStep, 'completed'>, { title: string; description: 
 }
 
 export function Component() {
+  usePageMeta('Verify your identity · PaySplit')
   const dispatch = useAppDispatch()
   const navigate = useNavigate()
   const { toast } = useToast()
@@ -102,7 +104,7 @@ export function Component() {
   return (
     <>
       <nav aria-label="Breadcrumb" className="text-sm">
-        <ol className="flex items-center gap-2 text-gray-600">
+        <ol className="flex items-center gap-2 text-gray-700">
           <li>
             <Link to={paths.dashboard} className="focus-ring rounded text-primary hover:underline">
               Dashboard

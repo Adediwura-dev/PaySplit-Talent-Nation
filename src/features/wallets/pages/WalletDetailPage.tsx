@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { useAppDispatch, useAppSelector } from '@/app/hooks'
+import { usePageMeta } from '@/lib/usePageMeta'
 import { paths } from '@/app/routes'
 import { PageHeader } from '@/components/layout/PageHeader'
 import {
@@ -68,6 +69,7 @@ export function Component() {
   const navigate = useNavigate()
   const { toast } = useToast()
   const detail = useAppSelector(selectWalletDetail)
+  usePageMeta(`${detail.data?.name ?? 'Wallet'} · PaySplit`)
   const transactions = useAppSelector(selectWalletTransactions)
   const mutation = useAppSelector(selectWalletMutation)
   const [editOpen, setEditOpen] = useState(false)
