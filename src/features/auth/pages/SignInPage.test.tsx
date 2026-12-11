@@ -79,6 +79,13 @@ describe('SignInPage', () => {
     expect(store.getState().auth.pendingEmail).toBe('user@example.com')
   })
 
+  it('describes the remember-me checkbox with the shared-device warning', () => {
+    renderRoutes(routes, { initialEntries: ['/sign-in'] })
+    expect(screen.getByRole('checkbox', { name: 'Remember me' })).toHaveAccessibleDescription(
+      "Don't use on shared devices.",
+    )
+  })
+
   it('toggles password visibility with an accessible button', async () => {
     renderRoutes(routes, { initialEntries: ['/sign-in'] })
     const password = screen.getByLabelText('Password')

@@ -102,11 +102,31 @@ Path alias: `@/` -> `src/`.
   The SVG exports outline text, so the family is inferred from the renders; swap the token if the
   Figma file says otherwise.
 - **Icons:** small inline SVG set in `src/components/ui/icons.tsx`; no icon library dependency.
-- **Token storage (interim, proposal pending user approval, 2026-12-11):** the contract has no
-  refresh token (login returns one bearer access token; `rememberMe` makes it 30-day). Today the
-  token lives in Redux memory only, so a reload signs the user out. A proposal (sessionStorage by
-  default, localStorage only with "Remember me") is with the user; do not change storage until
-  they approve. On any 401: clear all state, redirect to sign-in.
+- **Token storage (decided with the user, 2026-12-11):** the API issues one bearer access token
+  (24h, or 30 days with `rememberMe`), no refresh token, no httpOnly cookie, so "stay signed in
+  across reloads" means the browser stores the token where JavaScript can read it. The choice
+  limits exposure rather than eliminating it:
+  - Default (Remember me unticked): **sessionStorage**. Survives reloads, dies with the tab, not
+    shared across tabs (a new tab asks to sign in again).
+  - Remember me ticked: **localStorage**, matching the 30-day server token. Helper text under the
+    checkbox: "Don't use on shared devices."
+  - Only `{ token, expiresAt }` is stored (key `paysplit.session`), never user data. Exactly one
+    storage holds a session at a time. The signup `setupToken` is Redux memory only and is cleared
+    as soon as the password is set.
+  - Expiry comes from the login response `expiresIn`, falling back to the JWT `exp` claim; nothing
+    else in the JWT is read or trusted (the server is the only authority on validity).
+  - Boot: `makeStore` restores the session synchronously from storage (no sign-in flicker), then
+    `App` calls `GET /auth/me` to confirm it and load user + onboarding.
+  - Sign-out calls `POST /auth/logout` (revokes all tokens) but clears Redux and both storages even
+    if that request fails or the user is offline. Any 401 does the same and redirects to sign-in.
+  - Cross-tab: a `storage` event for the session key signs out other tabs when the remembered
+    session is removed (sign-out or 401 elsewhere). sessionStorage is per tab, so nothing to sync.
+  - Trade-offs: XSS is the real risk for either storage; mitigations are no
+    `dangerouslySetInnerHTML`, no third-party scripts, React escaping, strict lint, and a Content
+    Security Policy plus basic security headers added with the deployment config in Phase 10.
+    sessionStorage limits the blast radius to one tab's lifetime; localStorage is weaker and only
+    used on explicit opt-in. Memory-only was rejected because every reload would sign the user out.
+    Cookies are not an option: the API expects a bearer header and sets none.
 - **Sandbox test account & API samples:** a throwaway account exists on the sandbox (credentials
   are NOT in the repo; the user holds them). Real responses are saved, sanitised, in
   `docs/api-samples/<resource>.<action>.json` and are the source for response types, because the
@@ -177,7 +197,8 @@ Screens built from tokens + components without a frame; re-match when the frame 
 ## Known issues / TODOs
 
 - `docs/openapi.yaml` was extracted on 2026-12-11 from the sandbox's own Swagger UI
-  (`<base>/docs`, NestJS). If the user supplies an official copy, replace it and diff.
+  (`<base>/docs`, NestJS). Diffed 2026-12-11 against the user's `/docs-json` export: identical (67 paths,
+  27 schemas), so the YAML is the single copy.
 - Design exports received (all 1440px desktop, SVG source + PNG render):
   - `docs/design/auth/`: landing page + blurred backdrop.
   - `docs/design/kyc/`: 5 KYC wizard frames (Profile Basics, Nigeria / International identity, Liveness).

@@ -2,31 +2,38 @@ import { createAsyncThunk, createSlice, type PayloadAction } from '@reduxjs/tool
 import { authApi, type LoginInput, type SessionResponse, type SignupInput } from '@/api/auth'
 import { normalizeError, type ApiError } from '@/api/errors'
 import type { Onboarding, User } from '@/api/types'
+import { clearSession, resolveExpiry, saveSession } from './tokenStorage'
 
 export type AsyncStatus = 'idle' | 'loading' | 'succeeded' | 'failed'
 
+export type SignedOutReason = 'expired' | 'other-tab'
+
 export interface AuthState {
-  /** Access token, memory only (never persisted). */
+  /** Access token. Mirrored to session/localStorage by the thunks (see tokenStorage.ts). */
   token: string | null
-  /** Epoch ms when the token expires. */
+  /** Epoch ms when the token expires (from the login response, else the JWT exp claim). */
   tokenExpiresAt: number | null
+  /** True when "Remember me" put the session in localStorage. */
+  remember: boolean
   user: User | null
   onboarding: Onboarding | null
   status: AsyncStatus
   error: ApiError | null
   /** Sign-up / reset flow state (transient). */
   pendingEmail: string | null
+  /** Short-lived signup token: memory only, never stored, cleared once the password is set. */
   setupToken: string | null
   resendAvailableInSeconds: number
   /** True right after the user completed signup, to show the welcome modal once. */
   justSignedUp: boolean
-  /** Set when a 401 forced a sign-out, so the sign-in page can explain why. */
-  sessionExpired: boolean
+  /** Why the user was signed out without asking, so the sign-in page can explain. */
+  signedOutReason: SignedOutReason | null
 }
 
 export const initialAuthState: AuthState = {
   token: null,
   tokenExpiresAt: null,
+  remember: false,
   user: null,
   onboarding: null,
   status: 'idle',
@@ -35,14 +42,27 @@ export const initialAuthState: AuthState = {
   setupToken: null,
   resendAvailableInSeconds: 0,
   justSignedUp: false,
-  sessionExpired: false,
+  signedOutReason: null,
 }
 
-export const login = createAsyncThunk<SessionResponse, LoginInput, { rejectValue: ApiError }>(
+/** Session payload carried by login / setPassword fulfilled actions. */
+export interface SessionPayload {
+  session: SessionResponse
+  expiresAt: number
+  remember: boolean
+}
+
+function persist(session: SessionResponse, remember: boolean): SessionPayload {
+  const expiresAt = resolveExpiry(session.accessToken, session.expiresIn)
+  saveSession({ token: session.accessToken, expiresAt, remember })
+  return { session, expiresAt, remember }
+}
+
+export const login = createAsyncThunk<SessionPayload, LoginInput, { rejectValue: ApiError }>(
   'auth/login',
   async (input, { rejectWithValue }) => {
     try {
-      return await authApi.login(input)
+      return persist(await authApi.login(input), Boolean(input.rememberMe))
     } catch (e) {
       return rejectWithValue(normalizeError(e))
     }
@@ -89,7 +109,7 @@ export const resendCode = createAsyncThunk<
 })
 
 export const setPassword = createAsyncThunk<
-  SessionResponse,
+  SessionPayload,
   { password: string; confirmPassword: string },
   { state: { auth: AuthState }; rejectValue: ApiError }
 >('auth/setPassword', async ({ password, confirmPassword }, { getState, rejectWithValue }) => {
@@ -104,7 +124,8 @@ export const setPassword = createAsyncThunk<
     })
   }
   try {
-    return await authApi.setPassword(setupToken, password, confirmPassword)
+    // A fresh signup is never "remembered"; the user can opt in at their next sign-in.
+    return persist(await authApi.setPassword(setupToken, password, confirmPassword), false)
   } catch (e) {
     return rejectWithValue(normalizeError(e))
   }
@@ -127,28 +148,34 @@ export const logout = createAsyncThunk<void, void>('auth/logout', async () => {
   try {
     await authApi.logout()
   } catch {
-    // Local sign-out proceeds regardless; the token is revoked server-side on next use anyway.
+    // Offline or the request failed: local sign-out still proceeds.
+  } finally {
+    clearSession()
   }
 })
 
-function applySession(state: AuthState, session: SessionResponse) {
+function applySession(state: AuthState, { session, expiresAt, remember }: SessionPayload) {
   state.token = session.accessToken
-  state.tokenExpiresAt = Date.now() + session.expiresIn * 1000
+  state.tokenExpiresAt = expiresAt
+  state.remember = remember
   state.user = session.user
   state.onboarding = session.onboarding
   state.status = 'succeeded'
   state.error = null
   state.setupToken = null
-  state.sessionExpired = false
+  state.signedOutReason = null
 }
 
 const authSlice = createSlice({
   name: 'auth',
   initialState: initialAuthState,
   reducers: {
-    /** Triggered by the API client on 401. The root reducer resets every slice on this action. */
-    sessionExpired(state) {
-      Object.assign(state, initialAuthState, { sessionExpired: true })
+    /**
+     * Forced sign-out: a 401 from the API ('expired') or another tab signing out ('other-tab').
+     * The root reducer resets every slice on this action; storage is cleared by the caller.
+     */
+    signedOut(state, action: PayloadAction<SignedOutReason>) {
+      Object.assign(state, initialAuthState, { signedOutReason: action.payload })
     },
     clearAuthError(state) {
       state.error = null
@@ -240,7 +267,7 @@ const authSlice = createSlice({
 })
 
 export const {
-  sessionExpired,
+  signedOut,
   clearAuthError,
   welcomeSeen,
   startVerification,

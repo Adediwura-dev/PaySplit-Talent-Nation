@@ -1,6 +1,7 @@
 import { combineReducers, configureStore, type Action } from '@reduxjs/toolkit'
 import { configureClient } from '@/api/client'
-import { authReducer, logout, sessionExpired } from '@/features/auth/authSlice'
+import { authReducer, initialAuthState, logout, signedOut } from '@/features/auth/authSlice'
+import { clearSession, loadSession, onSessionRemovedElsewhere } from '@/features/auth/tokenStorage'
 
 const appReducer = combineReducers({
   auth: authReducer,
@@ -10,17 +11,36 @@ export type RootState = ReturnType<typeof appReducer>
 
 /** On sign-out or session expiry every slice is reset, so nothing from the previous user lingers. */
 function rootReducer(state: RootState | undefined, action: Action): RootState {
-  if (action.type === sessionExpired.type || action.type === logout.fulfilled.type) {
+  if (action.type === signedOut.type || action.type === logout.fulfilled.type) {
     const next = appReducer(undefined, action)
-    // Keep the sessionExpired flag that the auth reducer sets on that action.
-    return action.type === sessionExpired.type
-      ? { ...next, auth: appReducer(state, action).auth }
-      : next
+    // Keep the signedOutReason the auth reducer records on that action.
+    return action.type === signedOut.type ? { ...next, auth: appReducer(state, action).auth } : next
   }
   return appReducer(state, action)
 }
 
-export function makeStore(preloadedState?: Partial<RootState>) {
+/** Session restored synchronously from storage, so the first render already knows the user is in. */
+export function stateFromStorage(): Partial<RootState> | undefined {
+  const stored = loadSession()
+  if (!stored) return undefined
+  return {
+    auth: {
+      ...initialAuthState,
+      token: stored.token,
+      tokenExpiresAt: stored.expiresAt,
+      remember: stored.remember,
+      status: 'succeeded',
+    },
+  }
+}
+
+export interface MakeStoreOptions {
+  preloadedState?: Partial<RootState> | undefined
+  /** Subscribe to cross-tab sign-out (storage event). Off in tests by default. */
+  listenToOtherTabs?: boolean
+}
+
+export function makeStore({ preloadedState, listenToOtherTabs = false }: MakeStoreOptions = {}) {
   const store = configureStore({
     reducer: rootReducer,
     preloadedState: preloadedState as RootState | undefined,
@@ -28,12 +48,20 @@ export function makeStore(preloadedState?: Partial<RootState>) {
   configureClient({
     getToken: () => store.getState().auth.token,
     onUnauthorized: () => {
-      if (store.getState().auth.token) store.dispatch(sessionExpired())
+      if (!store.getState().auth.token) return
+      clearSession()
+      store.dispatch(signedOut('expired'))
     },
   })
+  if (listenToOtherTabs) {
+    onSessionRemovedElsewhere(() => {
+      const auth = store.getState().auth
+      if (auth.token && auth.remember) store.dispatch(signedOut('other-tab'))
+    })
+  }
   return store
 }
 
-export const store = makeStore()
+export const store = makeStore({ preloadedState: stateFromStorage(), listenToOtherTabs: true })
 export type AppStore = ReturnType<typeof makeStore>
 export type AppDispatch = AppStore['dispatch']

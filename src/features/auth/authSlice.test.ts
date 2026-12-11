@@ -6,7 +6,7 @@ import {
   login,
   logout,
   selectIsAuthenticated,
-  sessionExpired,
+  signedOut,
   setPassword,
   signup,
   verifyEmail,
@@ -48,7 +48,11 @@ const session = {
 }
 
 describe('authSlice', () => {
-  beforeEach(() => vi.clearAllMocks())
+  beforeEach(() => {
+    vi.clearAllMocks()
+    localStorage.clear()
+    sessionStorage.clear()
+  })
 
   it('stores the session in memory on login and reports authenticated', async () => {
     vi.mocked(authApi.login).mockResolvedValue(session)
@@ -58,7 +62,24 @@ describe('authSlice', () => {
     expect(state.auth.token).toBe('abc')
     expect(state.auth.user?.firstName).toBe('Ada')
     expect(selectIsAuthenticated(state)).toBe(true)
-    expect(localStorage.length).toBe(0)
+    // Not remembered: sessionStorage only.
+    expect(localStorage.getItem('paysplit.session')).toBeNull()
+    expect(JSON.parse(sessionStorage.getItem('paysplit.session') ?? '{}')).toMatchObject({
+      token: 'abc',
+      remember: false,
+    })
+  })
+
+  it('stores a remembered session in localStorage and uses expiresIn for expiry', async () => {
+    vi.mocked(authApi.login).mockResolvedValue(session)
+    const store = makeStore()
+    const before = Date.now()
+    await store.dispatch(login({ email: 'user@example.com', password: 'x', rememberMe: true }))
+    const stored = JSON.parse(localStorage.getItem('paysplit.session') ?? '{}')
+    expect(stored).toMatchObject({ token: 'abc', remember: true })
+    expect(stored.expiresAt).toBeGreaterThanOrEqual(before + 3600 * 1000)
+    expect(sessionStorage.getItem('paysplit.session')).toBeNull()
+    expect(store.getState().auth.remember).toBe(true)
   })
 
   it('keeps the normalised error on failed login', async () => {
@@ -115,19 +136,22 @@ describe('authSlice', () => {
 
   it('clears everything on logout, even if the API call fails', async () => {
     vi.mocked(authApi.logout).mockRejectedValue(new Error('offline'))
-    const store = makeStore(authedState())
+    const store = makeStore({ preloadedState: authedState() })
+    localStorage.setItem('paysplit.session', '{"token":"abc","expiresAt":9999999999999}')
     await store.dispatch(logout())
     expect(store.getState().auth).toEqual(initialAuthState)
+    expect(localStorage.getItem('paysplit.session')).toBeNull()
+    expect(sessionStorage.getItem('paysplit.session')).toBeNull()
   })
 
   it('clears everything on session expiry and remembers why', () => {
-    const store = makeStore(authedState())
-    store.dispatch(sessionExpired())
-    expect(store.getState().auth).toEqual({ ...initialAuthState, sessionExpired: true })
+    const store = makeStore({ preloadedState: authedState() })
+    store.dispatch(signedOut('expired'))
+    expect(store.getState().auth).toEqual({ ...initialAuthState, signedOutReason: 'expired' })
   })
 
   it('treats an expired token as signed out', () => {
-    const store = makeStore(authedState({ tokenExpiresAt: Date.now() - 1 }))
+    const store = makeStore({ preloadedState: authedState({ tokenExpiresAt: Date.now() - 1 }) })
     expect(selectIsAuthenticated(store.getState())).toBe(false)
   })
 })

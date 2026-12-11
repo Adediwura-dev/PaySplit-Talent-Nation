@@ -15,7 +15,7 @@ export function renderWithProviders(
   ui: ReactElement,
   { preloadedState, store, ...options }: RenderWithProvidersOptions = {},
 ) {
-  const testStore = store ?? makeStore(preloadedState)
+  const testStore = store ?? makeStore({ preloadedState })
   const Wrapper = ({ children }: { children: ReactNode }) => (
     <AppProviders store={testStore}>{children}</AppProviders>
   )
@@ -31,7 +31,7 @@ export function renderRoutes(
   routes: RouteObject[],
   { initialEntries = ['/'], preloadedState, store, ...options }: RenderRoutesOptions = {},
 ) {
-  const testStore = store ?? makeStore(preloadedState)
+  const testStore = store ?? makeStore({ preloadedState })
   const router = createMemoryRouter(routes, { initialEntries })
   const result = render(
     <AppProviders store={testStore}>

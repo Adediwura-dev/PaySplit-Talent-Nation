@@ -16,7 +16,7 @@ export function Component() {
   const navigate = useNavigate()
   const location = useLocation()
   const { toast } = useToast()
-  const { sessionExpired } = useAppSelector(selectAuth)
+  const { signedOutReason } = useAppSelector(selectAuth)
   const from = (location.state as { from?: string } | null)?.from
 
   const form = useForm<SignInForm>({
@@ -70,12 +70,14 @@ export function Component() {
         </>
       }
     >
-      {sessionExpired && (
+      {signedOutReason && (
         <p
           role="status"
           className="mb-4 rounded-lg bg-warning-50 px-3 py-2 text-sm text-warning-700"
         >
-          Your session expired. Please sign in again.
+          {signedOutReason === 'other-tab'
+            ? 'You signed out in another tab. Sign in again to continue.'
+            : 'Your session expired. Please sign in again.'}
         </p>
       )}
       <form onSubmit={handleSubmit(onSubmit)} noValidate className="grid gap-5">
@@ -93,11 +95,21 @@ export function Component() {
           error={formState.errors.password?.message}
           {...register('password')}
         />
-        <div className="flex items-center justify-between gap-4">
-          <label className="flex items-center gap-2 text-sm whitespace-nowrap text-gray-700">
-            <input type="checkbox" className="size-4 accent-primary" {...register('rememberMe')} />
-            Remember me
-          </label>
+        <div className="flex items-start justify-between gap-4">
+          <div>
+            <label className="flex items-center gap-2 text-sm whitespace-nowrap text-gray-700">
+              <input
+                type="checkbox"
+                className="size-4 accent-primary"
+                aria-describedby="remember-hint"
+                {...register('rememberMe')}
+              />
+              Remember me
+            </label>
+            <p id="remember-hint" className="mt-1 text-xs text-gray-600">
+              Don&apos;t use on shared devices.
+            </p>
+          </div>
           <Link
             to={paths.forgotPassword}
             className="focus-ring rounded text-sm font-medium text-primary hover:underline"
