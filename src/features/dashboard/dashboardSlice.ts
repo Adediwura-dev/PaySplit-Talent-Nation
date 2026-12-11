@@ -6,7 +6,6 @@ import {
   type DashboardSummary,
 } from '@/api/dashboard'
 import { normalizeError, type ApiError } from '@/api/errors'
-import { notificationsApi, type Notification } from '@/api/notifications'
 import {
   salaryAccountApi,
   type SimulateCreditInput,
@@ -29,7 +28,6 @@ export interface DashboardState {
   cashFlow: Resource<CashFlow> & { range: CashFlowRange }
   activity: Resource<Transaction[]> & { tab: ActivityTab }
   wallets: Resource<Wallet[]>
-  notifications: Resource<Notification[]>
   simulate: { status: AsyncStatus; error: ApiError | null; last: SimulateCreditResponse | null }
   income: { status: AsyncStatus; error: ApiError | null }
   /** Whether the "Configure your Salary Partitions" modal is open. */
@@ -43,7 +41,6 @@ export const initialDashboardState: DashboardState = {
   cashFlow: { ...idle<CashFlow>(), range: '9m' },
   activity: { ...idle<Transaction[]>(), tab: 'all' },
   wallets: idle(),
-  notifications: idle(),
   simulate: { status: 'idle', error: null, last: null },
   income: { status: 'idle', error: null },
   setupModalOpen: false,
@@ -93,11 +90,6 @@ export const fetchActivity = createAsyncThunk<Transaction[], ActivityTab, Cfg>(
 export const fetchWallets = createAsyncThunk<Wallet[], void, Cfg>(
   'dashboard/fetchWallets',
   wrap(() => walletsApi.list()),
-)
-
-export const fetchNotifications = createAsyncThunk<Notification[], void, Cfg>(
-  'dashboard/fetchNotifications',
-  wrap(async () => (await notificationsApi.list({ limit: 3 })).data),
 )
 
 export const simulateCredit = createAsyncThunk<SimulateCreditResponse, SimulateCreditInput, Cfg>(
@@ -169,11 +161,6 @@ const dashboardSlice = createSlice({
         s.wallets = { data: a.payload, status: 'succeeded', error: null }
       })
       .addCase(fetchWallets.rejected, (s, a) => failed(s.wallets, a.payload, a.error))
-      .addCase(fetchNotifications.pending, (s) => pending(s.notifications))
-      .addCase(fetchNotifications.fulfilled, (s, a) => {
-        s.notifications = { data: a.payload, status: 'succeeded', error: null }
-      })
-      .addCase(fetchNotifications.rejected, (s, a) => failed(s.notifications, a.payload, a.error))
       .addCase(simulateCredit.pending, (s) => {
         s.simulate = { status: 'loading', error: null, last: null }
       })
@@ -206,7 +193,6 @@ export const selectSummary = (state: WithDashboard) => state.dashboard.summary
 export const selectCashFlow = (state: WithDashboard) => state.dashboard.cashFlow
 export const selectActivity = (state: WithDashboard) => state.dashboard.activity
 export const selectDashboardWallets = (state: WithDashboard) => state.dashboard.wallets
-export const selectDashboardNotifications = (state: WithDashboard) => state.dashboard.notifications
 export const selectSimulate = (state: WithDashboard) => state.dashboard.simulate
 export const selectIncomeSave = (state: WithDashboard) => state.dashboard.income
 export const selectSetupModalOpen = (state: WithDashboard) => state.dashboard.setupModalOpen

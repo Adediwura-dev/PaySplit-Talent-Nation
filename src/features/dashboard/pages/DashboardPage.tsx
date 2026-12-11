@@ -13,6 +13,10 @@ import {
   useToast,
 } from '@/components/ui'
 import { selectOnboarding, selectUser } from '@/features/auth/authSlice'
+import {
+  fetchNotifications,
+  selectRecentNotifications,
+} from '@/features/notifications/notificationsSlice'
 import { formatDate, formatPercent } from '@/lib/format'
 import { simulationEnabled } from '@/lib/env'
 import { formatNaira, toNairaInputValue } from '@/lib/money'
@@ -29,13 +33,11 @@ import { WalletsPanel } from '../components/WalletsPanel'
 import {
   fetchActivity,
   fetchCashFlow,
-  fetchNotifications,
   fetchSummary,
   fetchWallets,
   saveIncome,
   selectActivity,
   selectCashFlow,
-  selectDashboardNotifications,
   selectDashboardWallets,
   selectIncomeSave,
   selectSetupModalOpen,
@@ -58,7 +60,7 @@ export function Component() {
   const cashFlow = useAppSelector(selectCashFlow)
   const activity = useAppSelector(selectActivity)
   const wallets = useAppSelector(selectDashboardWallets)
-  const notifications = useAppSelector(selectDashboardNotifications)
+  const notifications = useAppSelector(selectRecentNotifications)
   const simulate = useAppSelector(selectSimulate)
   const incomeSave = useAppSelector(selectIncomeSave)
   const setupOpen = useAppSelector(selectSetupModalOpen)
@@ -183,7 +185,7 @@ export function Component() {
     <div className="-mt-6">
       <DashboardHero
         firstName={data?.firstName ?? user?.firstName ?? null}
-        notifications={notifications.data}
+        notifications={notifications}
         actions={heroActions}
       />
 

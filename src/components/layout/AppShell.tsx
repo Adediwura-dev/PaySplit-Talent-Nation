@@ -1,14 +1,12 @@
-import { useState } from 'react'
-import { NavLink, Outlet, useNavigate } from 'react-router-dom'
+import { useEffect, useState } from 'react'
+import { NavLink, Outlet } from 'react-router-dom'
 import { useAppDispatch, useAppSelector } from '@/app/hooks'
 import { paths } from '@/app/routes'
 import {
   BellIcon,
-  Button,
   HistoryIcon,
   HomeIcon,
   LogoutIcon,
-  Modal,
   SearchIcon,
   SettingsIcon,
   SplitIcon,
@@ -16,7 +14,9 @@ import {
   UserIcon,
   WalletIcon,
 } from '@/components/ui'
-import { logout, selectUser } from '@/features/auth/authSlice'
+import { selectUser } from '@/features/auth/authSlice'
+import { SignOutModal } from '@/features/auth/components/SignOutModal'
+import { fetchNotifications, selectUnreadCount } from '@/features/notifications/notificationsSlice'
 import { cx } from '@/lib/cx'
 import { Logo } from './Logo'
 import { OfflineBanner } from './OfflineBanner'
@@ -33,18 +33,15 @@ const primaryNav = [
 export function AppShell() {
   const user = useAppSelector(selectUser)
   const dispatch = useAppDispatch()
-  const navigate = useNavigate()
+  const unreadCount = useAppSelector(selectUnreadCount)
   const [menuOpen, setMenuOpen] = useState(false)
   const [signOutOpen, setSignOutOpen] = useState(false)
-  const [signingOut, setSigningOut] = useState(false)
 
-  async function handleSignOut() {
-    setSigningOut(true)
-    await dispatch(logout())
-    setSigningOut(false)
-    setSignOutOpen(false)
-    navigate(paths.signIn, { replace: true })
-  }
+  // Unread count for the bell: fetched once per app load (plus whenever a page refetches the
+  // list); no polling, by design.
+  useEffect(() => {
+    void dispatch(fetchNotifications())
+  }, [dispatch])
 
   const displayName = user?.firstName ?? 'Account'
 
@@ -95,10 +92,19 @@ export function AppShell() {
             </button>
             <NavLink
               to={paths.notifications}
-              aria-label="Notifications"
-              className="focus-ring touch-target flex size-10 items-center justify-center rounded-full border border-gray-200 text-gray-800 hover:bg-gray-50 aria-[current=page]:bg-brand-50 aria-[current=page]:text-primary"
+              aria-label={unreadCount ? `Notifications, ${unreadCount} unread` : 'Notifications'}
+              className="focus-ring touch-target relative flex size-10 items-center justify-center rounded-full border border-gray-200 text-gray-800 hover:bg-gray-50 aria-[current=page]:bg-brand-50 aria-[current=page]:text-primary"
             >
               <BellIcon />
+              {unreadCount ? (
+                <span
+                  data-testid="unread-badge"
+                  aria-hidden="true"
+                  className="absolute -top-1 -right-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-danger-700 px-1 text-[11px] font-semibold text-white ring-2 ring-surface"
+                >
+                  {unreadCount > 99 ? '99+' : unreadCount}
+                </span>
+              ) : null}
             </NavLink>
 
             <div className="relative">
@@ -209,25 +215,7 @@ export function AppShell() {
         </ul>
       </nav>
 
-      <Modal
-        open={signOutOpen}
-        onClose={() => !signingOut && setSignOutOpen(false)}
-        title="Sign out of Paysplit?"
-        description="You'll need to sign in again to see your dashboard."
-        size="sm"
-        footer={
-          <div className="grid grid-cols-2 gap-3">
-            <Button variant="secondary" onClick={() => setSignOutOpen(false)} disabled={signingOut}>
-              Cancel
-            </Button>
-            <Button variant="danger" onClick={handleSignOut} loading={signingOut}>
-              Sign out
-            </Button>
-          </div>
-        }
-      >
-        <p className="text-sm text-gray-700">This signs you out on all your devices.</p>
-      </Modal>
+      <SignOutModal open={signOutOpen} onClose={() => setSignOutOpen(false)} />
     </div>
   )
 }
