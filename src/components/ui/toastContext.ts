@@ -4,7 +4,7 @@ export type ToastVariant = 'success' | 'error' | 'info'
 
 export interface ToastOptions {
   title: string
-  description?: string
+  description?: string | undefined
   variant?: ToastVariant
   /** Milliseconds before auto-dismiss. Errors default to 8000, others to 5000. */
   duration?: number

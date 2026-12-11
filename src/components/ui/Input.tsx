@@ -6,8 +6,8 @@ import { controlBase, controlBorder, describedBy } from './fieldUtils'
 export interface InputProps extends Omit<ComponentPropsWithRef<'input'>, 'size' | 'id'> {
   id?: string
   label: string
-  hint?: string
-  error?: string
+  hint?: string | undefined
+  error?: string | undefined
   size?: 'md' | 'lg'
   /** Content rendered inside the field, before the input (e.g. a dial code or currency sign). */
   leading?: ReactNode

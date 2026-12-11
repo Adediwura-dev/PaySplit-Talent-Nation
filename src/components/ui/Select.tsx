@@ -13,8 +13,8 @@ export interface SelectOption {
 export interface SelectProps extends Omit<ComponentPropsWithRef<'select'>, 'size' | 'id'> {
   id?: string
   label: string
-  hint?: string
-  error?: string
+  hint?: string | undefined
+  error?: string | undefined
   size?: 'md' | 'lg'
   options: SelectOption[]
   /** Rendered as a disabled first option when no value is selected. */
