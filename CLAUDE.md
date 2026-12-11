@@ -102,20 +102,43 @@ Path alias: `@/` -> `src/`.
   The SVG exports outline text, so the family is inferred from the renders; swap the token if the
   Figma file says otherwise.
 - **Icons:** small inline SVG set in `src/components/ui/icons.tsx`; no icon library dependency.
-- **Token storage:** the contract has no refresh token (login returns one bearer access token;
-  `rememberMe` makes it 30-day). The access token lives in Redux memory only, never
-  localStorage / cookies. A page reload therefore requires signing in again; that is the accepted
-  trade-off for not persisting a bearer token in web storage. 401 → clear all state, go to sign-in.
+- **Token storage (interim, proposal pending user approval, 2026-12-11):** the contract has no
+  refresh token (login returns one bearer access token; `rememberMe` makes it 30-day). Today the
+  token lives in Redux memory only, so a reload signs the user out. A proposal (sessionStorage by
+  default, localStorage only with "Remember me") is with the user; do not change storage until
+  they approve. On any 401: clear all state, redirect to sign-in.
 - **Sandbox test account & API samples:** a throwaway account exists on the sandbox (credentials
   are NOT in the repo; the user holds them). Real responses are saved, sanitised, in
   `docs/api-samples/<resource>.<action>.json` and are the source for response types, because the
   contract defines no response schemas (see `docs/api-notes.md`). Never commit emails, names,
   phone numbers, account numbers, tokens or codes. Admin endpoints are never used by the web app.
-- **Identity data:** never use real BVN / NIN / documents. Use sandbox test values only; if none
-  are documented, stop and ask the user.
-- **Rule evaluation order and rounding:** to be decided after reading the split-rules section of
-  the contract. Candidate: fixed amounts first, then percentages of the original income; fractional
-  kobo rounded down; remainder stays in the main wallet. Must match what the API does.
+- **Identity data (user decision, 2026-12-11):** never use real BVN / NIN / documents. Nigeria is
+  verified via Dojah; use Dojah sandbox values **BVN 22222222222**, **NIN 70123456789** (any other
+  number exercises the failure path). If the name match fails, report the name the API expects and
+  the user will create a matching test account. International = passport / driver's licence file
+  uploads; use any test image. Liveness = selfie upload. Admin account and admin endpoints are
+  never needed or used.
+- **Rule evaluation order and rounding (to verify on the sandbox before Phase 6):** the contract
+  contradicts itself: `CreateSplitRuleDto.value` says percentage is "percent of salary", but
+  `POST /split-runs` says rules run by priority (lower first) and percentages apply to the
+  **current balance**. Before building the rule preview: set income, create a mix of fixed and
+  percentage rules, `POST /salary-account/simulate-credit`, run a split, compare. Record the real
+  behaviour in `docs/api-notes.md` and make the preview match it exactly. `GET /split-rules/summary`
+  is the source of truth for allocated / remainder; the client-side preview is labelled an
+  estimate until saved. Skipped rules from a run are shown clearly, with the reason when given.
+- **KYC flow (user decision, 2026-12-11):** `GET /kyc/status` drives the stepper and resume point
+  (`currentStep`); `GET /kyc/countries` supplies the country list and allowed ID methods per
+  country (never hardcode). International uploads: validate PNG/JPG and max 2MB client-side,
+  show a preview, show the "back of document" field only for documents that have one. Liveness:
+  camera capture (`getUserMedia`) where available, file upload fallback; on success show the
+  "Identity Approved" modal; 409 (identity step not done) and 422 (no face / not live / mismatch,
+  see `code`) get clear messages.
+- **Verification code attempts:** a code is invalidated after 5 wrong attempts
+  (`POST /auth/email/verify`). Show remaining attempts / lockout messaging and offer resend.
+- **Simulate salary credit:** a "Simulate salary credit" control (`POST /salary-account/simulate-credit`)
+  is rendered only when `VITE_ENABLE_SIMULATION=true`, clearly labelled as a sandbox / testing
+  feature. It is enabled on the deployed demo so graders can watch a split happen. Backend returns
+  403 `SIMULATION_DISABLED` or `KYC_REQUIRED` otherwise.
 
 ## Feature status
 

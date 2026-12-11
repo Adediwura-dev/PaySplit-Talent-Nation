@@ -44,3 +44,48 @@ When the backend changes a response shape, re-capture the sample and update the 
 
 Populated shapes (wallets with balances, rules, transactions) will be captured once the sandbox
 account passes KYC and has data; types marked `// TODO verify populated shape` are provisional.
+
+## KYC (decided 2026-12-11)
+
+- Steps: `PUT /kyc/profile` (country + phone) → identity → `POST /kyc/liveness` (selfie,
+  multipart). `GET /kyc/status` returns `currentStep` plus per-step status, `attemptsRemaining`
+  and `retryAvailableAt`; the stepper resumes from it. `GET /kyc/countries` lists countries with
+  `region` (`nigeria` | `international`) and allowed `methods`; never hardcode.
+- Nigeria: `POST /kyc/identity/nigeria` `{ method: 'bvn' | 'nin', idNumber }`, checked with Dojah
+  and name-matched to the account. **Sandbox test values: BVN `22222222222`, NIN `70123456789`**;
+  any other number tests the failure path. Errors: 422 (not found / name mismatch, see `code`),
+  429 daily attempt limit, 503 provider unavailable.
+- International: `POST /kyc/identity/international` multipart `{ documentType: 'passport' |
+'drivers_license', front, back? }`, PNG/JPG max 2MB each. Any test image is fine in development.
+  Client validates type and size before upload and shows a preview; `back` only when relevant.
+- Liveness: `POST /kyc/liveness` multipart `{ selfie }`. 409 = identity step not completed;
+  422 = no face / not live / face mismatch (`code`). Success approves KYC and feeds the
+  "Identity Approved" modal.
+- `POST /salary-account/identity` adds a BVN/NIN later when the salary account shows
+  `actionRequired: 'add_bvn_or_nin'` (international users).
+- Admin endpoints are never used.
+
+## Split rules and runs (to verify)
+
+The contract is inconsistent about percentages: `CreateSplitRuleDto.value` says "percent of
+salary", `POST /split-runs` says "Rules run by priority (lower first). Percentage rules apply to
+the current balance." Before building the preview, test on the sandbox (income → mixed rules →
+simulate-credit → run → compare) and record the result here:
+
+- **Observed behaviour:** _pending_.
+- Rounding of fractional kobo: _pending_.
+- `GET /split-rules/summary` is the source of truth for allocated / remainder; the client preview
+  is an estimate until saved. Runs list `skipped` rules with a reason; show them.
+
+## Auth details
+
+- `POST /auth/email/verify`: a code is invalidated after 5 wrong attempts; show remaining attempts
+  / lockout messaging. `resendAvailableInSeconds` drives the resend countdown.
+- Token storage: proposal pending user approval (see CLAUDE.md). 401 → clear session, sign-in.
+
+## Simulate credit
+
+`POST /salary-account/simulate-credit` `{ amount (kobo), senderName?, narration? }` runs the real
+credit flow and auto-splits when the amount is at least half the expected salary. The UI exposes
+it only when `VITE_ENABLE_SIMULATION=true`, labelled as a sandbox / testing feature. 403 codes:
+`SIMULATION_DISABLED`, `KYC_REQUIRED`.
