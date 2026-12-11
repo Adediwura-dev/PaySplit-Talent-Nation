@@ -21,7 +21,7 @@ const actionClass =
  */
 export function RuleTable({ rows, busyId, onToggleStatus, onEdit, onDelete }: RuleTableProps) {
   return (
-    <div className="overflow-x-auto rounded-xl border border-gray-200">
+    <div className="relative overflow-x-auto rounded-xl border border-gray-200">
       <table className="w-full min-w-[760px] text-sm">
         <caption className="sr-only">Your split rules in priority order</caption>
         <thead className="bg-gray-50 text-left text-gray-700">
@@ -51,7 +51,7 @@ export function RuleTable({ rows, busyId, onToggleStatus, onEdit, onDelete }: Ru
             const paused = rule.status === 'paused'
             const busy = busyId === rule.id
             return (
-              <tr key={rule.id} className={cx(paused && 'text-gray-600')}>
+              <tr key={rule.id} className={cx(paused && 'text-gray-700')}>
                 <td className="px-4 py-3">
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="font-medium text-gray-900">{rule.name}</span>
@@ -61,7 +61,7 @@ export function RuleTable({ rows, busyId, onToggleStatus, onEdit, onDelete }: Ru
                       </Badge>
                     )}
                   </div>
-                  <span className="text-xs text-gray-600">Priority {rule.priority}</span>
+                  <span className="text-xs text-gray-700">Priority {rule.priority}</span>
                 </td>
                 <td className="px-4 py-3 text-gray-900">{rule.destination.label}</td>
                 <td className="px-4 py-3 text-gray-900 tabular-nums">

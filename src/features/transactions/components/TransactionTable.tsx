@@ -77,7 +77,7 @@ export function TransactionTable({
   return (
     <div aria-busy={loading || undefined}>
       {wide ? (
-        <div className="overflow-x-auto rounded-xl border border-gray-200">
+        <div className="relative overflow-x-auto rounded-xl border border-gray-200">
           <table className={variant === 'full' ? 'w-full min-w-[640px] text-sm' : 'w-full text-sm'}>
             <caption className="sr-only">{caption}</caption>
             <thead className="bg-gray-50 text-left text-gray-700">

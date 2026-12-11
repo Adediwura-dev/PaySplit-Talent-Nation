@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import type { ApiError } from '@/api/errors'
 import { useAppDispatch, useAppSelector } from '@/app/hooks'
+import { usePageMeta } from '@/lib/usePageMeta'
 import { paths } from '@/app/routes'
 import {
   Badge,
@@ -52,6 +53,7 @@ import {
 } from '../dashboardSlice'
 
 export function Component() {
+  usePageMeta('Dashboard · PaySplit')
   const dispatch = useAppDispatch()
   const { toast } = useToast()
   const user = useAppSelector(selectUser)
@@ -293,7 +295,7 @@ export function Component() {
                 onRetry={() => void dispatch(fetchActivity(activity.tab))}
               />
             </div>
-            <div className="grid content-start gap-6">
+            <div className="grid content-start gap-6 [&>*]:min-w-0">
               <PartitionCard partition={data?.partition ?? null} />
               <WalletsPanel
                 wallets={wallets.data}

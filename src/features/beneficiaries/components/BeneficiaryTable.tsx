@@ -26,7 +26,7 @@ export function BeneficiaryTable({
   onDelete,
 }: BeneficiaryTableProps) {
   return (
-    <div className="overflow-x-auto rounded-xl border border-gray-200">
+    <div className="relative overflow-x-auto rounded-xl border border-gray-200">
       <table className="w-full min-w-[720px] text-sm">
         <caption className="sr-only">Beneficiaries</caption>
         <thead className="bg-gray-50 text-left text-gray-700">

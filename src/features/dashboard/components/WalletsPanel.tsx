@@ -76,11 +76,11 @@ export function WalletsPanel({ wallets, loading, error, onRetry, onCreate }: Wal
                   >
                     <WalletIcon size={20} />
                   </span>
-                  <span className="min-w-0 flex-1">
+                  <span className="min-w-0 flex-1 overflow-hidden">
                     <span className="block truncate font-medium text-gray-900">{w.name}</span>
                     <span className="block text-xs text-gray-700">{w.category.name}</span>
                   </span>
-                  <span className="text-lg font-semibold text-gray-900 tabular-nums">
+                  <span className="shrink-0 text-lg font-semibold text-gray-900 tabular-nums">
                     {formatNaira(w.balance)}
                   </span>
                 </Link>
