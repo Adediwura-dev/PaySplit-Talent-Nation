@@ -213,7 +213,7 @@ Screens built from tokens + components without a frame; re-match when the frame 
 - Sign in, sign up (names + email, 6-digit code, create password), forgot / reset password
 - "Welcome to PaySplit" modal after password set, "Sign out of Paysplit?" modal
 - "Identity Approved" modal after liveness; the KYC left-panel illustration (an icon stands in)
-- Receipt modal, Create Wallet / Add Beneficiary / Edit Wallet / Move modals (standalone)
+- Create Wallet / Add Beneficiary / Edit Wallet / Move modals (standalone)
 - Dashboard: receipt-less "Export" button (links to Transactions until Phase 7), account-details
   modal, notification carousel, setup modal steps 2–4 (placeholders), simulate-credit modal
 - Split rules page, Settings, Notifications, all mobile layouts (dashboard checked at ~500px only;
@@ -236,7 +236,10 @@ Screens built from tokens + components without a frame; re-match when the frame 
     the same blurred (modal backdrop). SVG sources for the first two.
   - `docs/design/transactions/`: `transactions` list page (Reference, Destination, Category,
     Date | time, Status, Amount; All / Wallet / Beneficiary tabs; search; pagination; "Export
-    Statement CSV"). `receipt` is only the dimmed backdrop; the receipt modal itself is missing.
+    Statement CSV"). `receipt` is the dimmed backdrop; `receipt-modal` (+ `@2x`, received 2026-12-11)
+    is the "Transaction Details" modal: Total Disbursed Amount, status badge, then Recipient /
+    Destination, Destination Type, Timestamp ("Oct 25, 2026 at 09:00 AM"), Settlement Reference
+    ("Ref: PAY-…"), footer "Export" button.
   - `docs/design/destinations/`: `destinations` wallets tab (cards with target progress + "All
     Wallet Activity" Money in / Money out), `destinations-1` wallet detail (balance, allocated,
     moved back, goal, linked rule, history All / Allocated / Moved, Edit Wallet, Move),
@@ -248,7 +251,7 @@ Screens built from tokens + components without a frame; re-match when the frame 
   - Nav label differs between frames: KYC frames say "My Wallet", dashboard frames say "Destination"
     (wallets + beneficiaries). Use "Destination" (newer frames) unless the user says otherwise.
   - Balance has a show/hide eye toggle; account number is masked to its last 4 digits.
-    Still missing: sign-in / sign-up, "Identity Approved" modal, receipt modal, Create Wallet /
+    Still missing: sign-in / sign-up, "Identity Approved" modal, Create Wallet /
     Add Beneficiary / Edit Wallet / Move modals, split-rules page, settings, notifications, and any
     mobile frames.
 - Figma SVG exports outline all text, so font family/size must be measured from the render.
