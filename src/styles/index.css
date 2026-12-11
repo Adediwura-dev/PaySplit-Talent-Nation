@@ -111,6 +111,14 @@
   }
 }
 
+/* 44px minimum hit area on touch devices (WCAG 2.5.8 / user rule); visual size unchanged on pointers. */
+@utility touch-target {
+  @media (pointer: coarse) {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+
 /* Shared focus treatment: visible ring, never removed. */
 @utility focus-ring {
   @apply outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary;

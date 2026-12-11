@@ -75,8 +75,10 @@ export function Modal({
       onClick={handleBackdropClick}
       className={cx(
         'm-auto w-[calc(100%-2rem)] rounded-3xl bg-surface p-0 text-gray-900 shadow-xl',
+        // Bottom sheet on small screens: full width, pinned to the bottom, square bottom corners.
+        'max-sm:mx-0 max-sm:mt-auto max-sm:mb-0 max-sm:w-full max-sm:max-w-none max-sm:rounded-b-none',
         'backdrop:bg-overlay backdrop:backdrop-blur-xs',
-        'max-h-[calc(100dvh-2rem)] overflow-hidden',
+        'max-h-[calc(100dvh-2rem)] overflow-hidden max-sm:max-h-[calc(100dvh-1rem)]',
         sizes[size],
         className,
       )}
@@ -104,7 +106,7 @@ export function Modal({
                 type="button"
                 onClick={onClose}
                 aria-label="Close"
-                className="focus-ring -mt-1 -mr-2 flex size-10 shrink-0 items-center justify-center rounded-full text-gray-600 hover:bg-gray-100 hover:text-gray-900"
+                className="focus-ring touch-target -mt-1 -mr-2 flex size-10 shrink-0 items-center justify-center rounded-full text-gray-600 hover:bg-gray-100 hover:text-gray-900"
               >
                 <CloseIcon />
               </button>

@@ -36,7 +36,7 @@ export function RecentActivity({
   return (
     <section
       aria-labelledby="activity-title"
-      className="rounded-2xl border border-gray-200 bg-surface p-5"
+      className="@container min-w-0 rounded-2xl border border-gray-200 bg-surface p-5"
     >
       <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
         <h2 id="activity-title" className="text-lg text-gray-900">
@@ -55,7 +55,7 @@ export function RecentActivity({
               aria-selected={tab === t.value}
               onClick={() => onTabChange(t.value)}
               className={cx(
-                'focus-ring rounded-full px-3 py-1.5',
+                'focus-ring touch-target rounded-full px-3 py-1.5',
                 tab === t.value
                   ? 'bg-gray-100 font-medium text-gray-900'
                   : 'text-gray-700 hover:text-gray-900',
@@ -146,7 +146,7 @@ export function RecentActivity({
                     <Link
                       to={paths.transaction(t.id)}
                       aria-label={`Open ${t.title}`}
-                      className="focus-ring flex size-8 items-center justify-center rounded-full text-gray-700 hover:bg-gray-100"
+                      className="focus-ring touch-target flex size-8 items-center justify-center rounded-full text-gray-700 hover:bg-gray-100"
                     >
                       <ChevronRightIcon size={16} />
                     </Link>

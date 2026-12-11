@@ -20,7 +20,7 @@ const variants: Record<ButtonVariant, string> = {
 
 // Style guide defines Large (56px) and Small (48px); sm (36px) is for dense table rows only.
 const sizes: Record<ButtonSize, string> = {
-  sm: 'h-9 px-3 text-sm gap-1.5',
+  sm: 'h-9 px-3 text-sm gap-1.5 touch-target',
   md: 'h-12 px-5 text-sm gap-2',
   lg: 'h-14 px-6 text-base gap-2',
 }

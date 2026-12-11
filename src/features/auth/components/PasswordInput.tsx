@@ -15,7 +15,7 @@ export function PasswordInput(props: Omit<InputProps, 'type' | 'trailing'>) {
           onClick={() => setVisible((v) => !v)}
           aria-label={visible ? 'Hide password' : 'Show password'}
           aria-pressed={visible}
-          className="focus-ring -m-1 flex size-8 items-center justify-center rounded-full text-gray-700 hover:text-gray-900"
+          className="focus-ring touch-target -m-1 flex size-8 items-center justify-center rounded-full text-gray-700 hover:text-gray-900"
         >
           {visible ? <EyeOffIcon size={18} /> : <EyeIcon size={18} />}
         </button>

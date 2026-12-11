@@ -72,6 +72,15 @@ Path alias: `@/` -> `src/`.
 - **Security:** no secrets in the client (`VITE_` vars are public); never log tokens or PII
   (`no-console` is an ESLint error); never `dangerouslySetInnerHTML` with user content; mask
   account numbers / BVN / NIN in the UI.
+- **Unframed screens (user rule, 2026-12-11):** screens with no Figma frame are designed from the
+  existing frames: reuse only existing tokens and components (no new colours, fonts or spacing),
+  modals follow the frames' structure (header, body, footer buttons) with focus trap, Escape and
+  focus return (all free with `Modal`), every modal and form has loading, error and success states,
+  and every such screen is listed under "Designed without Figma" below for the README.
+- **Mobile (user rule, 2026-12-11):** no mobile frames exist; derive layouts from the desktop
+  frames, mobile-first, and check at 360px, 768px and 1280px. Navigation collapses to the bottom
+  tab pill (style guide); touch targets are at least 44px (the `touch-target` utility enlarges the
+  hit area on coarse pointers only); `Modal` becomes a bottom sheet below the `sm` breakpoint.
 - **Accessibility:** WCAG 2.2 AA. Visible labels, `aria-describedby` for errors, keyboard
   operable, focus trapped in modals, 4.5:1 contrast, status never by colour alone.
 - **Commits:** small and focused, conventional-commit style (`feat:`, `fix:`, `chore:`, `docs:`).
@@ -204,11 +213,10 @@ to Destination / Split Rules until Phases 5–6 drop their forms in. The cash-fl
 SVG (wallets = blue-600, beneficiaries = gray-900 on a shared zero line, hover/focus tooltip, "View
 as table" twin); on narrow screens it scrolls horizontally at 600px rather than shrinking labels.
 
-## Needs Figma check
+## Designed without Figma
 
-Screens built from tokens + components without a frame; re-match when the frame arrives
-(frames land in `docs/design/` named by screen, e.g. `sign-in.png`, `split-rules.png`,
-`mobile-dashboard.png`):
+Screens and parts built from tokens + components with no frame (listed for the README; re-match
+if a frame arrives in `docs/design/`, named by screen):
 
 - Sign in, sign up (names + email, 6-digit code, create password), forgot / reset password
 - "Welcome to PaySplit" modal after password set, "Sign out of Paysplit?" modal
@@ -216,8 +224,9 @@ Screens built from tokens + components without a frame; re-match when the frame 
 - Create Wallet / Add Beneficiary / Edit Wallet / Move modals (standalone)
 - Dashboard: receipt-less "Export" button (links to Transactions until Phase 7), account-details
   modal, notification carousel, setup modal steps 2–4 (placeholders), simulate-credit modal
-- Edit Rule modal (reuse Create Split Rule), Notifications page, all mobile layouts (dashboard checked at ~500px only;
-  headless Edge clamps narrower viewports, see below)
+- Edit Rule modal (reuse Create Split Rule), Notifications page
+- All mobile layouts (360 / 768 / 1280 derived from the desktop frames): bottom tab pill, bottom-sheet
+  modals, stacked dashboard cards, horizontally scrolling chart and tables
 
 ## Known issues / TODOs
 
@@ -290,7 +299,8 @@ Screens built from tokens + components without a frame; re-match when the frame 
 - Vitest runs with `pool: 'vmThreads'` (jsdom created once per worker); the dialog polyfill in
   `src/test/setup.ts` is idempotent for that reason.
 - **Screenshotting authenticated screens:** `scratchpad/shots/cdp-shot.mjs` (not in repo; recreate
-  if lost) drives headless Edge over the DevTools protocol: seeds a fake `paysplit.session` via
+  if lost) drives headless Edge over the DevTools protocol (widths < 500 are captured through a
+  same-origin iframe wrapper written into `dist/`, because Edge clamps the emulated viewport): seeds a fake `paysplit.session` via
   `Page.addScriptToEvaluateOnNewDocument`, answers `/api/v1/*` (and CORS preflights) from a mocks
   JSON built from `docs/api-samples`, then captures 1440 and 360 widths against `vite preview`.
   Run it with `MSYS_NO_PATHCONV=1` or Git Bash turns the `/kyc` argument into a Windows path.

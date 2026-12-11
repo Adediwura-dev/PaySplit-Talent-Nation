@@ -77,7 +77,7 @@ export function BalanceCard({ account, accountName }: BalanceCardProps) {
           onClick={() => setHidden((h) => !h)}
           aria-pressed={hidden}
           aria-label={hidden ? 'Show balance' : 'Hide balance'}
-          className="focus-ring flex size-9 items-center justify-center rounded-full border border-gray-300 text-gray-800 hover:bg-gray-50"
+          className="focus-ring touch-target flex size-9 items-center justify-center rounded-full border border-gray-300 text-gray-800 hover:bg-gray-50"
         >
           {hidden ? <EyeOffIcon size={18} /> : <EyeIcon size={18} />}
         </button>

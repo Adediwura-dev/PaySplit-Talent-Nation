@@ -70,7 +70,7 @@ export function AppShell() {
                     to={item.to}
                     className={({ isActive }) =>
                       cx(
-                        'focus-ring relative flex h-16 items-center px-3 text-sm transition-colors',
+                        'focus-ring relative flex h-16 items-center px-2 text-sm whitespace-nowrap transition-colors lg:px-3',
                         isActive
                           ? 'font-semibold text-gray-900'
                           : 'text-gray-700 hover:text-gray-900',
@@ -89,14 +89,14 @@ export function AppShell() {
             <button
               type="button"
               aria-label="Search"
-              className="focus-ring hidden size-10 items-center justify-center rounded-full border border-gray-200 text-gray-800 hover:bg-gray-50 sm:flex"
+              className="focus-ring touch-target hidden size-10 items-center justify-center rounded-full border border-gray-200 text-gray-800 hover:bg-gray-50 sm:flex"
             >
               <SearchIcon />
             </button>
             <NavLink
               to={paths.notifications}
               aria-label="Notifications"
-              className="focus-ring flex size-10 items-center justify-center rounded-full border border-gray-200 text-gray-800 hover:bg-gray-50 aria-[current=page]:bg-brand-50 aria-[current=page]:text-primary"
+              className="focus-ring touch-target flex size-10 items-center justify-center rounded-full border border-gray-200 text-gray-800 hover:bg-gray-50 aria-[current=page]:bg-brand-50 aria-[current=page]:text-primary"
             >
               <BellIcon />
             </NavLink>
@@ -117,7 +117,7 @@ export function AppShell() {
                     <UserIcon size={18} />
                   )}
                 </span>
-                <span className="max-w-24 truncate">{displayName}</span>
+                <span className="max-w-24 truncate max-lg:sr-only">{displayName}</span>
               </button>
               {menuOpen && (
                 <ul

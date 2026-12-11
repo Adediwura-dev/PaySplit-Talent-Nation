@@ -92,7 +92,7 @@ function ToastViewport({
             type="button"
             onClick={() => onDismiss(t.id)}
             aria-label="Dismiss notification"
-            className="focus-ring -m-1 flex size-8 shrink-0 items-center justify-center rounded-full text-gray-500 hover:bg-gray-100 hover:text-gray-900"
+            className="focus-ring touch-target -m-1 flex size-8 shrink-0 items-center justify-center rounded-full text-gray-500 hover:bg-gray-100 hover:text-gray-900"
           >
             <CloseIcon size={16} />
           </button>

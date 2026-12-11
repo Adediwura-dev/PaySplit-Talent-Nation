@@ -205,7 +205,7 @@ function SegmentedControl<T extends string>({
           <label
             key={opt.value}
             className={cx(
-              'cursor-pointer rounded-md px-3 py-1.5 text-sm transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-primary',
+              'touch-target cursor-pointer rounded-md px-3 py-1.5 text-sm transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-primary',
               value === opt.value
                 ? 'bg-gray-200 font-medium text-gray-900'
                 : 'text-gray-600 hover:text-gray-900',

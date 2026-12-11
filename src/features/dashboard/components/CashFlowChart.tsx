@@ -64,7 +64,7 @@ export function CashFlowChart({ cashFlow, loading, range, onRangeChange }: CashF
   return (
     <section
       aria-labelledby={titleId}
-      className="min-w-0 rounded-2xl border border-gray-200 bg-surface p-5 sm:p-6"
+      className="@container min-w-0 rounded-2xl border border-gray-200 bg-surface p-5 sm:p-6"
     >
       <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
         <div>

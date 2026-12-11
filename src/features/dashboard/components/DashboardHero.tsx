@@ -76,11 +76,15 @@ export function DashboardHero({
                   aria-selected={i === index}
                   aria-label={`Notification ${i + 1} of ${items.length}`}
                   onClick={() => setIndex(i)}
-                  className={cx(
-                    'focus-ring h-1.5 rounded-full transition-all',
-                    i === index ? 'w-8 bg-brand-500' : 'w-2 bg-white/30',
-                  )}
-                />
+                  className="focus-ring touch-target -my-2 flex items-center rounded-full py-2"
+                >
+                  <span
+                    className={cx(
+                      'block h-1.5 rounded-full transition-all',
+                      i === index ? 'w-8 bg-brand-500' : 'w-2 bg-white/30',
+                    )}
+                  />
+                </button>
               ))}
             </div>
           )}
