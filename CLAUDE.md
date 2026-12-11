@@ -69,6 +69,8 @@ Path alias: `@/` -> `src/`.
   arithmetic on naira. Helpers and formatting live in `src/lib/money.ts` only; format to ₦ at
   render time only.
 - **Screens:** every data screen handles loading (skeleton), empty, error (with retry), success.
+- **Text colour (Phase 9):** body text `text-gray-900` / `text-gray-800`, secondary text
+  `text-gray-700`; `text-gray-600` and lighter fail AA on white and are for borders / icons only.
 - **Security:** no secrets in the client (`VITE_` vars are public); never log tokens or PII
   (`no-console` is an ESLint error); never `dangerouslySetInnerHTML` with user content; mask
   account numbers / BVN / NIN in the UI.
@@ -189,6 +191,7 @@ Path alias: `@/` -> `src/`.
 | Beneficiaries and wallets                 | done (Phase 5)                                            |
 | Transactions, detail, receipts/statements | done (Phase 7)                                            |
 | Settings and notifications                | done (Phase 8)                                            |
+| A11y / responsive / error-state pass      | done (Phase 9)                                            |
 
 Phase 1 (setup, design tokens, UI components): done. Phase 2 (API client, auth, protected routing,
 app shell with nav + sign-out modal): done. Phase 3 (KYC stepper: profile, Nigeria BVN/NIN,
@@ -298,6 +301,27 @@ polling anywhere. `notificationLinks.ts` derives a destination only from `data`
 (`transactionId` → receipt, `splitRunId` → ledger, `nextStep` → KYC / dashboard); unknown
 shapes get no link. `withApiError` now passes `{ dispatch, getState }` to payload creators.
 `formatRelativeTime` ("5 min ago" … "Yesterday", then the date) pairs with `<time dateTime>`.
+
+Phase 9 notes (accessibility / responsive pass, 2026-12-12): every route was audited with axe-core
+(WCAG 2.0/2.1/2.2 A + AA + best-practice tags) at 1440, 768 and 360 px in headless Edge, in its
+populated, empty, error and modal states (37 screens, 67 captures, 0 violations, no horizontal
+overflow at the end). Fixes: **secondary text is `text-gray-700`**, never `text-gray-600`
+(#7c7c7c is 4.17:1 on white and fails AA; `gray-600` stays for borders, icons and large text
+only) and the placeholder colour follows; a `prefers-reduced-motion` block in `index.css`
+collapses all transitions and animations; the Salary Partition legend is a list of links (a
+`<dl>` cannot contain `<a>` children); the cash-flow chart is `role="group"` (a `role="img"`
+cannot contain focusable bars) and its bars show a focus ring; the hero carousel dots are 24 px
+targets; `EmptyState` / `ErrorState` titles are `<h2>` (`titleAs="h1"` on the 404 page) and
+wallet cards use `<h2>`, so no screen skips a heading level; `KycGate` renders a link styled
+as a button instead of a button inside a link. Responsive: table wrappers are `relative` so
+their sr-only cells cannot widen the page (the absolutely positioned "Money in / out" text
+leaked past the viewport at 768 px) and the dashboard side column lets its cards shrink below
+360 px. Keyboard: every page sets its title (`usePageMeta`) and `AppShell` moves focus to
+`<main tabIndex={-1}>` on route changes; modals (native `<dialog>`) open with focus on the
+Close button, trap Tab, close on Escape and return focus. Known limits: axe cannot judge the
+colour-only meaning of chart bars (the legend, direct labels and "View as table" cover it) and
+no screen-reader session was run; the audit harness lives outside the repo (see
+"Screenshotting authenticated screens").
 
 Landing notes: "/" is `HomeRoute` (`src/features/auth/components/guards.tsx`): visitors get the
 lazy `LandingPage`; a restored session shows a spinner until `GET /auth/me` confirms it
