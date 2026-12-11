@@ -105,7 +105,7 @@ export function RunNowModal({ open, onClose, rules, onRetryBalance }: RunNowModa
         <div className="grid gap-4">
           <h3 className="text-sm font-medium text-gray-900">
             If split now{' '}
-            <span className="font-normal text-gray-600">(based on your current balance)</span>{' '}
+            <span className="font-normal text-gray-700">(based on your current balance)</span>{' '}
             <Badge size="sm">Estimate</Badge>
           </h3>
           <RunPreviewList rules={rules} balance={balance} />

@@ -115,7 +115,7 @@ export function ProfileImageModal({ open, onClose, profile }: ProfileImageModalP
               src={previewUrl ?? user.profileImageUrl}
               size="md"
             />
-            <p className="text-sm text-gray-600">
+            <p className="text-sm text-gray-700">
               {previewUrl
                 ? 'Preview of your new photo.'
                 : user.profileImageUrl

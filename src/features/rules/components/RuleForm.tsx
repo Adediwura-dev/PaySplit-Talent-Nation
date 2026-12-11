@@ -276,7 +276,7 @@ export function RuleForm({ id, initial, onSubmit }: RuleFormProps) {
               </span>
               <span className="min-w-0 flex-1">
                 <span className="block font-medium text-gray-900">{label}</span>
-                <span className="block truncate text-xs text-gray-600">{sub}</span>
+                <span className="block truncate text-xs text-gray-700">{sub}</span>
               </span>
               <input
                 type="radio"

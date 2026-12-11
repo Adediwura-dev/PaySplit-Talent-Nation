@@ -34,7 +34,7 @@ export function FieldWrapper({
       </label>
       {children}
       {hint && !error && (
-        <p id={hintId(id)} className="text-sm text-gray-600">
+        <p id={hintId(id)} className="text-sm text-gray-700">
           {hint}
         </p>
       )}

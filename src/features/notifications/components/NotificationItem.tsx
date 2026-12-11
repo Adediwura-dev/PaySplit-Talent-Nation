@@ -44,7 +44,7 @@ export function NotificationItem({
           {notification.title}
         </p>
         <p className="mt-0.5 text-sm text-gray-700">{notification.body}</p>
-        <p className="mt-1 text-xs text-gray-600">
+        <p className="mt-1 text-xs text-gray-700">
           <time dateTime={notification.createdAt} title={formatTimestamp(notification.createdAt)}>
             {formatRelativeTime(notification.createdAt, now)}
           </time>
@@ -73,7 +73,7 @@ export function NotificationItem({
             Mark as read
           </Button>
         ) : (
-          <span className="text-xs text-gray-600">Read</span>
+          <span className="text-xs text-gray-700">Read</span>
         )}
       </div>
     </li>

@@ -40,13 +40,13 @@ export function Switch({
           {label}
         </label>
         {description && (
-          <span id={descId} className="text-xs text-gray-600">
+          <span id={descId} className="text-xs text-gray-700">
             {description}
           </span>
         )}
       </span>
       <span className="flex shrink-0 items-center gap-2">
-        <span className="w-6 text-xs text-gray-600" aria-hidden="true">
+        <span className="w-6 text-xs text-gray-700" aria-hidden="true">
           {checked ? 'On' : 'Off'}
         </span>
         <span className="relative inline-flex">

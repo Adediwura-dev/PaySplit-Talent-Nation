@@ -99,7 +99,7 @@ export function Modal({
                 {title}
               </h2>
               {description && (
-                <p id={descId} className="mt-1 text-sm text-gray-600">
+                <p id={descId} className="mt-1 text-sm text-gray-700">
                   {description}
                 </p>
               )}
@@ -109,7 +109,7 @@ export function Modal({
                 type="button"
                 onClick={onClose}
                 aria-label="Close"
-                className="focus-ring touch-target -mt-1 -mr-2 flex size-10 shrink-0 items-center justify-center rounded-full text-gray-600 hover:bg-gray-100 hover:text-gray-900"
+                className="focus-ring touch-target -mt-1 -mr-2 flex size-10 shrink-0 items-center justify-center rounded-full text-gray-700 hover:bg-gray-100 hover:text-gray-900"
               >
                 <CloseIcon />
               </button>

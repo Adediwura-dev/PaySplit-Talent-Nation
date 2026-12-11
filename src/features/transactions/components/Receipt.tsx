@@ -18,7 +18,7 @@ interface RowProps {
 function Row({ label, children }: RowProps) {
   return (
     <div className="flex items-start justify-between gap-4 py-2.5">
-      <dt className="text-sm text-gray-600">{label}</dt>
+      <dt className="text-sm text-gray-700">{label}</dt>
       <dd className="text-right text-sm font-medium break-words text-gray-900">{children}</dd>
     </div>
   )

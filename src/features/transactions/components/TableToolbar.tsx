@@ -40,7 +40,7 @@ export function TableToolbar<T extends string>({
           </label>
           <SearchIcon
             size={18}
-            className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-gray-500"
+            className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-gray-700"
           />
           <input
             id={searchId}
@@ -48,7 +48,7 @@ export function TableToolbar<T extends string>({
             value={search}
             onChange={(e) => onSearchChange(e.target.value)}
             placeholder={searchPlaceholder}
-            className="focus-ring h-11 w-full rounded-lg border border-gray-200 bg-surface pr-3 pl-10 text-sm text-gray-900 placeholder:text-gray-500 sm:w-44"
+            className="focus-ring h-11 w-full rounded-lg border border-gray-200 bg-surface pr-3 pl-10 text-sm text-gray-900 sm:w-44"
           />
         </div>
         {tabs && tabs.length > 0 && (

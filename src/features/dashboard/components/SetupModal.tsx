@@ -103,7 +103,7 @@ export function SetupModal({
                   'flex size-11 items-center justify-center rounded-xl border',
                   active || done
                     ? 'border-brand-200 bg-brand-50 text-primary'
-                    : 'border-gray-200 text-gray-500',
+                    : 'border-gray-200 text-gray-700',
                 )}
               >
                 {done && !active ? <CheckIcon size={20} /> : <Icon size={20} />}
@@ -116,7 +116,7 @@ export function SetupModal({
               >
                 {s.label}
               </span>
-              <span className="text-xs text-gray-600">{s.sub}</span>
+              <span className="text-xs text-gray-700">{s.sub}</span>
               <span className="sr-only">{done ? ' (completed)' : ''}</span>
               {i < steps.length - 1 && <span className="sr-only">, then</span>}
             </li>

@@ -31,7 +31,7 @@ export function AllocationSummaryCard({
     >
       <h2 id="allocation-title" className="text-sm font-medium text-gray-700">
         Planned split{' '}
-        <span className="font-normal text-gray-600">(based on your expected salary)</span>
+        <span className="font-normal text-gray-700">(based on your expected salary)</span>
       </h2>
       {error ? (
         <ErrorState
@@ -154,7 +154,7 @@ function SummaryBody({ summary }: { summary: SplitRulesSummary }) {
               />
               <span>
                 {seg.name}{' '}
-                <span className="text-gray-600 tabular-nums">
+                <span className="text-gray-700 tabular-nums">
                   {formatPercent(seg.percent)} of your expected salary
                 </span>
               </span>

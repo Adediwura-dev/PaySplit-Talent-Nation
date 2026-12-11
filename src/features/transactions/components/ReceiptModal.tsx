@@ -39,7 +39,7 @@ export function ReceiptModal({ id, onClose }: ReceiptModalProps) {
           </Button>
         ) : (
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-            <p className="text-xs text-gray-600">
+            <p className="text-xs text-gray-700">
               Opens the print dialog. Choose Save as PDF to download.
             </p>
             <Button

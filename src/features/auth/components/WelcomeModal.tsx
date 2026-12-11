@@ -62,7 +62,7 @@ export function WelcomeModal({ open, firstName, onDashboard, onKyc }: WelcomeMod
               <Icon size={20} />
             </span>
             <span className="min-w-0">
-              <span className="block text-xs font-medium text-gray-600">{step}</span>
+              <span className="block text-xs font-medium text-gray-700">{step}</span>
               <span className="block font-medium text-gray-900">{title}</span>
               <span className="block text-sm text-gray-700">{detail}</span>
             </span>

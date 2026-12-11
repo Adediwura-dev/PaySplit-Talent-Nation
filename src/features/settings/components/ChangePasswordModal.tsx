@@ -136,7 +136,7 @@ export function ChangePasswordModal({ open, onClose, onChanged }: ChangePassword
               key={r.label}
               className={cx(
                 'flex items-center gap-2',
-                r.met ? 'text-success-700' : 'text-gray-600',
+                r.met ? 'text-success-700' : 'text-gray-700',
               )}
             >
               <span

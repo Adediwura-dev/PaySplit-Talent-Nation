@@ -29,7 +29,7 @@ export function Checkbox({ id, label, hint, className, ...rest }: CheckboxProps)
           {label}
         </label>
         {hint && (
-          <span id={hintId} className="text-xs text-gray-600">
+          <span id={hintId} className="text-xs text-gray-700">
             {hint}
           </span>
         )}

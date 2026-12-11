@@ -73,7 +73,7 @@ export function TransactionRow({ transaction: t, variant }: TransactionRowProps)
         {t.category ? (
           <Badge variant="neutral">{t.category.name}</Badge>
         ) : (
-          <span className="text-gray-600">–</span>
+          <span className="text-gray-700">–</span>
         )}
       </td>
       <td

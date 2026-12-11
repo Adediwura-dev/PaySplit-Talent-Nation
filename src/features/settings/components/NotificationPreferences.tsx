@@ -87,7 +87,7 @@ export function NotificationPreferences({ preferences }: NotificationPreferences
         className="mt-4 divide-y divide-gray-100"
       >
         {!delivered && (
-          <p className="pb-3 text-sm text-gray-600">
+          <p className="pb-3 text-sm text-gray-700">
             {channels.find((c) => c.key === channel)?.label} are not sent yet. Your choices are
             saved for when they are.
           </p>

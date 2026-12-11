@@ -49,9 +49,9 @@ export function RunPreviewList({ rules, balance }: RunPreviewListProps) {
           <li key={line.rule.id} className="grid gap-1 px-4 py-3">
             <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
               <span className="flex items-center gap-2">
-                <span className="text-gray-600 tabular-nums">{index + 1}.</span>
+                <span className="text-gray-700 tabular-nums">{index + 1}.</span>
                 <span className="font-medium text-gray-900">{line.rule.name}</span>
-                <span className="text-gray-600">→ {line.rule.destination.name}</span>
+                <span className="text-gray-700">→ {line.rule.destination.name}</span>
                 {line.skipped && (
                   <Badge variant="warning" size="sm">
                     Would be skipped
@@ -61,14 +61,14 @@ export function RunPreviewList({ rules, balance }: RunPreviewListProps) {
               <span
                 className={
                   line.skipped
-                    ? 'text-gray-600 tabular-nums line-through'
+                    ? 'text-gray-700 tabular-nums line-through'
                     : 'font-medium text-gray-900 tabular-nums'
                 }
               >
                 {formatNaira(line.amount, { showKobo: true })}
               </span>
             </div>
-            <p className="text-xs text-gray-600">
+            <p className="text-xs text-gray-700">
               {line.rule.method === 'percentage'
                 ? `${line.rule.value}% of the amount being split`
                 : 'Fixed amount'}
@@ -92,7 +92,7 @@ export function RunPreviewList({ rules, balance }: RunPreviewListProps) {
         </div>
       </dl>
       {preview.remainder % 100 !== 0 && (
-        <p className="text-xs text-gray-600">
+        <p className="text-xs text-gray-700">
           Percentages are rounded down to whole kobo; the leftover kobo stay in your salary account.
         </p>
       )}

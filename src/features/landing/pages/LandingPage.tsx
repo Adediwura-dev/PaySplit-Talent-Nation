@@ -150,7 +150,7 @@ export function Component() {
                 fixed transfer to family and a percentage into investments. Three rules do that
                 every pay cycle, and whatever is left stays in your salary account to spend.
               </p>
-              <p className="mt-4 text-sm text-gray-600">
+              <p className="mt-4 text-sm text-gray-700">
                 Illustrative example only. These are not real account figures.
               </p>
             </div>

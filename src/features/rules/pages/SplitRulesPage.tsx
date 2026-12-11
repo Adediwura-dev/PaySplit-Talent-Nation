@@ -183,7 +183,7 @@ function RulesBody({
             className="flex flex-wrap items-center gap-2 text-lg text-gray-900"
           >
             If split now{' '}
-            <span className="text-sm text-gray-600">(based on your current balance)</span>
+            <span className="text-sm text-gray-700">(based on your current balance)</span>
             <Badge size="sm">Estimate</Badge>
           </h2>
           <div className="mt-3">

@@ -63,7 +63,7 @@ export function AuthLayout({
               <Link
                 to={closeTo}
                 aria-label="Close"
-                className="focus-ring touch-target absolute top-4 right-4 flex size-10 items-center justify-center rounded-full text-gray-600 hover:bg-gray-100 hover:text-gray-900"
+                className="focus-ring touch-target absolute top-4 right-4 flex size-10 items-center justify-center rounded-full text-gray-700 hover:bg-gray-100 hover:text-gray-900"
               >
                 <CloseIcon />
               </Link>

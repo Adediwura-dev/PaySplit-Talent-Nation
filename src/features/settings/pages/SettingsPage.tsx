@@ -94,14 +94,14 @@ export function Component() {
               </Badge>
               <dl className="mt-5 grid w-full gap-3 text-left text-sm">
                 <div className="flex items-center justify-between gap-3">
-                  <dt className="text-gray-600">Account ID</dt>
+                  <dt className="text-gray-700">Account ID</dt>
                   <dd className="flex items-center gap-1 font-medium text-gray-900">
                     <span className="font-mono">{data.accountId}</span>
                     <CopyButton value={data.accountId} label="account ID" />
                   </dd>
                 </div>
                 <div className="flex items-center justify-between gap-3">
-                  <dt className="text-gray-600">Member since</dt>
+                  <dt className="text-gray-700">Member since</dt>
                   <dd className="font-medium text-gray-900">
                     <time dateTime={data.memberSince}>{formatDate(data.memberSince)}</time>
                   </dd>
@@ -122,7 +122,7 @@ export function Component() {
               {data.salaryAccount.accountNumber ? (
                 <dl className="mt-4 grid gap-3 text-sm">
                   <div>
-                    <dt className="text-gray-600">Account number</dt>
+                    <dt className="text-gray-700">Account number</dt>
                     <dd className="mt-0.5 flex items-center gap-1 text-2xl font-semibold tracking-wide text-gray-900">
                       <span className="font-mono">
                         {maskAccountNumber(data.salaryAccount.accountNumber)}
@@ -131,16 +131,16 @@ export function Component() {
                     </dd>
                   </div>
                   <div>
-                    <dt className="text-gray-600">Account name</dt>
+                    <dt className="text-gray-700">Account name</dt>
                     <dd className="font-medium text-gray-900">{data.salaryAccount.accountName}</dd>
                   </div>
                   <div>
-                    <dt className="text-gray-600">Bank name</dt>
+                    <dt className="text-gray-700">Bank name</dt>
                     <dd className="font-medium text-gray-900">{data.salaryAccount.bankName}</dd>
                   </div>
                 </dl>
               ) : (
-                <p className="mt-3 text-sm text-gray-600">
+                <p className="mt-3 text-sm text-gray-700">
                   Your salary account is issued once your identity is verified.{' '}
                   <Link
                     to={paths.kyc}
@@ -166,11 +166,11 @@ export function Component() {
                 }
               />
               {wallets.status === 'failed' ? (
-                <p className="mt-3 text-sm text-gray-600">Couldn't load your wallets.</p>
+                <p className="mt-3 text-sm text-gray-700">Couldn't load your wallets.</p>
               ) : !wallets.data ? (
                 <SkeletonText lines={2} className="mt-3" />
               ) : wallets.data.length === 0 ? (
-                <p className="mt-3 text-sm text-gray-600">No wallets yet.</p>
+                <p className="mt-3 text-sm text-gray-700">No wallets yet.</p>
               ) : (
                 <ul className="mt-3 divide-y divide-gray-100 text-sm">
                   {wallets.data.map((w) => (
@@ -221,7 +221,7 @@ export function Component() {
               <div className="mt-4 flex flex-wrap items-center justify-between gap-4">
                 <div className="text-sm">
                   <p className="font-medium text-gray-900">Password</p>
-                  <p className="text-gray-600">
+                  <p className="text-gray-700">
                     {data.security.passwordLastUpdated &&
                     !Number.isNaN(Date.parse(data.security.passwordLastUpdated)) ? (
                       <>

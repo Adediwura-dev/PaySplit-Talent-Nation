@@ -42,7 +42,7 @@ export function KycStepper({ status, activeStep }: KycStepperProps) {
                   'flex size-6 items-center justify-center rounded-full border',
                   done && !active && 'border-gray-900 bg-gray-900 text-white',
                   active && 'border-brand-500 bg-brand-500 text-white',
-                  !done && !active && 'border-gray-400 text-gray-400',
+                  !done && !active && 'border-gray-400 text-gray-700',
                 )}
               >
                 <CheckIcon size={14} />
@@ -50,7 +50,7 @@ export function KycStepper({ status, activeStep }: KycStepperProps) {
               <span
                 className={cx(
                   'text-lg',
-                  active ? 'font-medium text-primary' : done ? 'text-gray-800' : 'text-gray-600',
+                  active ? 'font-medium text-primary' : done ? 'text-gray-800' : 'text-gray-700',
                 )}
               >
                 {step.label}

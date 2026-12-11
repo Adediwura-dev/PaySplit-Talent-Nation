@@ -101,7 +101,7 @@ function Stat({ label, value, sub }: { label: string; value: string; sub?: strin
     <div className="rounded-lg border border-gray-200 p-2.5">
       <p className="text-gray-700">{label}</p>
       <p className="mt-1 text-sm font-semibold tabular-nums sm:text-base">{value}</p>
-      {sub && <p className="mt-0.5 text-gray-600">{sub}</p>}
+      {sub && <p className="mt-0.5 text-gray-700">{sub}</p>}
     </div>
   )
 }

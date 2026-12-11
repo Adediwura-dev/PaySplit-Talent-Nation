@@ -54,7 +54,7 @@ export function CardHeader({
     <div className={cx('flex items-start justify-between gap-4', className)}>
       <div className="min-w-0">
         <Heading className="text-lg font-semibold text-gray-900">{title}</Heading>
-        {description && <p className="mt-1 text-sm text-gray-600">{description}</p>}
+        {description && <p className="mt-1 text-sm text-gray-700">{description}</p>}
       </div>
       {action && <div className="shrink-0">{action}</div>}
     </div>

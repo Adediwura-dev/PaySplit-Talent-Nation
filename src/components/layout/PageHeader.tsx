@@ -22,7 +22,7 @@ export function PageHeader({ title, crumbs, actions }: PageHeaderProps) {
       <div>
         <h1 className="text-2xl font-medium text-gray-900 sm:text-3xl">{title}</h1>
         <nav aria-label="Breadcrumb" className="mt-1 text-sm">
-          <ol className="flex flex-wrap items-center gap-2 text-gray-600">
+          <ol className="flex flex-wrap items-center gap-2 text-gray-700">
             {trail.map((c, i) => {
               const last = i === trail.length - 1
               return (
