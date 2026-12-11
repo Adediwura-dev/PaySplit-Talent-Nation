@@ -28,6 +28,8 @@ export interface AuthState {
   justSignedUp: boolean
   /** Why the user was signed out without asking, so the sign-in page can explain. */
   signedOutReason: SignedOutReason | null
+  /** Boot-time `GET /auth/me` confirmation of a restored session. */
+  sessionCheck: AsyncStatus
 }
 
 export const initialAuthState: AuthState = {
@@ -43,6 +45,7 @@ export const initialAuthState: AuthState = {
   resendAvailableInSeconds: 0,
   justSignedUp: false,
   signedOutReason: null,
+  sessionCheck: 'idle',
 }
 
 /** Session payload carried by login / setPassword fulfilled actions. */
@@ -256,9 +259,16 @@ const authSlice = createSlice({
         state.status = 'failed'
         state.error = action.payload ?? normalizeError(action.error)
       })
+      .addCase(fetchMe.pending, (state) => {
+        state.sessionCheck = 'loading'
+      })
       .addCase(fetchMe.fulfilled, (state, action) => {
+        state.sessionCheck = 'succeeded'
         state.user = action.payload.user
         state.onboarding = action.payload.onboarding
+      })
+      .addCase(fetchMe.rejected, (state) => {
+        state.sessionCheck = 'failed'
       })
       .addCase(logout.fulfilled, (state) => {
         Object.assign(state, initialAuthState)
@@ -281,6 +291,7 @@ export const selectIsAuthenticated = (state: { auth: AuthState }) =>
   Boolean(state.auth.token) &&
   (state.auth.tokenExpiresAt === null || state.auth.tokenExpiresAt > Date.now())
 export const selectUser = (state: { auth: AuthState }) => state.auth.user
+export const selectSessionCheck = (state: { auth: AuthState }) => state.auth.sessionCheck
 export const selectOnboarding = (state: { auth: AuthState }) => state.auth.onboarding
 export const selectIsKycApproved = (state: { auth: AuthState }) =>
   state.auth.onboarding?.kycStatus === 'approved' || state.auth.user?.kycStatus === 'approved'
