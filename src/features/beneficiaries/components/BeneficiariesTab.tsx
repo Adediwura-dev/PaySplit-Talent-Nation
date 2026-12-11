@@ -111,7 +111,7 @@ export function BeneficiariesTab({ addOpen, onAddOpen, onAddClose }: Beneficiari
   const filtered = (query.status !== undefined && query.status !== 'all') || Boolean(query.search)
 
   return (
-    <Card as="section" aria-label="All Beneficiary" padding="sm" className="sm:p-5">
+    <Card as="section" aria-label="All Beneficiary" padding="sm" className="min-w-0 sm:p-5">
       <TableToolbar
         title="All Beneficiary"
         search={search}

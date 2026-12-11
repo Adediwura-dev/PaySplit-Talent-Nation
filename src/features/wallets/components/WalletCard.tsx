@@ -21,7 +21,7 @@ export function WalletCard({ wallet }: WalletCardProps) {
       style={{ background: `${wallet.accentHex}14` }}
       aria-labelledby={`wallet-${wallet.id}`}
     >
-      <div className="flex items-center gap-3">
+      <div className="flex flex-wrap items-center gap-3">
         <span
           className="flex size-12 shrink-0 items-center justify-center rounded-xl text-white"
           style={{ background: wallet.accentHex }}
@@ -35,7 +35,7 @@ export function WalletCard({ wallet }: WalletCardProps) {
           </h3>
           <p className="text-sm text-gray-700">{wallet.category.name}</p>
         </div>
-        <p className="text-xl font-semibold text-gray-900 tabular-nums sm:text-2xl">
+        <p className="shrink-0 text-xl font-semibold whitespace-nowrap text-gray-900 tabular-nums max-sm:basis-full sm:text-2xl">
           {formatNaira(wallet.balance)}
         </p>
       </div>

@@ -59,7 +59,12 @@ export function Component() {
               {tab === 'wallets' ? 'Create Wallet' : 'Add beneficiary'}
             </Button>
           </div>
-          <div role="tabpanel" id={`panel-${tab}`} aria-labelledby={`tab-${tab}`}>
+          <div
+            role="tabpanel"
+            id={`panel-${tab}`}
+            aria-labelledby={`tab-${tab}`}
+            className="@container min-w-0"
+          >
             {tab === 'wallets' ? (
               <WalletsTab
                 createOpen={createOpen}

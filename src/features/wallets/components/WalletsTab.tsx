@@ -56,7 +56,7 @@ export function WalletsTab({ createOpen, onCreateOpen, onCreateClose }: WalletsT
   }, [dispatch, query])
 
   return (
-    <div className="grid gap-6">
+    <div className="grid gap-6 [&>*]:min-w-0">
       <section aria-label="Wallets" aria-busy={list.status === 'loading' || undefined}>
         {list.status === 'failed' ? (
           <ErrorState
@@ -66,7 +66,7 @@ export function WalletsTab({ createOpen, onCreateOpen, onCreateClose }: WalletsT
             onRetry={() => void dispatch(fetchWallets())}
           />
         ) : list.data === null ? (
-          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
             {[0, 1, 2].map((i) => (
               <Skeleton key={i} className="h-56 rounded-2xl" />
             ))}
@@ -83,9 +83,9 @@ export function WalletsTab({ createOpen, onCreateOpen, onCreateClose }: WalletsT
             }
           />
         ) : (
-          <ul className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+          <ul className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
             {list.data.map((w) => (
-              <li key={w.id}>
+              <li key={w.id} className="min-w-0">
                 <WalletCard wallet={w} />
               </li>
             ))}
@@ -93,7 +93,7 @@ export function WalletsTab({ createOpen, onCreateOpen, onCreateClose }: WalletsT
         )}
       </section>
 
-      <Card as="section" aria-label="All Wallet Activity" padding="sm" className="sm:p-5">
+      <Card as="section" aria-label="All Wallet Activity" padding="sm" className="min-w-0 sm:p-5">
         <TableToolbar
           title="All Wallet Activity"
           search={search}

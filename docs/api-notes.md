@@ -85,6 +85,32 @@ item shape (no run has skipped a rule yet) and split-rule / beneficiary response
   from the response without a second request. Sandbox note: liveness approved a blank 1x1 PNG, so
   no real face check runs there; attempts still decrement (identity 3/day, liveness 5).
 
+## Wallets and beneficiaries (Phase 5, observed 2026-12-11)
+
+- Updates are `PATCH` for both `/wallets/{id}` and `/beneficiaries/{id}` (the contract and
+  Swagger agree; `PUT` is not accepted).
+- `GET /wallets` is a bare array; `GET /wallets/activity`, `/wallets/{id}/transactions`,
+  `GET /beneficiaries` and `/beneficiaries/{id}/transactions` are paginated
+  (`{ data, pagination }`). `GET /wallets/{id}` adds `stats { availableBalance, totalAllocated,
+  totalMovedBack }` and `linkedRule` (observed `null`; its shape is typed provisionally as
+  `LinkedRule` in `src/api/beneficiaries.ts` until Phase 6 links a rule).
+- `POST /wallets/{id}/move` with more than the balance: 422 `INSUFFICIENT_BALANCE` with an extra
+  `available` (kobo) field, which the error normaliser keeps in `details.available` and the Move
+  modal shows. The success shape is not captured yet (the test wallet had no balance); the detail
+  page refetches after a successful move instead of trusting the response.
+- `POST /beneficiaries/resolve` is called as soon as a bank is chosen and the 10th digit is typed
+  (debounced through the slice, stale lookups discarded by `bankCode:accountNumber` key). 422
+  `ACCOUNT_NOT_FOUND` for an unknown account; `BENEFICIARY_EXISTS` is a 409 on create.
+- List rows carry `maskedAccountNumber` (`*****6789`); only `GET /beneficiaries/{id}` returns the
+  full `accountNumber`, so lists never show it and the detail page offers a copy button.
+- `GET /banks` returns 374 banks sorted by name (cached 24h server-side); `GET /categories` 11
+  slugs; `GET /wallets/accent-colors` 8 keys with hex values (used for the wallet swatches).
+- Sandbox lookup: the only account that resolved was Flutterwave's documented Access Bank (044)
+  test account; the number is kept out of the repo (samples show a fake one). Creating it twice
+  reproduces the 409.
+- `GET /setup/progress` is refetched after the first wallet / beneficiary is created so the
+  dashboard checklist and the setup modal advance without a reload.
+
 ## Split rules and runs (to verify)
 
 The contract is inconsistent about percentages: `CreateSplitRuleDto.value` says "percent of

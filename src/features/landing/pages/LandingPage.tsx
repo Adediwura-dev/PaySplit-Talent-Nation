@@ -82,12 +82,12 @@ export function Component() {
       <div className="bg-surface-dark text-white">
         <header className="mx-auto flex h-20 max-w-[1440px] items-center justify-between gap-4 px-4 sm:px-9">
           <Logo to={paths.home} inverted />
-          <nav aria-label="Page sections" className="hidden items-center gap-8 md:flex">
+          <nav aria-label="Page sections" className="hidden items-center gap-8 lg:flex">
             {navLinks.map((l) => (
               <a
                 key={l.href}
                 href={l.href}
-                className="focus-ring touch-target rounded px-1 py-2 text-gray-300 hover:text-white"
+                className="focus-ring touch-target rounded px-1 py-2 whitespace-nowrap text-gray-300 hover:text-white"
               >
                 {l.label}
               </a>
@@ -96,12 +96,18 @@ export function Component() {
           <div className="flex items-center gap-2 sm:gap-4">
             <Link
               to={paths.signIn}
-              className="focus-ring touch-target inline-flex items-center gap-1.5 rounded px-2 py-2 font-medium text-white hover:underline"
+              className="focus-ring touch-target inline-flex items-center gap-1.5 rounded px-2 py-2 font-medium whitespace-nowrap text-white hover:underline max-sm:px-1 max-sm:text-sm"
             >
-              Sign in <ArrowRightIcon size={16} />
+              Sign in <ArrowRightIcon size={16} className="max-sm:hidden" />
             </Link>
-            <Link to={paths.signUp} className={buttonClasses({ size: 'md' })}>
-              Get started <ArrowRightIcon size={16} />
+            <Link
+              to={paths.signUp}
+              className={buttonClasses({
+                size: 'md',
+                className: 'max-sm:h-11 max-sm:px-3 max-sm:text-sm',
+              })}
+            >
+              Get started <ArrowRightIcon size={16} className="max-sm:hidden" />
             </Link>
           </div>
         </header>

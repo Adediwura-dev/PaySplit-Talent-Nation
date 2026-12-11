@@ -177,11 +177,12 @@ Path alias: `@/` -> `src/`.
 
 | Screen                                    | Status                                  |
 | ----------------------------------------- | --------------------------------------- |
-| Sign up / sign in (+ forgot password)     | done (Phase 2; visuals pending frames)  |
+| Landing page ("/")                        | done (hero from frame; rest designed)   |
+| Sign up / sign in (+ forgot password)     | done (Phase 2; modal frames received 2026-12-11, re-match pending) |
 | KYC verification flow                     | done (Phase 3)                          |
-| Dashboard                                 | done (Phase 4; setup modal step 1 only) |
+| Dashboard                                 | done (Phase 4; setup modal steps 1–3)   |
 | Split-rule builder (+ money tests)        | not started                             |
-| Beneficiaries and wallets                 | not started                             |
+| Beneficiaries and wallets                 | done (Phase 5)                          |
 | Transactions, detail, receipts/statements | not started                             |
 | Settings and notifications                | not started                             |
 
@@ -191,8 +192,11 @@ international uploads, liveness with camera + upload fallback, Identity Approved
 Phase 4 (dashboard: hero + notification carousel, onboarding banner / setup-progress card,
 balance with show/hide + account-details modal, stat cards, cash-flow chart, partition donut,
 recent activity, wallets panel, sandbox simulate-credit modal, "Configure your Salary Partitions"
-modal with the Income step live): done. Other routes render `PlaceholderPage` until their phase.
-The Phase 1 dev gallery was removed when the router landed.
+modal with the Income step live): done. Phase 5 (Destinations: wallet cards + activity table,
+beneficiary table, wallet / beneficiary detail pages, Create / Edit Wallet, Add / Edit
+Beneficiary, Move and Delete modals, setup modal steps 2–3 wired to the real forms): done.
+Landing page at "/" (added 2026-12-11): done. Other routes render `PlaceholderPage` until
+their phase. The Phase 1 dev gallery was removed when the router landed.
 
 Phase 2 notes: `src/api/client.ts` exposes `configureClient({ getToken, onUnauthorized })` which
 `makeStore()` wires up (no store import inside the client). `retryPolicy` (GET-only, max 2, 300ms
@@ -213,6 +217,27 @@ to Destination / Split Rules until Phases 5–6 drop their forms in. The cash-fl
 SVG (wallets = blue-600, beneficiaries = gray-900 on a shared zero line, hover/focus tooltip, "View
 as table" twin); on narrow screens it scrolls horizontally at 600px rather than shrinking labels.
 
+Phase 5 notes: `src/app/resource.ts` holds the shared `Resource<T>` / `Mutation` helpers and the
+`withApiError` thunk wrapper used by every slice from here on. `referenceSlice` caches categories,
+banks and wallet accent colours once per session (`condition` skips refetches). `walletsSlice` /
+`beneficiariesSlice` keep list query state (page, filter, search) in Redux so pages, detail pages
+and modals share it; stale detail / lookup responses are discarded by id or key. Creating the first
+wallet or beneficiary refetches `GET /setup/progress` so the dashboard checklist advances. Shared
+pieces: `TransactionTable` + `TableToolbar` (`src/features/transactions/components`), `Pagination`,
+`Checkbox`, `ConfirmModal`, `PageHeader` (breadcrumb + h1 + actions). The account-name lookup fires
+when a bank is chosen and the 10th digit is typed; lists show `maskedAccountNumber` only.
+Destinations keeps the active tab in `?tab=beneficiaries`. Test setup rejects any unmocked API
+request (`src/test/setup.ts`): a late real 401 once reset the next test's store.
+
+Landing notes: "/" is `HomeRoute` (`src/features/auth/components/guards.tsx`): visitors get the
+lazy `LandingPage`; a restored session shows a spinner until `GET /auth/me` confirms it
+(`auth.sessionCheck`), then redirects to the dashboard; a 401 clears the session and the landing
+page renders. All redirects live in `guards.tsx` + `router.tsx`. The 404 page links home. The hero
+matches `docs/design/auth/landing-page.png`; the frame's app-store badges became the two CTAs (no
+mobile apps exist) and "Blog" / "Contact" were dropped (no pages). The laptop visual is CSS/SVG
+(`ProductMockup`) showing the ₦600,000 illustrative split computed by `exampleSplit.ts` with the
+real money helpers. Page title / meta description via `usePageMeta`.
+
 ## Designed without Figma
 
 Screens and parts built from tokens + components with no frame (listed for the README; re-match
@@ -221,7 +246,11 @@ if a frame arrives in `docs/design/`, named by screen):
 - Sign in, sign up (names + email, 6-digit code, create password), forgot / reset password
 - "Welcome to PaySplit" modal after password set, "Sign out of Paysplit?" modal
 - The KYC left-panel illustration (an icon stands in)
-- Create Wallet / Add Beneficiary / Edit Wallet / Move modals (standalone)
+- Create Wallet / Edit Wallet / Add Beneficiary / Edit Beneficiary / Move money / Delete confirm
+  modals (the create / add forms reuse the onboarding-modal step frames; the rest follow the same
+  header, body, footer structure), Destinations empty states, 404 page
+- Landing page below the hero (How it works, What PaySplit does, ₦600,000 example, final CTA,
+  footer) and the CSS/SVG laptop mockup standing in for the MacBook render
 - Dashboard: receipt-less "Export" button (links to Transactions until Phase 7), account-details
   modal, notification carousel, setup modal steps 2–4 (placeholders), simulate-credit modal
 - Edit Rule modal (reuse Create Split Rule), Notifications page
@@ -234,7 +263,18 @@ if a frame arrives in `docs/design/`, named by screen):
   (`<base>/docs`, NestJS). Diffed 2026-12-11 against the user's `/docs-json` export: identical (67 paths,
   27 schemas), so the YAML is the single copy.
 - Design exports received (all 1440px desktop, SVG source + PNG render):
-  - `docs/design/auth/`: landing page + blurred backdrop.
+  - `docs/design/auth/`: `landing-page.png` (hero only: dark backdrop, nav About PaySplit / Blog /
+    Contact, Login, Get Started, four-line headline, App Store / Google Play badges, MacBook with
+    the dashboard; `macbook-13.png` is that render alone), `landing-page-1/2.png` blurred
+    backdrops, and (received 2026-12-11) the auth modals shown over that blur: `sign-in-modal.png`
+    ("Welcome back!", Email, Password + eye, "Remember for 30 days", Forgot password, Confirm,
+    "Don't have an account? Create One"), `sign-up-modal.png` ("Create an account": First / Last
+    Name, "Email or phone number", Confirm, "Already have an account? Sign in"),
+    `verify-code-modal.png` ("Please check your email", six code boxes, "Didn't get a code? Click to
+    resend.", Verify email) and `welcome-modal.png` ("Welcome to PaySplit, <name>", starburst +
+    check, Step 1 Profile & Identity Verification / Step 2 Setup Checklist cards, Go to Dashboard /
+    Continue to KYC). The auth pages still use the Phase 2 card layout; re-matching them as modals
+    over the blurred landing page is the next visual task.
   - `docs/design/kyc/`: 5 KYC wizard frames (Profile Basics, Nigeria / International identity, Liveness)
     and `identity-approved-modal.png` (received 2026-12-11): starburst backdrop, large check in a
     dark-to-blue circle, centred "Identity Approved" + the API `detail` copy, full-width "Continue to
@@ -243,7 +283,10 @@ if a frame arrives in `docs/design/`, named by screen):
     (Income, Wallets, Recipients, Rules) over a dimmed dashboard. Modal copy says "5 steps" but
     shows 4; contract says 4-step. Use 4.
   - `docs/design/style-guide/`: colours, navigation and button sheets (official).
-  - `docs/design/dashboard/`: `dashboard.png` populated dashboard (2x, 1440 logical), `dashboard-2.png`
+  - `docs/design/dashboard/`: `overview-stats.png` (1440x208 crop of the stat row: "Salary Account
+    Balance" with eye + masked account + "View Account Details", "Split Allocation" / "6 Split
+    running" / "72% of Salary", "Total in Wallets" / "Active wallets" / "4 Target wallets",
+    "Expected Next Split Run" / "Fund Status: Unavailable"), `dashboard.png` populated dashboard (2x, 1440 logical), `dashboard-2.png`
     empty new-user dashboard with the "Complete Onboarding" banner and empty states, `dashboard-1.png`
     the same blurred (modal backdrop). SVG sources for the first two.
   - `docs/design/transactions/`: `transactions` list page (Reference, Destination, Category,
@@ -288,9 +331,8 @@ if a frame arrives in `docs/design/`, named by screen):
   - Nav label differs between frames: KYC frames say "My Wallet", dashboard frames say "Destination"
     (wallets + beneficiaries). Use "Destination" (newer frames) unless the user says otherwise.
   - Balance has a show/hide eye toggle; account number is masked to its last 4 digits.
-    Still missing: sign-in / sign-up, Create Wallet /
-    Add Beneficiary / Edit Wallet / Move modals, Edit Rule modal, notifications page, and any
-    mobile frames.
+    Still missing: forgot / reset password, set-password step, Edit Wallet / Edit Beneficiary /
+    Move modals, Edit Rule modal, notifications page, and any mobile frames.
 - Figma SVG exports outline all text, so font family/size must be measured from the render.
   To rasterise an SVG frame: headless Edge, `--window-size=1440,951 --screenshot=out.png file:///...svg`.
 - Most 2xx responses in the contract have no response schema (only a description). Verify the
