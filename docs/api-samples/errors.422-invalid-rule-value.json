@@ -1,0 +1,22 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/split-rules",
+    "body": {
+      "name": "TEST zero",
+      "priority": 9,
+      "destinationType": "wallet",
+      "walletId": "00000000-0000-4000-8000-000000000004",
+      "method": "percentage",
+      "value": 0
+    }
+  },
+  "status": 400,
+  "response": {
+    "message": [
+      "value must be a positive number"
+    ],
+    "error": "Bad Request",
+    "statusCode": 400
+  }
+}

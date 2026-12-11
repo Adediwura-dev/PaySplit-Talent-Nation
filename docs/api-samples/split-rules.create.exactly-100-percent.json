@@ -1,0 +1,63 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/split-rules",
+    "body": {
+      "name": "TEST exactly 100",
+      "priority": 50,
+      "destinationType": "wallet",
+      "walletId": "00000000-0000-4000-8000-000000000001",
+      "method": "fixed",
+      "value": 40000000
+    }
+  },
+  "status": 201,
+  "response": {
+    "rule": {
+      "id": "00000000-0000-4000-8000-000000000002",
+      "name": "TEST exactly 100",
+      "priority": 50,
+      "status": "active",
+      "destinationType": "wallet",
+      "destination": {
+        "type": "wallet",
+        "id": "00000000-0000-4000-8000-000000000001",
+        "name": "TEST F",
+        "label": "TEST F (wallet)",
+        "color": "#4BA3F2",
+        "paused": false
+      },
+      "method": "fixed",
+      "value": 40000000,
+      "displayValue": "₦400,000.00",
+      "plannedAmount": 40000000,
+      "allocatedThisMonth": 0,
+      "createdAt": "2026-12-11T20:01:32.127Z",
+      "updatedAt": "2026-12-11T20:01:32.127Z"
+    },
+    "onboarding": {
+      "emailVerified": true,
+      "passwordSet": true,
+      "profileCompleted": true,
+      "kycStatus": "approved",
+      "kyc": {
+        "identityStatus": "passed",
+        "livenessStatus": "passed"
+      },
+      "setupChecklist": {
+        "salaryDateSet": true,
+        "hasWallet": true,
+        "hasBeneficiary": true,
+        "hasSplitRule": true,
+        "completed": true
+      },
+      "progress": {
+        "signupCompleted": true,
+        "kycCompleted": true,
+        "setupCompleted": true,
+        "percent": 100
+      },
+      "nextStep": "dashboard"
+    }
+  }
+}

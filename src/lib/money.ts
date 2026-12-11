@@ -41,8 +41,9 @@ export function maxKobo(a: Kobo, b: Kobo): Kobo {
 
 /**
  * `percent` of an amount, where percent has at most 2 decimals (e.g. 12.5). Computed in
- * integer basis points so there is no float arithmetic; fractional kobo are rounded DOWN.
- * (Rounding direction to be confirmed against the sandbox before the rule preview ships.)
+ * integer basis points so there is no float arithmetic; fractional kobo are rounded DOWN, which
+ * is what the API does (verified on the sandbox 2026-12-11: 33.33% of 100,000,003 kobo →
+ * 33,330,000; see docs/api-notes.md).
  */
 export function percentOfKobo(amount: Kobo, percent: number): Kobo {
   if (!Number.isFinite(percent) || percent < 0) throw new RangeError(`Invalid percent: ${percent}`)

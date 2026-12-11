@@ -1,0 +1,10 @@
+{
+  "request": {
+    "method": "DELETE",
+    "path": "/api/v1/split-rules/{id}"
+  },
+  "status": 200,
+  "response": {
+    "message": "Split rule deleted"
+  }
+}

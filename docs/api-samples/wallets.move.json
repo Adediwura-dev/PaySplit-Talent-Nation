@@ -1,0 +1,64 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/wallets/{id}/move",
+    "body": {
+      "amount": 8500000
+    }
+  },
+  "status": 200,
+  "response": {
+    "message": "Money moved to your salary account",
+    "transaction": {
+      "id": "00000000-0000-4000-8000-000000000001",
+      "reference": "PAY-20261211-XXXX",
+      "type": "wallet_withdrawal",
+      "status": "success",
+      "title": "Moved from TEST A",
+      "direction": "in",
+      "amount": 8500000,
+      "signedAmount": 8500000,
+      "fee": 0,
+      "currency": "NGN",
+      "category": {
+        "id": "00000000-0000-4000-8000-000000000002",
+        "name": "Emergency",
+        "slug": "emergency"
+      },
+      "destination": {
+        "type": "salary_account",
+        "id": null,
+        "name": "Salary Account"
+      },
+      "narration": "Moved from TEST A to salary account",
+      "createdAt": "2026-12-11T19:56:59.487Z",
+      "completedAt": "2026-12-11T19:56:59.487Z",
+      "recipient": {
+        "name": "Salary Account",
+        "type": "salary_account",
+        "bankName": null,
+        "maskedAccountNumber": null
+      },
+      "settlementReference": "PAY-20261211-XXXX",
+      "providerReference": null,
+      "splitRuleId": null
+    },
+    "wallet": {
+      "id": "00000000-0000-4000-8000-000000000003",
+      "name": "TEST A",
+      "category": {
+        "id": "00000000-0000-4000-8000-000000000002",
+        "name": "Emergency",
+        "slug": "emergency"
+      },
+      "accentColor": "blue",
+      "accentHex": "#4BA3F2",
+      "targetAmount": null,
+      "balance": 0,
+      "progressPercent": null,
+      "currency": "NGN",
+      "createdAt": "2026-12-11T19:56:06.965Z",
+      "updatedAt": "2026-12-11T19:56:06.965Z"
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/split-rules",
+    "body": {
+      "name": "TEST dup wallet",
+      "priority": 9,
+      "destinationType": "wallet",
+      "walletId": "00000000-0000-4000-8000-000000000003",
+      "method": "percentage",
+      "value": 1
+    }
+  },
+  "status": 409,
+  "response": {
+    "statusCode": 409,
+    "error": "Conflict",
+    "code": "<redacted>",
+    "message": "This destination already has a split rule. Edit that rule instead."
+  }
+}

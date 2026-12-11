@@ -1,0 +1,10 @@
+{
+  "request": {
+    "method": "DELETE",
+    "path": "/api/v1/wallets/{id}"
+  },
+  "status": 200,
+  "response": {
+    "message": "Wallet deleted"
+  }
+}

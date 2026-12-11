@@ -1,0 +1,83 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/split-rules?limit=50"
+  },
+  "status": 200,
+  "response": {
+    "data": [
+      {
+        "id": "00000000-0000-4000-8000-000000000005",
+        "name": "TEST fixed 200k",
+        "priority": 1,
+        "status": "active",
+        "destinationType": "wallet",
+        "destination": {
+          "type": "wallet",
+          "id": "00000000-0000-4000-8000-000000000006",
+          "name": "TEST B",
+          "label": "TEST B (wallet)",
+          "color": "#4BA3F2",
+          "paused": false
+        },
+        "method": "fixed",
+        "value": 20000000,
+        "displayValue": "₦200,000.00",
+        "plannedAmount": 20000000,
+        "allocatedThisMonth": 0,
+        "createdAt": "2026-12-11T19:57:01.319Z",
+        "updatedAt": "2026-12-11T19:57:01.319Z"
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000000004",
+        "name": "TEST 10 percent",
+        "priority": 2,
+        "status": "active",
+        "destinationType": "wallet",
+        "destination": {
+          "type": "wallet",
+          "id": "00000000-0000-4000-8000-000000000003",
+          "name": "TEST A",
+          "label": "TEST A (wallet)",
+          "color": "#4BA3F2",
+          "paused": false
+        },
+        "method": "percentage",
+        "value": 10,
+        "displayValue": "10%",
+        "plannedAmount": 10000000,
+        "allocatedThisMonth": 8500000,
+        "createdAt": "2026-12-11T19:56:27.189Z",
+        "updatedAt": "2026-12-11T19:57:00.460Z"
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000000007",
+        "name": "TEST 10 percent second",
+        "priority": 3,
+        "status": "active",
+        "destinationType": "wallet",
+        "destination": {
+          "type": "wallet",
+          "id": "00000000-0000-4000-8000-000000000008",
+          "name": "TEST C",
+          "label": "TEST C (wallet)",
+          "color": "#4BA3F2",
+          "paused": false
+        },
+        "method": "percentage",
+        "value": 10,
+        "displayValue": "10%",
+        "plannedAmount": 10000000,
+        "allocatedThisMonth": 0,
+        "createdAt": "2026-12-11T19:57:02.342Z",
+        "updatedAt": "2026-12-11T19:57:02.342Z"
+      }
+    ],
+    "pagination": {
+      "total": 3,
+      "page": 1,
+      "limit": 50,
+      "pages": 1
+    }
+  }
+}

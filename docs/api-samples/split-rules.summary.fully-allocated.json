@@ -1,0 +1,56 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/split-rules/summary"
+  },
+  "status": 200,
+  "response": {
+    "baselineSalary": 100000000,
+    "totalAllocated": 100000000,
+    "allocatedPercent": 100,
+    "remainder": 0,
+    "remainderPercent": 0,
+    "overAllocated": false,
+    "activeRules": 4,
+    "toWallets": 100000000,
+    "toBeneficiaries": 0,
+    "segments": [
+      {
+        "ruleId": "00000000-0000-4000-8000-000000000003",
+        "name": "TEST fixed 600k",
+        "destinationName": "TEST D",
+        "destinationType": "wallet",
+        "color": "#4BA3F2",
+        "amount": 15000000,
+        "percent": 15
+      },
+      {
+        "ruleId": "00000000-0000-4000-8000-000000000004",
+        "name": "TEST 10 percent",
+        "destinationName": "TEST A",
+        "destinationType": "wallet",
+        "color": "#4BA3F2",
+        "amount": 40000000,
+        "percent": 40
+      },
+      {
+        "ruleId": "00000000-0000-4000-8000-000000000005",
+        "name": "TEST 10 percent second",
+        "destinationName": "TEST C",
+        "destinationType": "wallet",
+        "color": "#4BA3F2",
+        "amount": 5000000,
+        "percent": 5
+      },
+      {
+        "ruleId": "00000000-0000-4000-8000-000000000002",
+        "name": "TEST exactly 100",
+        "destinationName": "TEST F",
+        "destinationType": "wallet",
+        "color": "#4BA3F2",
+        "amount": 40000000,
+        "percent": 40
+      }
+    ]
+  }
+}

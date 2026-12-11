@@ -1,0 +1,19 @@
+{
+  "request": {
+    "method": "PATCH",
+    "path": "/api/v1/split-rules/{id}",
+    "body": {
+      "method": "percentage",
+      "value": 41
+    }
+  },
+  "status": 422,
+  "response": {
+    "statusCode": 422,
+    "error": "Unprocessable Entity",
+    "code": "<redacted>",
+    "message": "Your split rules would add up to more than 100% of your salary.",
+    "unallocatedAmount": 40000000,
+    "unallocatedPercent": 40
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/split-runs"
+  },
+  "status": 200,
+  "response": {
+    "id": "00000000-0000-4000-8000-000000000001",
+    "trigger": "manual",
+    "status": "partial",
+    "baseAmount": 20601877,
+    "availableAmount": 20601877,
+    "toWallets": 16030093,
+    "toBeneficiaries": 0,
+    "fees": 0,
+    "skipped": [
+      {
+        "amount": 8240750,
+        "reason": "insufficient_funds",
+        "ruleId": "00000000-0000-4000-8000-000000000002",
+        "ruleName": "TEST 10 percent"
+      }
+    ],
+    "creditTransactionId": null,
+    "createdAt": "2026-12-11T20:00:56.699Z",
+    "completedAt": "2026-12-11T20:00:58.309Z",
+    "transactions": [
+      {
+        "id": "00000000-0000-4000-8000-000000000003",
+        "reference": "PAY-20261211-XXXX",
+        "type": "wallet_allocation",
+        "status": "success",
+        "title": "TEST C Wallet",
+        "direction": "out",
+        "amount": 1030093,
+        "signedAmount": -1030093,
+        "fee": 0,
+        "currency": "NGN",
+        "category": {
+          "id": "00000000-0000-4000-8000-000000000004",
+          "name": "Emergency",
+          "slug": "emergency"
+        },
+        "destination": {
+          "type": "wallet",
+          "id": "00000000-0000-4000-8000-000000000005",
+          "name": "TEST C"
+        },
+        "narration": "TEST 10 percent second",
+        "createdAt": "2026-12-11T20:00:57.804Z",
+        "completedAt": "2026-12-11T20:00:57.804Z"
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000000006",
+        "reference": "PAY-20261211-XXXX",
+        "type": "wallet_allocation",
+        "status": "success",
+        "title": "TEST D Wallet",
+        "direction": "out",
+        "amount": 15000000,
+        "signedAmount": -15000000,
+        "fee": 0,
+        "currency": "NGN",
+        "category": {
+          "id": "00000000-0000-4000-8000-000000000004",
+          "name": "Emergency",
+          "slug": "emergency"
+        },
+        "destination": {
+          "type": "wallet",
+          "id": "00000000-0000-4000-8000-000000000007",
+          "name": "TEST D"
+        },
+        "narration": "TEST fixed 600k",
+        "createdAt": "2026-12-11T20:00:57.303Z",
+        "completedAt": "2026-12-11T20:00:57.303Z"
+      }
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "request": {
+    "method": "PATCH",
+    "path": "/api/v1/split-rules/{id}",
+    "body": {
+      "priority": 2
+    }
+  },
+  "status": 200,
+  "response": {
+    "id": "00000000-0000-4000-8000-000000000004",
+    "name": "TEST 10 percent",
+    "priority": 2,
+    "status": "active",
+    "destinationType": "wallet",
+    "destination": {
+      "type": "wallet",
+      "id": "00000000-0000-4000-8000-000000000003",
+      "name": "TEST A",
+      "label": "TEST A (wallet)",
+      "color": "#4BA3F2",
+      "paused": false
+    },
+    "method": "percentage",
+    "value": 10,
+    "displayValue": "10%",
+    "plannedAmount": 10000000,
+    "allocatedThisMonth": 8500000,
+    "createdAt": "2026-12-11T19:56:27.189Z",
+    "updatedAt": "2026-12-11T19:57:00.460Z"
+  }
+}

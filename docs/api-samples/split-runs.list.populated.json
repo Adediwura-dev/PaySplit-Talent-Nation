@@ -1,0 +1,73 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/split-runs?limit=3"
+  },
+  "status": 200,
+  "response": {
+    "data": [
+      {
+        "id": "00000000-0000-4000-8000-000000000013",
+        "trigger": "manual",
+        "status": "partial",
+        "baseAmount": 33406642,
+        "availableAmount": 33406642,
+        "toWallets": 12804765,
+        "toBeneficiaries": 0,
+        "fees": 0,
+        "skipped": [
+          {
+            "amount": 60000000,
+            "reason": "insufficient_funds",
+            "ruleId": "00000000-0000-4000-8000-000000000002",
+            "ruleName": "TEST fixed 600k"
+          }
+        ],
+        "creditTransactionId": null,
+        "createdAt": "2026-12-11T19:59:57.256Z",
+        "completedAt": "2026-12-11T19:59:58.834Z"
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000000008",
+        "trigger": "manual",
+        "status": "partial",
+        "baseAmount": 54170003,
+        "availableAmount": 54170003,
+        "toWallets": 20763361,
+        "toBeneficiaries": 0,
+        "fees": 0,
+        "skipped": [
+          {
+            "amount": 60000000,
+            "reason": "insufficient_funds",
+            "ruleId": "00000000-0000-4000-8000-000000000002",
+            "ruleName": "TEST fixed 600k"
+          }
+        ],
+        "creditTransactionId": null,
+        "createdAt": "2026-12-11T19:59:51.882Z",
+        "completedAt": "2026-12-11T19:59:53.461Z"
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000000016",
+        "trigger": "manual",
+        "status": "completed",
+        "baseAmount": 100000003,
+        "availableAmount": 100000003,
+        "toWallets": 45830000,
+        "toBeneficiaries": 0,
+        "fees": 0,
+        "skipped": [],
+        "creditTransactionId": null,
+        "createdAt": "2026-12-11T19:57:56.930Z",
+        "completedAt": "2026-12-11T19:57:58.519Z"
+      }
+    ],
+    "pagination": {
+      "total": 6,
+      "page": 1,
+      "limit": 3,
+      "pages": 2
+    }
+  }
+}

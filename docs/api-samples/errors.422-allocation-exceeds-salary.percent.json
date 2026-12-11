@@ -1,0 +1,23 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/split-rules",
+    "body": {
+      "name": "TEST 70 percent",
+      "priority": 5,
+      "destinationType": "wallet",
+      "walletId": "00000000-0000-4000-8000-000000000001",
+      "method": "percentage",
+      "value": 70
+    }
+  },
+  "status": 422,
+  "response": {
+    "statusCode": 422,
+    "error": "Unprocessable Entity",
+    "code": "<redacted>",
+    "message": "Your split rules would add up to more than 100% of your salary.",
+    "unallocatedAmount": 61670000,
+    "unallocatedPercent": 61.7
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/split-runs"
+  },
+  "status": 200,
+  "response": {
+    "id": "00000000-0000-4000-8000-000000000004",
+    "trigger": "manual",
+    "status": "completed",
+    "baseAmount": 100000003,
+    "availableAmount": 100000003,
+    "toWallets": 45830000,
+    "toBeneficiaries": 0,
+    "fees": 0,
+    "skipped": [],
+    "creditTransactionId": null,
+    "createdAt": "2026-12-11T19:57:56.930Z",
+    "completedAt": "2026-12-11T19:57:58.519Z",
+    "transactions": [
+      {
+        "id": "00000000-0000-4000-8000-000000000005",
+        "reference": "PAY-20261211-XXXX",
+        "type": "wallet_allocation",
+        "status": "success",
+        "title": "TEST C Wallet",
+        "direction": "out",
+        "amount": 12500000,
+        "signedAmount": -12500000,
+        "fee": 0,
+        "currency": "NGN",
+        "category": {
+          "id": "00000000-0000-4000-8000-000000000006",
+          "name": "Emergency",
+          "slug": "emergency"
+        },
+        "destination": {
+          "type": "wallet",
+          "id": "00000000-0000-4000-8000-000000000007",
+          "name": "TEST C"
+        },
+        "narration": "TEST 10 percent second",
+        "createdAt": "2026-12-11T19:57:58.022Z",
+        "completedAt": "2026-12-11T19:57:58.022Z"
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000000008",
+        "reference": "PAY-20261211-XXXX",
+        "type": "wallet_allocation",
+        "status": "success",
+        "title": "TEST A Wallet",
+        "direction": "out",
+        "amount": 33330000,
+        "signedAmount": -33330000,
+        "fee": 0,
+        "currency": "NGN",
+        "category": {
+          "id": "00000000-0000-4000-8000-000000000006",
+          "name": "Emergency",
+          "slug": "emergency"
+        },
+        "destination": {
+          "type": "wallet",
+          "id": "00000000-0000-4000-8000-000000000003",
+          "name": "TEST A"
+        },
+        "narration": "TEST 10 percent",
+        "createdAt": "2026-12-11T19:57:57.526Z",
+        "completedAt": "2026-12-11T19:57:57.526Z"
+      }
+    ]
+  }
+}

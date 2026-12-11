@@ -151,14 +151,18 @@ Path alias: `@/` -> `src/`.
   the user will create a matching test account. International = passport / driver's licence file
   uploads; use any test image. Liveness = selfie upload. Admin account and admin endpoints are
   never needed or used.
-- **Rule evaluation order and rounding (to verify on the sandbox before Phase 6):** the contract
-  contradicts itself: `CreateSplitRuleDto.value` says percentage is "percent of salary", but
-  `POST /split-runs` says rules run by priority (lower first) and percentages apply to the
-  **current balance**. Before building the rule preview: set income, create a mix of fixed and
-  percentage rules, `POST /salary-account/simulate-credit`, run a split, compare. Record the real
-  behaviour in `docs/api-notes.md` and make the preview match it exactly. `GET /split-rules/summary`
-  is the source of truth for allocated / remainder; the client-side preview is labelled an
-  estimate until saved. Skipped rules from a run are shown clearly, with the reason when given.
+- **Rule evaluation (verified on the sandbox 2026-12-11, table in `docs/api-notes.md`):** a run
+  uses the salary-account balance at the start of the run as its base; rules execute by priority
+  (ties by `createdAt`); a percentage rule takes its share of the **base** (not of what is left,
+  not of the salary) with fractional kobo **rounded down**; a rule that exceeds what is left is
+  skipped whole (`insufficient_funds`) and later rules still run; paused rules are ignored; a
+  second run splits the remainder again. The summary card and `plannedAmount` are a different
+  calculation against the **expected salary**, and the API rejects rules that would plan more than
+  100% of it (422 `ALLOCATION_EXCEEDS_SALARY` with `unallocatedAmount`). One rule per destination
+  (409 `DESTINATION_HAS_RULE`). `src/lib/split.ts` (`previewRun`, `planAllocation`,
+  `allocationRoom`, `ruleValueError`) models all of this; `split.test.ts` replays the experiments.
+  `GET /split-rules/summary` stays the source of truth for the card; the run preview is labelled
+  an estimate and warns when a rule fits the salary but not the current balance.
 - **KYC flow (user decision, 2026-12-11):** `GET /kyc/status` drives the stepper and resume point
   (`currentStep`); `GET /kyc/countries` supplies the country list and allowed ID methods per
   country (never hardcode). International uploads: validate PNG/JPG and max 2MB client-side,
@@ -175,16 +179,16 @@ Path alias: `@/` -> `src/`.
 
 ## Feature status
 
-| Screen                                    | Status                                  |
-| ----------------------------------------- | --------------------------------------- |
-| Landing page ("/")                        | done (hero from frame; rest designed)   |
+| Screen                                    | Status                                                    |
+| ----------------------------------------- | --------------------------------------------------------- |
+| Landing page ("/")                        | done (hero from frame; rest designed)                     |
 | Sign up / sign in (+ forgot password)     | done (Phase 2; re-matched to the modal frames 2026-12-11) |
-| KYC verification flow                     | done (Phase 3)                          |
-| Dashboard                                 | done (Phase 4; setup modal steps 1–3)   |
-| Split-rule builder (+ money tests)        | not started                             |
-| Beneficiaries and wallets                 | done (Phase 5)                          |
-| Transactions, detail, receipts/statements | not started                             |
-| Settings and notifications                | not started                             |
+| KYC verification flow                     | done (Phase 3)                                            |
+| Dashboard                                 | done (Phase 4; setup modal steps 1–3)                     |
+| Split-rule builder (+ money tests)        | not started                                               |
+| Beneficiaries and wallets                 | done (Phase 5)                                            |
+| Transactions, detail, receipts/statements | not started                                               |
+| Settings and notifications                | not started                                               |
 
 Phase 1 (setup, design tokens, UI components): done. Phase 2 (API client, auth, protected routing,
 app shell with nav + sign-out modal): done. Phase 3 (KYC stepper: profile, Nigeria BVN/NIN,
@@ -206,8 +210,7 @@ set password) pass `skipAuthHandling: true`. The root reducer resets every slice
 export `Component` (React Router `lazy`), which is the only allowed non-default page export.
 
 Phase 4 notes: `src/lib/money.ts` exports a branded `Kobo` type; `kobo()` throws on non-integers,
-`percentOfKobo` works in basis points and rounds down (direction still to confirm against the
-sandbox in Phase 6), `parseNaira` parses strings without floats, `formatNaira` shows kobo only when
+`percentOfKobo` works in basis points and rounds down (confirmed against the sandbox, Phase 6), `parseNaira` parses strings without floats, `formatNaira` shows kobo only when
 non-zero (`showKobo: true` for the hero balance). `MoneyInput` keeps the naira string in the form
 and converts with `parseNaira` on submit. Date wording follows the frames ("Nov 21, 2025", en-US
 order) in Lagos time via `src/lib/format.ts`. `dashboardSlice` holds one `Resource<T>` per panel so

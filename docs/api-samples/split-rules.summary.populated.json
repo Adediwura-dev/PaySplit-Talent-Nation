@@ -1,0 +1,29 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/split-rules/summary"
+  },
+  "status": 200,
+  "response": {
+    "baselineSalary": 100000000,
+    "totalAllocated": 10000000,
+    "allocatedPercent": 10,
+    "remainder": 90000000,
+    "remainderPercent": 90,
+    "overAllocated": false,
+    "activeRules": 1,
+    "toWallets": 10000000,
+    "toBeneficiaries": 0,
+    "segments": [
+      {
+        "ruleId": "00000000-0000-4000-8000-000000000002",
+        "name": "TEST 10 percent",
+        "destinationName": "TEST A",
+        "destinationType": "wallet",
+        "color": "#4BA3F2",
+        "amount": 10000000,
+        "percent": 10
+      }
+    ]
+  }
+}
