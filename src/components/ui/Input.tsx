@@ -67,7 +67,7 @@ export function Input({
             'focus-within:outline-2 focus-within:outline-offset-2',
             invalid
               ? 'border-danger-500 focus-within:outline-danger-500'
-              : 'border-gray-200 hover:border-gray-300 focus-within:outline-brand-600',
+              : 'border-gray-200 hover:border-gray-300 focus-within:outline-primary',
             heights[size],
           )}
         >

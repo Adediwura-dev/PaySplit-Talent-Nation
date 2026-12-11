@@ -13,7 +13,7 @@ export interface EmptyStateProps {
 export function EmptyState({ title, description, icon, action, className }: EmptyStateProps) {
   return (
     <div className={cx('flex flex-col items-center px-6 py-12 text-center', className)}>
-      <div className="mb-4 flex size-12 items-center justify-center rounded-full bg-brand-50 text-brand-600">
+      <div className="mb-4 flex size-12 items-center justify-center rounded-full bg-brand-50 text-primary">
         {icon ?? <InboxIcon size={24} />}
       </div>
       <h3 className="text-base font-semibold text-gray-900">{title}</h3>

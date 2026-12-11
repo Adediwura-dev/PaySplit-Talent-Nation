@@ -2,14 +2,14 @@
 @import '@fontsource-variable/inter';
 
 /*
- * Design tokens. Values are taken from the Figma SVG exports in docs/design/
- * (fills, radii and shadow filters) and the 1440px renders (type scale).
+ * Design tokens. Colours come from the official style guide (docs/design/style-guide/colors.png);
+ * radii, shadows and type scale were measured from the Figma SVG exports in docs/design/.
  * Components must use these tokens only; no ad-hoc hex values in JSX.
  *
- * Contrast: the design's brand blue (#33A7F5) is 2.6:1 against white, which fails
- * WCAG AA for text. It is kept for non-text uses (active-tab underline, icons on
- * light tints, progress, decoration). Text on brand and brand-coloured text use
- * brand-600 (5.0:1 on white). See CLAUDE.md "Key decisions".
+ * Contrast: the style guide's primary blue-500 (#33A7F5) is 2.6:1 against white and blue-600 is
+ * 4.0:1, both below WCAG AA for normal text. The semantic "primary" token below points at the shade
+ * used for text-on-brand and brand-coloured text; blue-500 stays for non-text uses (active-tab
+ * underline, icons on light tints, progress, decoration). Flip ONE line to change the policy.
  */
 @theme {
   --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -20,45 +20,54 @@
   --color-transparent: transparent;
   --color-current: currentColor;
 
-  /* Brand (design: #33A7F5 primary, #EAF6FF / #D2EDFF tints, #17415D deep) */
-  --color-brand-50: #eaf6ff;
-  --color-brand-100: #d2edff;
-  --color-brand-200: #a9dcfb;
-  --color-brand-400: #5fbbf8;
+  /* Primary (style guide "Blue") */
+  --color-brand-50: #ebf6fe;
+  --color-brand-100: #d6edfd;
+  --color-brand-150: #c2e5fc;
+  --color-brand-200: #addcfb;
+  --color-brand-300: #85caf9;
+  --color-brand-400: #5cb9f7;
   --color-brand-500: #33a7f5;
-  --color-brand-600: #1372c2;
-  --color-brand-700: #0f5c9e;
-  --color-brand-900: #17415d;
+  --color-brand-600: #2986c4;
+  --color-brand-700: #1f6493;
+  --color-brand-800: #144362;
+  --color-brand-850: #0f324a;
 
-  /* Neutrals (design: #171918 text, #555653 secondary, #E4E4E4 border, #F9F9F9 surface) */
-  --color-gray-50: #f9f9f9;
-  --color-gray-100: #f4f4f3;
-  --color-gray-200: #e4e4e4;
-  --color-gray-300: #c8c8c8;
-  --color-gray-400: #888888;
-  --color-gray-500: #737373;
-  --color-gray-600: #555653;
-  --color-gray-700: #464646;
-  --color-gray-800: #1c1c1c;
+  /* Semantic: colour for text on brand and brand text. brand-700 = 6.4:1 on white (AA). */
+  --color-primary: var(--color-brand-700);
+  --color-primary-hover: var(--color-brand-800);
+  --color-primary-active: var(--color-brand-850);
+
+  /* Gray (style guide) + whites */
+  --color-gray-50: #f5f5f5;
+  --color-gray-100: #ebebeb;
+  --color-gray-150: #e1e1e1;
+  --color-gray-200: #d7d7d7;
+  --color-gray-300: #c2c2c2;
+  --color-gray-400: #aeaeae;
+  --color-gray-500: #9a9a9a;
+  --color-gray-600: #7c7c7c;
+  --color-gray-700: #5f5f5f;
+  --color-gray-800: #414141;
+  --color-gray-850: #323232;
   --color-gray-900: #171918;
-  --color-gray-950: #121212;
 
-  /* Status (design: #11B01E / #009933 success, #E65D48 / #A22714 / #F7EDED danger) */
-  --color-success-50: #e7f7e9;
-  --color-success-500: #11b01e;
+  /* Status: -500 are the style guide accents (icons, dots, fills); -700 are AA text shades; -50 tints */
+  --color-success-50: #e8f8ec;
+  --color-success-500: #34c759;
   --color-success-700: #067a1a;
-  --color-danger-50: #f7eded;
-  --color-danger-500: #e65d48;
+  --color-danger-50: #ffe9ea;
+  --color-danger-500: #ff383c;
   --color-danger-700: #a22714;
-  --color-warning-50: #fff4e5;
-  --color-warning-500: #f79009;
+  --color-warning-50: #fff2e5;
+  --color-warning-500: #ff9538;
   --color-warning-700: #b54708;
 
-  /* Surfaces */
+  /* Surfaces (style guide whites F7F7F7 / FBFBFB) */
   --color-surface: #ffffff;
-  --color-surface-subtle: #f9f9f9;
-  --color-surface-tint: #fbfdff;
-  --color-surface-dark: #0b0c0b;
+  --color-surface-subtle: #f7f7f7;
+  --color-surface-tint: #fbfbfb;
+  --color-surface-dark: #000000;
   --color-overlay: rgb(0 0 0 / 0.5);
 
   /* Radii (design: 12 inputs/buttons, 20 cards, 24 modals, 32 panels, 4 chips) */
@@ -98,11 +107,11 @@
     @apply bg-surface-subtle font-sans text-gray-900 antialiased;
   }
   ::placeholder {
-    @apply text-gray-500;
+    @apply text-gray-600;
   }
 }
 
 /* Shared focus treatment: visible ring, never removed. */
 @utility focus-ring {
-  @apply outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600;
+  @apply outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary;
 }

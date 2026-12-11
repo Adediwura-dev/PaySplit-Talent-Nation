@@ -12,7 +12,7 @@ export interface BadgeProps extends ComponentPropsWithRef<'span'> {
 
 const variants: Record<BadgeVariant, { pill: string; dot: string }> = {
   neutral: { pill: 'bg-gray-100 text-gray-700', dot: 'bg-gray-500' },
-  brand: { pill: 'bg-brand-50 text-brand-700', dot: 'bg-brand-500' },
+  brand: { pill: 'bg-brand-50 text-primary', dot: 'bg-brand-500' },
   success: { pill: 'bg-success-50 text-success-700', dot: 'bg-success-500' },
   danger: { pill: 'bg-danger-50 text-danger-700', dot: 'bg-danger-500' },
   warning: { pill: 'bg-warning-50 text-warning-700', dot: 'bg-warning-500' },

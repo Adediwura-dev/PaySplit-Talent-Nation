@@ -35,20 +35,24 @@ export default function UiGallery() {
           {[
             'bg-brand-50',
             'bg-brand-100',
+            'bg-brand-300',
             'bg-brand-500',
             'bg-brand-600',
             'bg-brand-700',
-            'bg-brand-900',
+            'bg-brand-800',
+            'bg-primary',
             'bg-gray-50',
             'bg-gray-100',
             'bg-gray-200',
             'bg-gray-300',
             'bg-gray-500',
-            'bg-gray-600',
+            'bg-gray-700',
+            'bg-gray-850',
             'bg-gray-900',
             'bg-success-500',
             'bg-danger-500',
             'bg-warning-500',
+            'bg-surface-subtle',
           ].map((c) => (
             <div key={c} className="text-center text-xs text-gray-600">
               <div className={`${c} h-10 rounded-md border border-gray-200`} />
@@ -64,6 +68,7 @@ export default function UiGallery() {
           <Button size="sm">Small</Button>
           <Button>Primary</Button>
           <Button size="lg">Large primary</Button>
+          <Button variant="outline">Outline</Button>
           <Button variant="secondary">Secondary</Button>
           <Button variant="ghost">Ghost</Button>
           <Button variant="danger">Danger</Button>

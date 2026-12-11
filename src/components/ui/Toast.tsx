@@ -49,7 +49,7 @@ const styles: Record<ToastVariant, { icon: ReactNode; accent: string }> = {
     accent: 'border-l-success-500',
   },
   error: { icon: <AlertCircleIcon className="text-danger-700" />, accent: 'border-l-danger-500' },
-  info: { icon: <InfoIcon className="text-brand-600" />, accent: 'border-l-brand-500' },
+  info: { icon: <InfoIcon className="text-primary" />, accent: 'border-l-brand-500' },
 }
 
 function ToastViewport({
