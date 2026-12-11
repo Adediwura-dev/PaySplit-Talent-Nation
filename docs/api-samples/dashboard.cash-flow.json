@@ -67,20 +67,20 @@
       },
       {
         "period": "2026-12",
-        "inflow": 0,
+        "inflow": 85000000,
         "toWallets": 0,
         "toBeneficiaries": 0,
         "movedBack": 0
       }
     ],
     "totals": {
-      "inflow": 0,
+      "inflow": 85000000,
       "toWallets": 0,
       "toBeneficiaries": 0,
       "movedBack": 0
     },
     "monthOverMonth": {
-      "current": 0,
+      "current": 85000000,
       "previous": 0,
       "changePercent": null
     }

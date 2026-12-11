@@ -8,26 +8,26 @@
     "onboarding": {
       "emailVerified": true,
       "passwordSet": true,
-      "profileCompleted": false,
-      "kycStatus": "not_started",
+      "profileCompleted": true,
+      "kycStatus": "approved",
       "kyc": {
-        "identityStatus": "not_started",
-        "livenessStatus": "not_started"
+        "identityStatus": "passed",
+        "livenessStatus": "passed"
       },
       "setupChecklist": {
-        "salaryDateSet": false,
-        "hasWallet": false,
+        "salaryDateSet": true,
+        "hasWallet": true,
         "hasBeneficiary": false,
         "hasSplitRule": false,
         "completed": false
       },
       "progress": {
         "signupCompleted": true,
-        "kycCompleted": false,
+        "kycCompleted": true,
         "setupCompleted": false,
-        "percent": 34
+        "percent": 67
       },
-      "nextStep": "kyc"
+      "nextStep": "setup"
     }
   }
 }

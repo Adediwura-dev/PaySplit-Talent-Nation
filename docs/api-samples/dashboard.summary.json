@@ -25,11 +25,19 @@
         }
       ],
       "actionRequired": null,
-      "balance": 0,
+      "balance": 85000000,
       "currency": "NGN",
       "accountName": "Ada Okafor"
     },
-    "income": null,
+    "income": {
+      "employerName": "Talent Nation",
+      "monthlyAmount": 85000000,
+      "currency": "NGN",
+      "paydayDay": 28,
+      "paydayLabel": "28th",
+      "nextPayday": "2026-12-28",
+      "updatedAt": "2026-12-11T09:21:26.149Z"
+    },
     "splitAllocation": {
       "amount": 0,
       "activeRules": 0,
@@ -37,21 +45,21 @@
     },
     "wallets": {
       "total": 0,
-      "activeCount": 0,
-      "withTargetCount": 0
+      "activeCount": 1,
+      "withTargetCount": 1
     },
     "nextSplitRun": {
-      "date": null,
+      "date": "2026-12-28",
       "fundStatus": "unavailable"
     },
     "partition": {
-      "baselineSalary": null,
+      "baselineSalary": 85000000,
       "toWallets": 0,
       "toBeneficiaries": 0,
-      "remaining": 0,
-      "remainingPercent": 0
+      "remaining": 85000000,
+      "remainingPercent": 100
     },
-    "unreadNotifications": 2,
+    "unreadNotifications": 4,
     "onboarding": {
       "emailVerified": true,
       "passwordSet": true,
@@ -62,8 +70,8 @@
         "livenessStatus": "passed"
       },
       "setupChecklist": {
-        "salaryDateSet": false,
-        "hasWallet": false,
+        "salaryDateSet": true,
+        "hasWallet": true,
         "hasBeneficiary": false,
         "hasSplitRule": false,
         "completed": false

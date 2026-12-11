@@ -5,6 +5,14 @@
   },
   "status": 200,
   "response": {
-    "income": null
+    "income": {
+      "employerName": "Talent Nation",
+      "monthlyAmount": 85000000,
+      "currency": "NGN",
+      "paydayDay": 28,
+      "paydayLabel": "28th",
+      "nextPayday": "2026-12-28",
+      "updatedAt": "2026-12-11T09:21:26.149Z"
+    }
   }
 }

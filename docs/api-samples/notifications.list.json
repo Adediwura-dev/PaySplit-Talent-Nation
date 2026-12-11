@@ -1,17 +1,42 @@
 {
   "request": {
     "method": "GET",
-    "path": "/api/v1/notifications"
+    "path": "/api/v1/notifications?limit=5"
   },
   "status": 200,
   "response": {
-    "data": [],
+    "data": [
+      {
+        "id": "00000000-0000-4000-8000-000000000001",
+        "type": "salary_account_issued",
+        "title": "Your salary account is ready",
+        "body": "Your dedicated PaySplit salary account (Wema bank) is ready. Open Account Details to share it with your employer.",
+        "data": {
+          "status": "active"
+        },
+        "read": false,
+        "readAt": null,
+        "createdAt": "2026-12-11T08:41:06.938Z"
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000000002",
+        "type": "kyc_approved",
+        "title": "Identity verified",
+        "body": "Your identity is verified. Next, set up your salary partitions to start splitting.",
+        "data": {
+          "nextStep": "setup"
+        },
+        "read": false,
+        "readAt": null,
+        "createdAt": "2026-12-11T08:41:04.570Z"
+      }
+    ],
     "pagination": {
-      "total": 0,
+      "total": 2,
       "page": 1,
-      "limit": 10,
-      "pages": 0
+      "limit": 5,
+      "pages": 1
     },
-    "unreadCount": 0
+    "unreadCount": 2
   }
 }
