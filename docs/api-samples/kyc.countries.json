@@ -11,10 +11,7 @@
       "dialCode": "+234",
       "currency": "NGN",
       "region": "nigeria",
-      "methods": [
-        "bvn",
-        "nin"
-      ]
+      "methods": ["bvn", "nin"]
     },
     {
       "code": "GH",
@@ -22,10 +19,7 @@
       "dialCode": "+233",
       "currency": "GHS",
       "region": "international",
-      "methods": [
-        "passport",
-        "drivers_license"
-      ]
+      "methods": ["passport", "drivers_license"]
     },
     {
       "code": "KE",
@@ -33,10 +27,7 @@
       "dialCode": "+254",
       "currency": "KES",
       "region": "international",
-      "methods": [
-        "passport",
-        "drivers_license"
-      ]
+      "methods": ["passport", "drivers_license"]
     },
     {
       "code": "ZA",
@@ -44,10 +35,7 @@
       "dialCode": "+27",
       "currency": "ZAR",
       "region": "international",
-      "methods": [
-        "passport",
-        "drivers_license"
-      ]
+      "methods": ["passport", "drivers_license"]
     },
     {
       "code": "GB",
@@ -55,10 +43,7 @@
       "dialCode": "+44",
       "currency": "GBP",
       "region": "international",
-      "methods": [
-        "passport",
-        "drivers_license"
-      ]
+      "methods": ["passport", "drivers_license"]
     },
     {
       "code": "US",
@@ -66,10 +51,7 @@
       "dialCode": "+1",
       "currency": "USD",
       "region": "international",
-      "methods": [
-        "passport",
-        "drivers_license"
-      ]
+      "methods": ["passport", "drivers_license"]
     }
   ]
 }

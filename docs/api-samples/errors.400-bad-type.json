@@ -5,9 +5,7 @@
   },
   "status": 400,
   "response": {
-    "message": [
-      "type must be one of the following values: all, wallet, beneficiary, salary"
-    ],
+    "message": ["type must be one of the following values: all, wallet, beneficiary, salary"],
     "error": "Bad Request",
     "statusCode": 400
   }

@@ -13,9 +13,7 @@
   },
   "status": 400,
   "response": {
-    "message": [
-      "value must be a positive number"
-    ],
+    "message": ["value must be a positive number"],
     "error": "Bad Request",
     "statusCode": 400
   }

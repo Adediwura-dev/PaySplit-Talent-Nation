@@ -10,9 +10,7 @@
   },
   "status": 400,
   "response": {
-    "message": [
-      "sms.splitCompleted must be a boolean value"
-    ],
+    "message": ["sms.splitCompleted must be a boolean value"],
     "error": "Bad Request",
     "statusCode": 400
   }

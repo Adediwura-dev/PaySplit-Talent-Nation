@@ -43,7 +43,7 @@
     },
     "income": null,
     "security": {
-      "passwordLastUpdated": "<redacted>"
+      "passwordLastUpdated": "2026-12-11T07:14:22.223Z"
     },
     "notificationPreferences": {
       "preferences": {
@@ -72,9 +72,7 @@
         "transferUpdates": "Beneficiary transfer succeeded, failed or was reversed",
         "accountUpdates": "Security and account updates (KYC, password, setup)"
       },
-      "deliveredChannels": [
-        "email"
-      ]
+      "deliveredChannels": ["email"]
     },
     "onboarding": {
       "emailVerified": true,

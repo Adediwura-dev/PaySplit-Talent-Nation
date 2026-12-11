@@ -36,8 +36,6 @@
       "transferUpdates": "Beneficiary transfer succeeded, failed or was reversed",
       "accountUpdates": "Security and account updates (KYC, password, setup)"
     },
-    "deliveredChannels": [
-      "email"
-    ]
+    "deliveredChannels": ["email"]
   }
 }

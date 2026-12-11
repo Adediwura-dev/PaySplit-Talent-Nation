@@ -9,9 +9,7 @@
     "content-type": "application/json; charset=utf-8"
   },
   "response": {
-    "message": [
-      "from must be YYYY-MM-DD"
-    ],
+    "message": ["from must be YYYY-MM-DD"],
     "error": "Bad Request",
     "statusCode": 400
   }

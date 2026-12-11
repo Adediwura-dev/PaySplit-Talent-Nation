@@ -3,9 +3,7 @@
     "method": "POST",
     "path": "/api/v1/kyc/liveness",
     "contentType": "multipart/form-data",
-    "fields": [
-      "selfie"
-    ]
+    "fields": ["selfie"]
   },
   "status": 200,
   "response": {
