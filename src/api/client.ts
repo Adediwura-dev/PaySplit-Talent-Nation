@@ -80,6 +80,15 @@ client.interceptors.response.use(
       }
     }
 
+    // A blob request (statement export) gets its error body as a Blob: decode it so the
+    // normaliser can read the backend's code and message.
+    if (error.response && typeof Blob !== 'undefined' && error.response.data instanceof Blob) {
+      try {
+        error.response.data = JSON.parse(await error.response.data.text()) as unknown
+      } catch {
+        error.response.data = undefined
+      }
+    }
     const normalized = normalizeError(error)
     if (normalized.status === 401 && !config?.skipAuthHandling) {
       hooks.onUnauthorized()

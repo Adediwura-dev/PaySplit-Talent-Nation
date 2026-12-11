@@ -29,6 +29,18 @@ export function formatDateTime(value: string | Date): string {
   return `${date} · ${time}`
 }
 
+/** "Oct 25, 2026 at 09:00 AM" (receipt frame) */
+export function formatTimestamp(value: string | Date): string {
+  const d = toDate(value)
+  const time = new Intl.DateTimeFormat(DATE_LOCALE, {
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: true,
+    timeZone: LAGOS,
+  }).format(d)
+  return `${formatDate(d)} at ${time}`
+}
+
 /** "Saturday, December 25th, 2025" */
 export function formatLongDate(value: string | Date): string {
   const d = toDate(value)

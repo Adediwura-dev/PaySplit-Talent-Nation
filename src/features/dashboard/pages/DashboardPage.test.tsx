@@ -61,6 +61,9 @@ function setup({
   return renderRoutes(routes, { initialEntries: ['/dashboard'], preloadedState: authedState() })
 }
 
+// Multi-step form flows share jsdom workers; under full-suite load they exceed the 5 s default.
+vi.setConfig({ testTimeout: 15_000 })
+
 describe('DashboardPage', () => {
   beforeEach(() => vi.clearAllMocks())
 
@@ -137,7 +140,7 @@ describe('DashboardPage', () => {
     expect(
       await within(dialog).findByRole('heading', { name: 'Create First Wallet' }),
     ).toBeInTheDocument()
-  }, 15_000)
+  })
 
   it('shows an error state with retry when the summary fails', async () => {
     vi.mocked(dashboardApi.summary).mockRejectedValueOnce({

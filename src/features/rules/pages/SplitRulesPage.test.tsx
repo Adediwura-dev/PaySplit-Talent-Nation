@@ -89,6 +89,9 @@ function seed(rules = [ruleFixture()]) {
   vi.mocked(transactionsApi.list).mockResolvedValue(page([]) as never)
 }
 
+// Multi-step form flows share jsdom workers; under full-suite load they exceed the 5 s default.
+vi.setConfig({ testTimeout: 15_000 })
+
 describe('SplitRulesPage', () => {
   beforeEach(() => vi.clearAllMocks())
 

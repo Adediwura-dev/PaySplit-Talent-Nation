@@ -111,6 +111,38 @@
   }
 }
 
+/* Receipt printing: only the .print-area (inside the receipt dialog) is printed, unclipped. */
+@media print {
+  body {
+    background: white;
+  }
+  body * {
+    visibility: hidden;
+  }
+  .print-area,
+  .print-area * {
+    visibility: visible;
+  }
+  .print-area {
+    position: absolute;
+    inset: 0 auto auto 0;
+    width: 100%;
+    padding: 0;
+  }
+  dialog,
+  dialog * {
+    max-height: none !important;
+    overflow: visible !important;
+  }
+  dialog {
+    position: static;
+    box-shadow: none;
+  }
+  dialog::backdrop {
+    display: none;
+  }
+}
+
 /* 44px minimum hit area on touch devices (WCAG 2.5.8 / user rule); visual size unchanged on pointers. */
 @utility touch-target {
   @media (pointer: coarse) {

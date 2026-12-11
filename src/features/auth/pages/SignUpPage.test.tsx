@@ -30,6 +30,9 @@ const user = {
   lastName: 'Okafor',
 } as never
 
+// Multi-step form flows share jsdom workers; under full-suite load they exceed the 5 s default.
+vi.setConfig({ testTimeout: 15_000 })
+
 describe('SignUpPage', () => {
   beforeEach(() => vi.clearAllMocks())
 
@@ -85,7 +88,7 @@ describe('SignUpPage', () => {
     expect(screen.getByText('Profile & Identity Verification')).toBeInTheDocument()
     await userEvent.click(screen.getByRole('button', { name: 'Continue to KYC' }))
     await waitFor(() => expect(router.state.location.pathname).toBe('/kyc'))
-  }, 15_000)
+  })
 
   it('pastes a code into the boxes and reports an invalid code on the group', async () => {
     vi.mocked(authApi.verifyEmail).mockRejectedValue({

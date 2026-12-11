@@ -1,13 +1,11 @@
 import { Link } from 'react-router-dom'
 import type { Transaction } from '@/api/transactions'
 import { paths } from '@/app/routes'
-import { Badge, ChevronRightIcon, EmptyState, ErrorState, Skeleton } from '@/components/ui'
+import { ChevronRightIcon } from '@/components/ui'
 import { cx } from '@/lib/cx'
-import { formatDate } from '@/lib/format'
-import { formatNaira } from '@/lib/money'
 import type { ApiError } from '@/api/errors'
+import { TransactionTable } from '@/features/transactions/components/TransactionTable'
 import type { ActivityTab } from '../dashboardSlice'
-import { statusLabel, statusVariant } from '../transactionStatus'
 
 export interface RecentActivityProps {
   tab: ActivityTab
@@ -24,7 +22,7 @@ const tabs: Array<{ value: ActivityTab; label: string }> = [
   { value: 'beneficiary', label: 'Beneficiaries' },
 ]
 
-/** "Recent Activity & Splits" table with the All / Wallets / Beneficiaries tabs. */
+/** "Recent Activity & Splits": the shared transaction rows (limit 5) with All / Wallets / Beneficiaries tabs. */
 export function RecentActivity({
   tab,
   onTabChange,
@@ -67,95 +65,15 @@ export function RecentActivity({
         </div>
       </div>
 
-      <div
-        className="mt-4 overflow-x-auto rounded-xl border border-gray-200"
-        aria-busy={loading || undefined}
-      >
-        {error ? (
-          <ErrorState
-            title="Couldn't load activity"
-            message={error.message}
-            offline={error.offline}
-            onRetry={onRetry}
-            retrying={loading}
-          />
-        ) : loading && !transactions ? (
-          <div className="grid gap-3 p-4">
-            {[0, 1, 2].map((i) => (
-              <Skeleton key={i} className="h-10" />
-            ))}
-          </div>
-        ) : transactions && transactions.length === 0 ? (
-          <EmptyState title="No activity yet" description="Activities will be displayed here." />
-        ) : (
-          <table className="w-full text-sm">
-            <caption className="sr-only">Most recent transactions</caption>
-            <thead className="bg-gray-50 text-left text-gray-700">
-              <tr>
-                <th scope="col" className="px-4 py-3 font-medium">
-                  Destination / Rule
-                </th>
-                <th scope="col" className="hidden px-4 py-3 font-medium sm:table-cell">
-                  Category
-                </th>
-                <th scope="col" className="hidden px-4 py-3 font-medium md:table-cell">
-                  Date
-                </th>
-                <th scope="col" className="px-4 py-3 font-medium">
-                  Status
-                </th>
-                <th scope="col" className="px-4 py-3 text-right font-medium">
-                  Amount
-                </th>
-                <th scope="col" className="w-10">
-                  <span className="sr-only">Open</span>
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {(transactions ?? []).map((t) => (
-                <tr key={t.id} className="border-t border-gray-200 text-gray-900">
-                  <td className="px-4 py-3">
-                    <span className="block truncate font-medium">{t.destination.name}</span>
-                    <span className="block truncate text-xs text-gray-700">{t.title}</span>
-                  </td>
-                  <td className="hidden px-4 py-3 sm:table-cell">
-                    {t.category ? (
-                      <Badge variant="neutral">{t.category.name}</Badge>
-                    ) : (
-                      <span className="text-gray-600">–</span>
-                    )}
-                  </td>
-                  <td className="hidden px-4 py-3 whitespace-nowrap md:table-cell">
-                    {formatDate(t.createdAt)}
-                  </td>
-                  <td className="px-4 py-3">
-                    <Badge variant={statusVariant[t.status] ?? 'neutral'} dot>
-                      {statusLabel(t.status)}
-                    </Badge>
-                  </td>
-                  <td
-                    className={cx(
-                      'px-4 py-3 text-right font-medium whitespace-nowrap tabular-nums',
-                      t.signedAmount < 0 ? 'text-gray-900' : 'text-primary',
-                    )}
-                  >
-                    {formatNaira(t.signedAmount, { signed: true })}
-                  </td>
-                  <td className="py-3 pr-3">
-                    <Link
-                      to={paths.transaction(t.id)}
-                      aria-label={`Open ${t.title}`}
-                      className="focus-ring touch-target flex size-8 items-center justify-center rounded-full text-gray-700 hover:bg-gray-100"
-                    >
-                      <ChevronRightIcon size={16} />
-                    </Link>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        )}
+      <div className="mt-4">
+        <TransactionTable
+          rows={transactions}
+          loading={loading}
+          error={error}
+          onRetry={onRetry}
+          caption="Most recent transactions"
+          variant="compact"
+        />
       </div>
       <div className="mt-3 flex items-center justify-between text-sm text-gray-700">
         <span>{transactions ? `Showing ${transactions.length} most recent` : ''}</span>

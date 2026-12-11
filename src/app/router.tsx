@@ -42,6 +42,11 @@ export const routes: RouteObject[] = [
                 lazy: () => import('@/features/transactions/pages/TransactionsPage'),
               },
               {
+                // The receipt is a modal over the list, so the detail path renders the same page.
+                path: paths.transaction(':id'),
+                lazy: () => import('@/features/transactions/pages/TransactionsPage'),
+              },
+              {
                 path: paths.destinations,
                 lazy: () => import('@/features/wallets/pages/DestinationsPage'),
               },
