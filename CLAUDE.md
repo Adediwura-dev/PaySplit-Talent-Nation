@@ -87,11 +87,11 @@ Path alias: `@/` -> `src/`.
 - **Colours come from the official style guide** (`docs/design/style-guide/colors.png`): Blue 50–850,
   Gray 50–850, accents red #FF383C / green #34C759 / orange #FF9538, whites #F7F7F7 / #FBFBFB.
   Status _text_ uses derived darker -700 shades because the accents fail AA on white.
-- **Colour contrast vs. style guide:** white on blue-500 (#33A7F5) is 2.6:1 and on blue-600 is
-  4.0:1, both below WCAG AA for normal text. The semantic token `primary` (one line in
-  `src/styles/index.css`) currently points at blue-700 (#1F6493, 6.4:1) and is used for text on
-  brand and brand-coloured text. Blue-500 stays for non-text uses (active-tab underline, icons on
-  light tints, progress, decoration). Flip the token if the user chooses pixel-match over AA.
+- **Colour contrast (decided with the user, 2026-12-11):** AA-compliant deeper blue for all
+  text, buttons, links and focus rings; the brand blue only for decorative elements and large
+  areas where it meets contrast rules. Ratios against white: blue-500 #33A7F5 = 2.6:1 (fails AA
+  text), blue-600 #2986C4 = 4.0:1 (fails AA text, passes large-text 3:1), blue-700 #1F6493 = 6.4:1
+  (passes). The semantic token `primary` in `src/styles/index.css` = blue-700. Also in README.
 - **Buttons (style guide):** Primary (white on primary), Inactive = disabled (blue-50 bg, blue
   text), Outline (brand text on white), Textlink. Sizes Large 56px (`lg`) and Small 48px (`md`);
   `sm` 36px is ours for dense rows only.
@@ -102,9 +102,17 @@ Path alias: `@/` -> `src/`.
   The SVG exports outline text, so the family is inferred from the renders; swap the token if the
   Figma file says otherwise.
 - **Icons:** small inline SVG set in `src/components/ui/icons.tsx`; no icon library dependency.
-- **Token storage:** to be decided after reading the auth section of the contract (prefer access
-  token in Redux memory; persist a refresh token only if the API requires it, and record the
-  trade-off here).
+- **Token storage:** the contract has no refresh token (login returns one bearer access token;
+  `rememberMe` makes it 30-day). The access token lives in Redux memory only, never
+  localStorage / cookies. A page reload therefore requires signing in again; that is the accepted
+  trade-off for not persisting a bearer token in web storage. 401 → clear all state, go to sign-in.
+- **Sandbox test account & API samples:** a throwaway account exists on the sandbox (credentials
+  are NOT in the repo; the user holds them). Real responses are saved, sanitised, in
+  `docs/api-samples/<resource>.<action>.json` and are the source for response types, because the
+  contract defines no response schemas (see `docs/api-notes.md`). Never commit emails, names,
+  phone numbers, account numbers, tokens or codes. Admin endpoints are never used by the web app.
+- **Identity data:** never use real BVN / NIN / documents. Use sandbox test values only; if none
+  are documented, stop and ask the user.
 - **Rule evaluation order and rounding:** to be decided after reading the split-rules section of
   the contract. Candidate: fixed amounts first, then percentages of the original income; fractional
   kobo rounded down; remainder stays in the main wallet. Must match what the API does.
@@ -123,6 +131,17 @@ Path alias: `@/` -> `src/`.
 
 Phase 1 (setup, design tokens, UI components): done. Dev-only gallery at `src/dev/UiGallery.tsx` is
 rendered by `App` in dev until the router lands in Phase 2 (excluded from the production bundle).
+
+## Needs Figma check
+
+Screens built from tokens + components without a frame; re-match when the frame arrives
+(frames land in `docs/design/` named by screen, e.g. `sign-in.png`, `split-rules.png`,
+`mobile-dashboard.png`):
+
+- Sign in, sign up (names + email, 6-digit code, create password), forgot / reset password
+- "Welcome to PaySplit" modal after password set, "Sign out of Paysplit?" modal
+- Receipt modal, Create Wallet / Add Beneficiary / Edit Wallet / Move modals (standalone)
+- Split rules page, Settings, Notifications, all mobile layouts
 
 ## Known issues / TODOs
 

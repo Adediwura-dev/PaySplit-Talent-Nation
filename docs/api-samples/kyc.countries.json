@@ -1,0 +1,75 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/kyc/countries"
+  },
+  "status": 200,
+  "response": [
+    {
+      "code": "<redacted>",
+      "name": "Nigeria",
+      "dialCode": "<redacted>",
+      "currency": "NGN",
+      "region": "nigeria",
+      "methods": [
+        "bvn",
+        "nin"
+      ]
+    },
+    {
+      "code": "<redacted>",
+      "name": "Ghana",
+      "dialCode": "<redacted>",
+      "currency": "GHS",
+      "region": "international",
+      "methods": [
+        "passport",
+        "drivers_license"
+      ]
+    },
+    {
+      "code": "<redacted>",
+      "name": "Kenya",
+      "dialCode": "<redacted>",
+      "currency": "KES",
+      "region": "international",
+      "methods": [
+        "passport",
+        "drivers_license"
+      ]
+    },
+    {
+      "code": "<redacted>",
+      "name": "South Africa",
+      "dialCode": "<redacted>",
+      "currency": "ZAR",
+      "region": "international",
+      "methods": [
+        "passport",
+        "drivers_license"
+      ]
+    },
+    {
+      "code": "<redacted>",
+      "name": "United Kingdom",
+      "dialCode": "<redacted>",
+      "currency": "GBP",
+      "region": "international",
+      "methods": [
+        "passport",
+        "drivers_license"
+      ]
+    },
+    {
+      "code": "<redacted>",
+      "name": "United States",
+      "dialCode": "<redacted>",
+      "currency": "USD",
+      "region": "international",
+      "methods": [
+        "passport",
+        "drivers_license"
+      ]
+    }
+  ]
+}
