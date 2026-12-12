@@ -45,6 +45,7 @@ const routes: RouteObject[] = [
   { path: '/destinations/wallets/:id', element: <h1>Wallet detail stub</h1> },
   { path: '/destinations/beneficiaries/:id', element: <h1>Beneficiary detail stub</h1> },
   { path: '/transactions/:id', element: <h1>Transaction stub</h1> },
+  { path: '/split-rules', element: <h1>Split rules stub</h1> },
 ]
 
 const approved = () =>
@@ -156,6 +157,26 @@ describe('DestinationsPage', () => {
     expect(screen.queryByRole('dialog', { name: 'Create New Wallet' })).not.toBeInTheDocument()
   })
 
+  it('"Save and create split rule" creates the wallet, then opens Split Rules for it', async () => {
+    const user = userEvent.setup()
+    vi.mocked(walletsApi.list).mockResolvedValue([])
+    vi.mocked(walletsApi.create).mockResolvedValue(walletFixture({ id: 'w2', name: 'Rent' }))
+    const { router } = renderRoutes(routes, {
+      preloadedState: approved(),
+      initialEntries: ['/destinations'],
+    })
+    await screen.findByText('No wallet yet')
+    await user.click(screen.getAllByRole('button', { name: 'Create Wallet' })[0]!)
+    const dialog = await screen.findByRole('dialog', { name: 'Create New Wallet' })
+    await user.type(within(dialog).getByLabelText('Wallet Name'), 'Rent')
+    await user.selectOptions(within(dialog).getByLabelText('Select Category'), 'c1')
+    await user.type(within(dialog).getByLabelText('Budget Target Amount'), '250000')
+    await user.click(within(dialog).getByRole('button', { name: 'Save and create split rule' }))
+    await waitFor(() => expect(walletsApi.create).toHaveBeenCalled())
+    expect(await screen.findByRole('heading', { name: 'Split rules stub' })).toBeInTheDocument()
+    expect(router.state.location.search).toBe('?destination=wallet:w2')
+  })
+
   it('looks the account name up on the 10th digit and adds a beneficiary', async () => {
     const user = userEvent.setup()
     vi.mocked(walletsApi.list).mockResolvedValue([])
@@ -207,5 +228,43 @@ describe('DestinationsPage', () => {
     const table = await screen.findByRole('table', { name: 'Beneficiaries' })
     expect(within(table).getByText('*****6789')).toBeInTheDocument()
     expect(within(table).queryByText('0123456789')).not.toBeInTheDocument()
+  })
+
+  it('"Save and create split rule" adds the beneficiary, then opens Split Rules for it', async () => {
+    const user = userEvent.setup()
+    vi.mocked(walletsApi.list).mockResolvedValue([])
+    vi.mocked(beneficiariesApi.resolve).mockResolvedValue({
+      bankCode: '044',
+      bankName: 'Access Bank',
+      accountNumber: '0123456789',
+      accountName: 'ADA OKAFOR',
+    })
+    vi.mocked(beneficiariesApi.create).mockResolvedValue({
+      ...beneficiary,
+      accountNumber: '0123456789',
+      narration: null,
+      totalAllocated: kobo(0),
+      linkedRule: null,
+    })
+    const { router } = renderRoutes(routes, {
+      preloadedState: approved(),
+      initialEntries: ['/destinations?tab=beneficiaries'],
+    })
+    await screen.findByText('No beneficiary yet')
+    await user.click(screen.getAllByRole('button', { name: 'Add beneficiary' })[0]!)
+    const dialog = await screen.findByRole('dialog', { name: 'Add Recipient/Beneficiary' })
+    await user.selectOptions(
+      await within(dialog)
+        .findByRole('option', { name: 'Access Bank' })
+        .then((o) => o.closest('select')!),
+      '044',
+    )
+    await user.type(within(dialog).getByLabelText('Account Number (10 Digits)'), '0123456789')
+    expect(await within(dialog).findByText('ADA OKAFOR')).toBeInTheDocument()
+    await user.selectOptions(within(dialog).getByLabelText('Select Category'), 'c7')
+    await user.click(within(dialog).getByRole('button', { name: 'Save and create split rule' }))
+    await waitFor(() => expect(beneficiariesApi.create).toHaveBeenCalled())
+    expect(await screen.findByRole('heading', { name: 'Split rules stub' })).toBeInTheDocument()
+    expect(router.state.location.search).toBe(`?destination=beneficiary:${beneficiary.id}`)
   })
 })

@@ -12,6 +12,9 @@ export const paths = {
   wallet: (id: string) => `/destinations/wallets/${id}`,
   beneficiary: (id: string) => `/destinations/beneficiaries/${id}`,
   splitRules: '/split-rules',
+  /** Split Rules with the modal open for this destination (create, or edit its existing rule). */
+  splitRuleFor: (type: 'wallet' | 'beneficiary', id: string) =>
+    `/split-rules?destination=${type}:${encodeURIComponent(id)}`,
   settings: '/settings',
   notifications: '/notifications',
 } as const

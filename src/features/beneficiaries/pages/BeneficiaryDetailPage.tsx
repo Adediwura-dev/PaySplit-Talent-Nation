@@ -198,7 +198,7 @@ export function Component() {
                             : formatNaira(kobo(b.linkedRule.value))}
                         </p>
                         <Link
-                          to={paths.splitRules}
+                          to={b ? paths.splitRuleFor('beneficiary', b.id) : paths.splitRules}
                           className={buttonClasses({
                             variant: 'outline',
                             fullWidth: true,
@@ -223,7 +223,7 @@ export function Component() {
                           )}
                         </p>
                         <Link
-                          to={paths.splitRules}
+                          to={b ? paths.splitRuleFor('beneficiary', b.id) : paths.splitRules}
                           className={buttonClasses({
                             variant: 'outline',
                             fullWidth: true,

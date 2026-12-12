@@ -234,7 +234,10 @@ export function Component() {
                     {wallet.linkedRule.updatedAt && (
                       <span>Last Modified: {formatDate(wallet.linkedRule.updatedAt)}</span>
                     )}
-                    <Link to={paths.splitRules} className={buttonClasses({ variant: 'outline' })}>
+                    <Link
+                      to={wallet ? paths.splitRuleFor('wallet', wallet.id) : paths.splitRules}
+                      className={buttonClasses({ variant: 'outline' })}
+                    >
                       <RefreshIcon size={18} /> Reconfigure Rule
                     </Link>
                   </div>
@@ -248,7 +251,10 @@ export function Component() {
                       <Skeleton className="h-4 w-48" />
                     )}
                   </p>
-                  <Link to={paths.splitRules} className={buttonClasses({ variant: 'outline' })}>
+                  <Link
+                    to={wallet ? paths.splitRuleFor('wallet', wallet.id) : paths.splitRules}
+                    className={buttonClasses({ variant: 'outline' })}
+                  >
                     Create a rule
                   </Link>
                 </>

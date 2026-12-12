@@ -1,4 +1,5 @@
-import { useId } from 'react'
+import { useId, useRef, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import type {
   BeneficiaryDetail,
   CreateBeneficiaryInput,
@@ -6,6 +7,7 @@ import type {
 } from '@/api/beneficiaries'
 import type { ApiError } from '@/api/errors'
 import { useAppDispatch, useAppSelector } from '@/app/hooks'
+import { paths } from '@/app/routes'
 import { Button, Modal, useToast } from '@/components/ui'
 import {
   createBeneficiary,
@@ -27,9 +29,17 @@ export function BeneficiaryModal({ open, onClose, beneficiary, onSaved }: Benefi
   const dispatch = useAppDispatch()
   const { toast } = useToast()
   const mutation = useAppSelector(selectBeneficiaryMutation)
+  const navigate = useNavigate()
   const formId = useId()
   const saving = mutation.status === 'loading'
   const editing = Boolean(beneficiary)
+  // Which submit button was pressed: the ref is read after the request, the state drives the spinner.
+  const nextRef = useRef(false)
+  const [next, setNext] = useState(false)
+  function chooseNext(value: boolean) {
+    nextRef.current = value
+    setNext(value)
+  }
 
   async function handleAdd(input: CreateBeneficiaryInput): Promise<ApiError | null> {
     const result = await dispatch(createBeneficiary(input))
@@ -41,6 +51,8 @@ export function BeneficiaryModal({ open, onClose, beneficiary, onSaved }: Benefi
       })
       onSaved?.(result.payload)
       onClose()
+      // "Save Beneficiary and Create Split Rule" (PRD FR-12): straight to the rule form.
+      if (nextRef.current) navigate(paths.splitRuleFor('beneficiary', result.payload.id))
       return null
     }
     return result.payload ?? null
@@ -70,13 +82,36 @@ export function BeneficiaryModal({ open, onClose, beneficiary, onSaved }: Benefi
       }
       size="md"
       footer={
-        <div className="grid grid-cols-2 gap-3">
-          <Button variant="secondary" size="lg" onClick={onClose} disabled={saving}>
-            Cancel
-          </Button>
-          <Button size="lg" type="submit" form={formId} loading={saving}>
-            {editing ? 'Save changes' : 'Add beneficiary'}
-          </Button>
+        <div className="grid gap-3">
+          <div className="grid grid-cols-2 gap-3">
+            <Button variant="secondary" size="lg" onClick={onClose} disabled={saving}>
+              Cancel
+            </Button>
+            <Button
+              size="lg"
+              type="submit"
+              form={formId}
+              loading={saving && !next}
+              disabled={saving}
+              onClick={() => chooseNext(false)}
+            >
+              {editing ? 'Save changes' : 'Add beneficiary'}
+            </Button>
+          </div>
+          {!editing && (
+            <Button
+              variant="outline"
+              size="lg"
+              type="submit"
+              form={formId}
+              fullWidth
+              loading={saving && next}
+              disabled={saving}
+              onClick={() => chooseNext(true)}
+            >
+              Save and create split rule
+            </Button>
+          )}
         </div>
       }
     >

@@ -4,18 +4,20 @@ import type { CreateSplitRuleInput, SplitRule } from '@/api/splitRules'
 import { useAppDispatch, useAppSelector } from '@/app/hooks'
 import { Button, Modal, useToast } from '@/components/ui'
 import { createRule, selectRuleMutation, updateRule } from '../rulesSlice'
-import { RuleForm } from './RuleForm'
+import { RuleForm, type RulePreset } from './RuleForm'
 
 export interface RuleModalProps {
   open: boolean
   onClose: () => void
   /** Present = edit mode (designed without Figma: the Create Split Rule frame reused). */
   rule?: SplitRule | null
+  /** Create mode: preselect this destination (opened from its detail page or form). */
+  preset?: RulePreset | null
   onSaved?: (rule: SplitRule) => void
 }
 
 /** "Create Split Rule" (docs/design/split-rules/create-rule-modal.png) / "Edit Split Rule". */
-export function RuleModal({ open, onClose, rule, onSaved }: RuleModalProps) {
+export function RuleModal({ open, onClose, rule, preset, onSaved }: RuleModalProps) {
   const dispatch = useAppDispatch()
   const { toast } = useToast()
   const mutation = useAppSelector(selectRuleMutation)
@@ -57,7 +59,14 @@ export function RuleModal({ open, onClose, rule, onSaved }: RuleModalProps) {
         </Button>
       }
     >
-      {open && <RuleForm id={formId} initial={rule ?? null} onSubmit={handleSubmit} />}
+      {open && (
+        <RuleForm
+          id={formId}
+          initial={rule ?? null}
+          preset={preset ?? null}
+          onSubmit={handleSubmit}
+        />
+      )}
     </Modal>
   )
 }

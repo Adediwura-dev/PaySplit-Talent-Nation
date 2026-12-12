@@ -198,6 +198,30 @@ describe('SplitRulesPage', () => {
     expect(screen.queryByRole('dialog', { name: 'Create Split Rule' })).not.toBeInTheDocument()
   })
 
+  it('opens the create modal with the destination preselected from ?destination=', async () => {
+    seed()
+    const { router } = renderRoutes(routes, {
+      initialEntries: ['/split-rules?destination=wallet:w2'],
+      preloadedState: approved(),
+    })
+    const dialog = await screen.findByRole('dialog', { name: 'Create Split Rule' })
+    const wallet = within(dialog).getByLabelText(/Select Wallet/) as HTMLSelectElement
+    await waitFor(() => expect(wallet.value).toBe('w2'))
+    // consumed once: a reload or Back must not reopen the modal
+    expect(router.state.location.search).toBe('')
+  })
+
+  it('opens the existing rule for editing when the destination already has one', async () => {
+    seed()
+    renderRoutes(routes, {
+      initialEntries: ['/split-rules?destination=wallet:w1'],
+      preloadedState: approved(),
+    })
+    const dialog = await screen.findByRole('dialog', { name: 'Edit Split Rule' })
+    expect(within(dialog).getByLabelText(/Rule Name/)).toHaveValue('Emergency Fund')
+    expect(screen.queryByRole('dialog', { name: 'Create Split Rule' })).not.toBeInTheDocument()
+  })
+
   it('maps a stale-list 409 DESTINATION_HAS_RULE onto the destination field', async () => {
     seed()
     vi.mocked(splitRulesApi.create).mockRejectedValue(apiError(409, 'DESTINATION_HAS_RULE'))

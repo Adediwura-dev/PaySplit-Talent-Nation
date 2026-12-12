@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import type { SplitRule } from '@/api/splitRules'
 import { useAppDispatch, useAppSelector } from '@/app/hooks'
 import { PageHeader } from '@/components/layout/PageHeader'
@@ -21,6 +22,7 @@ import { TableToolbar } from '@/features/transactions/components/TableToolbar'
 import { useDebouncedValue } from '@/lib/useDebouncedValue'
 import { usePageMeta } from '@/lib/usePageMeta'
 import { AllocationSummaryCard } from '../components/AllocationSummaryCard'
+import type { RulePreset } from '../components/RuleForm'
 import { RuleModal } from '../components/RuleModal'
 import { RuleTable } from '../components/RuleTable'
 import { RunNowModal } from '../components/RunNowModal'
@@ -47,11 +49,46 @@ const statusTabs = [
   { value: 'paused', label: 'Paused' },
 ] as const
 
+/** `?destination=wallet:<id>` / `beneficiary:<id>` (built by `paths.splitRuleFor`). */
+function parseDestinationParam(value: string | null): RulePreset | null {
+  if (!value) return null
+  const [type, ...rest] = value.split(':')
+  const id = rest.join(':')
+  if ((type !== 'wallet' && type !== 'beneficiary') || !id) return null
+  return { destinationType: type, destinationId: id }
+}
+
 /** Split Rules (docs/design/split-rules/split-rules.png) plus the "If split now" estimate and Run Now. */
 export function Component() {
   usePageMeta('Split Rules · PaySplit')
   const [createOpen, setCreateOpen] = useState(false)
+  const [createPreset, setCreatePreset] = useState<RulePreset | null>(null)
   const [runOpen, setRunOpen] = useState(false)
+  // Wallet / beneficiary pages and forms land here with the destination in the URL; it is
+  // consumed once (removed with `replace`) so a reload or Back does not reopen the modal.
+  const [searchParams, setSearchParams] = useSearchParams()
+  const requested = useMemo(
+    () => parseDestinationParam(searchParams.get('destination')),
+    [searchParams],
+  )
+  const onRequestHandled = useCallback(() => {
+    setSearchParams(
+      (prev) => {
+        const next = new URLSearchParams(prev)
+        next.delete('destination')
+        return next
+      },
+      { replace: true },
+    )
+  }, [setSearchParams])
+  const onCreateOpen = useCallback((preset?: RulePreset) => {
+    setCreatePreset(preset ?? null)
+    setCreateOpen(true)
+  }, [])
+  const onCreateClose = useCallback(() => {
+    setCreateOpen(false)
+    setCreatePreset(null)
+  }, [])
 
   return (
     <>
@@ -67,7 +104,7 @@ export function Component() {
             >
               Run split now
             </Button>
-            <Button onClick={() => setCreateOpen(true)} leadingIcon={<PlusIcon size={18} />}>
+            <Button onClick={() => onCreateOpen()} leadingIcon={<PlusIcon size={18} />}>
               Add New Rule
             </Button>
           </>
@@ -76,8 +113,11 @@ export function Component() {
       <KycGate featureLabel="create split rules">
         <RulesBody
           createOpen={createOpen}
-          onCreateOpen={() => setCreateOpen(true)}
-          onCreateClose={() => setCreateOpen(false)}
+          createPreset={createPreset}
+          onCreateOpen={onCreateOpen}
+          onCreateClose={onCreateClose}
+          requested={requested}
+          onRequestHandled={onRequestHandled}
           runOpen={runOpen}
           onRunClose={() => setRunOpen(false)}
         />
@@ -89,8 +129,12 @@ Component.displayName = 'SplitRulesPage'
 
 interface RulesBodyProps {
   createOpen: boolean
-  onCreateOpen: () => void
+  createPreset: RulePreset | null
+  onCreateOpen: (preset?: RulePreset) => void
   onCreateClose: () => void
+  /** Destination named in the URL, resolved once the rules and destinations are known. */
+  requested: RulePreset | null
+  onRequestHandled: () => void
   runOpen: boolean
   onRunClose: () => void
 }
@@ -98,8 +142,11 @@ interface RulesBodyProps {
 /** Everything behind the KYC gate, so nothing is requested until the account is verified. */
 function RulesBody({
   createOpen,
+  createPreset,
   onCreateOpen,
   onCreateClose,
+  requested,
+  onRequestHandled,
   runOpen,
   onRunClose,
 }: RulesBodyProps) {
@@ -128,6 +175,26 @@ function RulesBody({
   useEffect(() => {
     void dispatch(fetchRules(query))
   }, [dispatch, query])
+  // A destination named in the URL is resolved against a fresh destinations list (the wallet
+  // or beneficiary may have been created a moment ago). One rule per destination (409
+  // DESTINATION_HAS_RULE), so an existing rule opens for editing instead of a second create
+  // form (PRD FR-09 / FR-12 / FR-14).
+  useEffect(() => {
+    if (!requested) return
+    let cancelled = false
+    void dispatch(fetchRuleDestinations()).then((result) => {
+      if (cancelled || !fetchRuleDestinations.fulfilled.match(result)) return
+      const existing = result.payload.rules.find(
+        (r) => r.destination.id === requested.destinationId,
+      )
+      if (existing) setEditing(existing)
+      else onCreateOpen(requested)
+      onRequestHandled()
+    })
+    return () => {
+      cancelled = true
+    }
+  }, [dispatch, requested, onCreateOpen, onRequestHandled])
 
   async function toggleStatus(rule: SplitRule) {
     setBusyId(rule.id)
@@ -250,7 +317,7 @@ function RulesBody({
                 }
                 action={
                   filtered ? undefined : (
-                    <Button onClick={onCreateOpen} leadingIcon={<PlusIcon size={18} />}>
+                    <Button onClick={() => onCreateOpen()} leadingIcon={<PlusIcon size={18} />}>
                       Create your first rule
                     </Button>
                   )
@@ -282,7 +349,7 @@ function RulesBody({
         </Card>
       </Card>
 
-      <RuleModal open={createOpen} onClose={onCreateClose} />
+      <RuleModal open={createOpen} onClose={onCreateClose} preset={createPreset} />
       <RuleModal open={editing !== null} onClose={() => setEditing(null)} rule={editing} />
       <ConfirmModal
         open={deleting !== null}

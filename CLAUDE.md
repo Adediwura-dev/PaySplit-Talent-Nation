@@ -256,7 +256,11 @@ not today's balance; it maps 422 `ALLOCATION_EXCEEDS_SALARY` (using `details.una
 409 `DESTINATION_HAS_RULE`, 422 `DESTINATION_NOT_FOUND` / `INVALID_RULE_VALUE` onto fields. New
 rules default to the lowest free priority (`nextFreePriority`); used priorities are disabled in
 the select, so duplicates cannot be created from the UI. Reordering was not added (PATCH priority
-is possible, but a multi-PATCH reorder has no atomic API). The Run Now confirm button is disabled
+is possible, but a multi-PATCH reorder has no atomic API). `paths.splitRuleFor(type, id)`
+(2026-12-12) links a wallet / beneficiary page ("Create a rule" / "Reconfigure Rule") and the
+create modals' "Save and create split rule" button to `/split-rules?destination=<type>:<id>`;
+the page refetches destinations, opens the existing rule for editing or the create modal
+preselected, and removes the param with `replace` so Back / reload do not reopen it. The Run Now confirm button is disabled
 while the request is in flight; `runMessages.ts` holds the 409 / 422 copy. Slow multi-step page
 tests raise their own file timeout with `vi.setConfig({ testTimeout })`; the global default stays
 at 5 s so hangs are not hidden.
@@ -391,6 +395,8 @@ if a frame arrives in `docs/design/`, named by screen):
 - Split Rules: Edit Split Rule modal (reuses the Create Split Rule frame), "Run split now"
   button + confirmation / result modal, the "If split now" estimate card, the rules empty state,
   the delete confirm, the "Priority N" sub-line and "Paused" badge in the table
+- The "Save and create split rule" button on the Create Wallet / Add Beneficiary modals and the
+  `?destination=` hand-off that opens the rule modal preselected (PRD FR-09 / FR-12 / FR-14)
 - Transactions: direction / status / date filters row, mobile card list, processing banner,
   first-time and filtered empty states, "Transaction not found" state, print layout of the receipt
 - Settings: Change password modal, Change profile photo modal + remove confirm, the salary

@@ -35,10 +35,18 @@ import {
   selectRulesSummary,
 } from '../rulesSlice'
 
+/** Destination to preselect when the form opens from a wallet or beneficiary page. */
+export interface RulePreset {
+  destinationType: 'wallet' | 'beneficiary'
+  destinationId: string
+}
+
 export interface RuleFormProps {
   /** Form element id so a footer button outside the form can submit it. */
   id: string
   initial?: SplitRule | null
+  /** Create mode only: the destination chosen before the form opened. */
+  preset?: RulePreset | null
   /** Resolves with the server error (mapped onto fields where possible) or null on success. */
   onSubmit: (input: CreateSplitRuleInput) => Promise<ApiError | null>
 }
@@ -51,7 +59,7 @@ const PRIORITIES = Array.from({ length: 100 }, (_, i) => i + 1)
  * "allocated / remaining" bar against the expected salary, blocks over-allocation client-side and
  * warns when the rule fits the salary but not today's balance.
  */
-export function RuleForm({ id, initial, onSubmit }: RuleFormProps) {
+export function RuleForm({ id, initial, preset, onSubmit }: RuleFormProps) {
   const dispatch = useAppDispatch()
   const destinations = useAppSelector(selectRuleDestinations)
   const summary = useAppSelector(selectRulesSummary)
@@ -81,8 +89,8 @@ export function RuleForm({ id, initial, onSubmit }: RuleFormProps) {
       defaultValues: {
         name: initial?.name ?? '',
         priority: initial ? String(initial.priority) : '',
-        destinationType: initial?.destinationType ?? 'wallet',
-        destinationId: initial?.destination.id ?? '',
+        destinationType: initial?.destinationType ?? preset?.destinationType ?? 'wallet',
+        destinationId: initial?.destination.id ?? preset?.destinationId ?? '',
         method: initial?.method ?? 'fixed',
         value: initial
           ? initial.method === 'fixed'

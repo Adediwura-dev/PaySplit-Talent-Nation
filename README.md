@@ -230,7 +230,8 @@ Add / Edit Beneficiary, Move money and Delete confirm modals and the Destination
 the landing page below the hero; the dashboard's account-details
 modal, notification carousel, setup modal steps 2 to 4 and simulate-credit modal; the Edit
 Split Rule modal, "Run split now" confirmation and result, the "If split now" estimate card and
-the rules empty state; the Transactions filters, mobile cards, processing banner, empty and
+the rules empty state and the "Save and create split rule" shortcut from the wallet and
+beneficiary forms; the Transactions filters, mobile cards, processing banner, empty and
 not-found states and the print layout; the Settings change-password and profile-photo modals,
 the over-allocation warning and the loading / error states; the Notifications page and the bell
 badge; the 404 page; and every mobile layout.
@@ -253,6 +254,9 @@ badge; the 404 page; and every mobile layout.
 
 - Split rules cannot be reordered by drag; priority is edited per rule because a multi-rule
   reorder would be several `PATCH` calls that could partially fail.
+
+### Not observed in the sandbox
+
 - Behaviours that could not be triggered on the sandbox are handled defensively with mocked
   tests only: a run that stays `processing` while transfers settle, 409
   `SALARY_ACCOUNT_NOT_ACTIVE` on Run Now, 422 `DESTINATION_NOT_FOUND` on create, the
