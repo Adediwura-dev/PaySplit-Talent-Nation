@@ -34,3 +34,7 @@ node_modules/.tmp
 
 # Vercel CLI
 .vercel
+
+# Assessment documents (the brief contains admin credentials): kept local only
+docs/brief.md
+docs/prd.md
