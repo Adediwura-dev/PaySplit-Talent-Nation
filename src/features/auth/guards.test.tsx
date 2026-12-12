@@ -1,10 +1,14 @@
 import { screen, waitFor } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import type { RouteObject } from 'react-router-dom'
+import { authApi } from '@/api/auth'
 import type { Onboarding } from '@/api/types'
 import { paths } from '@/app/routes'
 import { onboardingFixture } from '@/features/dashboard/dashboardFixtures'
 import { authedState, renderRoutes } from '@/test/render'
 import { HomeRoute, RequireAuth, RedirectIfAuthenticated, homeFor } from './components/guards'
+
+vi.mock('@/api/auth', () => ({ authApi: { me: vi.fn(), logout: vi.fn() } }))
 
 const routes: RouteObject[] = [
   { path: '/', element: <HomeRoute />, children: [{ index: true, element: <h1>Landing</h1> }] },
@@ -68,6 +72,42 @@ describe('route guards', () => {
   it('shows the landing page to visitors', () => {
     renderRoutes(routes, { initialEntries: ['/'] })
     expect(screen.getByRole('heading', { name: 'Landing' })).toBeInTheDocument()
+  })
+
+  describe('a restored session whose boot check failed', () => {
+    const failed = () =>
+      authedState({
+        user: null,
+        sessionCheck: 'failed',
+        sessionError: {
+          status: 0,
+          code: 'TIMEOUT',
+          message: 'The request timed out. Please try again.',
+          network: true,
+          offline: false,
+        },
+      })
+
+    it('shows a retry screen instead of a spinner, and Retry re-runs the check', async () => {
+      vi.mocked(authApi.me).mockResolvedValue({
+        user: authedState().auth.user!,
+        onboarding: onboardingFixture({ nextStep: 'dashboard' }),
+      })
+      renderRoutes(routes, { initialEntries: ['/'], preloadedState: failed() })
+      expect(screen.getByText("We couldn't check your session")).toBeInTheDocument()
+      expect(screen.getByText('The request timed out. Please try again.')).toBeInTheDocument()
+      expect(screen.queryByText('Checking your session')).not.toBeInTheDocument()
+      await userEvent.click(screen.getByRole('button', { name: /try again|retry/i }))
+      expect(await screen.findByRole('heading', { name: 'Dashboard' })).toBeInTheDocument()
+      expect(authApi.me).toHaveBeenCalledTimes(1)
+    })
+
+    it('Sign out clears the session and shows the landing page', async () => {
+      vi.mocked(authApi.logout).mockResolvedValue({ message: 'ok' })
+      renderRoutes(routes, { initialEntries: ['/'], preloadedState: failed() })
+      await userEvent.click(screen.getByRole('button', { name: 'Sign out' }))
+      expect(await screen.findByRole('heading', { name: 'Landing' })).toBeInTheDocument()
+    })
   })
 
   describe.each<[string, Onboarding | null, string]>([

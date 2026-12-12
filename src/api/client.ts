@@ -11,11 +11,20 @@ declare module 'axios' {
     skipAuthHandling?: boolean
     /** Internal: number of automatic retries already attempted. */
     retryCount?: number
+    /** Never retry automatically (boot check: the screen offers Retry instead). */
+    noRetry?: boolean
   }
 }
 
 export const API_PREFIX = '/api/v1'
 export const REQUEST_TIMEOUT_MS = 15_000
+/** Requests that gate the first render must fail fast so no spinner outlives this. */
+export const BOOT_TIMEOUT_MS = 8_000
+
+/** True when the build received a base URL. Checked at boot so a missing value is an error screen. */
+export function isApiBaseUrlConfigured(): boolean {
+  return Boolean((import.meta.env.VITE_API_BASE_URL ?? '').trim())
+}
 
 /** Retry policy for safe GETs on network failure. Mutable so tests can shorten the delay. */
 export const retryPolicy = { maxRetries: 2, baseDelayMs: 300 }
@@ -61,7 +70,7 @@ client.interceptors.request.use((config: InternalAxiosRequestConfig) => {
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))
 
 function isSafeToRetry(config: AxiosRequestConfig | undefined): config is AxiosRequestConfig {
-  return Boolean(config) && (config?.method ?? 'get').toLowerCase() === 'get'
+  return Boolean(config) && !config?.noRetry && (config?.method ?? 'get').toLowerCase() === 'get'
 }
 
 client.interceptors.response.use(

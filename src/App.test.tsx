@@ -14,4 +14,16 @@ describe('App', () => {
     ).toBeInTheDocument()
     expect(window.location.pathname).toBe('/')
   })
+
+  it('shows a configuration error instead of hanging when the API base URL is missing', () => {
+    vi.stubEnv('VITE_API_BASE_URL', '')
+    try {
+      render(<App />)
+      expect(
+        screen.getByRole('heading', { level: 1, name: 'PaySplit is not configured' }),
+      ).toBeInTheDocument()
+    } finally {
+      vi.unstubAllEnvs()
+    }
+  })
 })

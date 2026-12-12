@@ -30,6 +30,8 @@ export interface AuthState {
   signedOutReason: SignedOutReason | null
   /** Boot-time `GET /auth/me` confirmation of a restored session. */
   sessionCheck: AsyncStatus
+  /** Why the boot check failed, shown on the retry screen. */
+  sessionError: ApiError | null
 }
 
 export const initialAuthState: AuthState = {
@@ -46,6 +48,7 @@ export const initialAuthState: AuthState = {
   justSignedUp: false,
   signedOutReason: null,
   sessionCheck: 'idle',
+  sessionError: null,
 }
 
 /** Session payload carried by login / setPassword fulfilled actions. */
@@ -283,14 +286,16 @@ const authSlice = createSlice({
       })
       .addCase(fetchMe.pending, (state) => {
         state.sessionCheck = 'loading'
+        state.sessionError = null
       })
       .addCase(fetchMe.fulfilled, (state, action) => {
         state.sessionCheck = 'succeeded'
         state.user = action.payload.user
         state.onboarding = action.payload.onboarding
       })
-      .addCase(fetchMe.rejected, (state) => {
+      .addCase(fetchMe.rejected, (state, action) => {
         state.sessionCheck = 'failed'
+        state.sessionError = action.payload ?? normalizeError(action.error)
       })
       .addCase(changePassword.fulfilled, (state, action) => {
         applySession(state, action.payload)
@@ -317,6 +322,7 @@ export const selectIsAuthenticated = (state: { auth: AuthState }) =>
   (state.auth.tokenExpiresAt === null || state.auth.tokenExpiresAt > Date.now())
 export const selectUser = (state: { auth: AuthState }) => state.auth.user
 export const selectSessionCheck = (state: { auth: AuthState }) => state.auth.sessionCheck
+export const selectSessionError = (state: { auth: AuthState }) => state.auth.sessionError
 export const selectOnboarding = (state: { auth: AuthState }) => state.auth.onboarding
 export const selectIsKycApproved = (state: { auth: AuthState }) =>
   state.auth.onboarding?.kycStatus === 'approved' || state.auth.user?.kycStatus === 'approved'

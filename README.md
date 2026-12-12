@@ -273,7 +273,9 @@ badge; the 404 page; and every mobile layout.
 
 The app is a static build. On Vercel: import the repository, framework "Vite", set
 `VITE_API_BASE_URL` (and `VITE_ENABLE_SIMULATION=true` for the demo) in the project's
-environment variables, deploy. `vercel.json` provides the SPA rewrite, immutable caching for
+environment variables **before the first build** (Vite inlines them at build time, so add a
+variable and redeploy, a restart is not enough), deploy. A build without `VITE_API_BASE_URL`
+shows a "PaySplit is not configured" screen rather than hanging. `vercel.json` provides the SPA rewrite, immutable caching for
 hashed assets and the security headers. If the API moves, update `connect-src` in the CSP there.
 Any other static host works with the same headers (Netlify: a `_headers` file).
 

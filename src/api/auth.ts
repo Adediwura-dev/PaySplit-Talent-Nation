@@ -1,4 +1,5 @@
-import { client } from './client'
+import { BOOT_TIMEOUT_MS, client } from './client'
+import { invalidResponse } from './errors'
 import type { Onboarding, User } from './types'
 
 export interface SignupInput {
@@ -80,7 +81,19 @@ export const authApi = {
       .post<SessionResponse>('/auth/login', input, { skipAuthHandling: true })
       .then((r) => r.data),
 
-  me: () => client.get<MeResponse>('/auth/me').then((r) => r.data),
+  /**
+   * Boot check of a restored session: 8 s timeout, no automatic retry (the screen offers one)
+   * and the shape is verified, so a misconfigured base URL fails instead of hanging.
+   */
+  me: () =>
+    client.get<MeResponse>('/auth/me', { timeout: BOOT_TIMEOUT_MS, noRetry: true }).then((r) => {
+      const data: unknown = r.data
+      const user = (data as { user?: { id?: unknown } } | null)?.user
+      if (!data || typeof data !== 'object' || typeof user?.id !== 'string') {
+        throw invalidResponse('/auth/me')
+      }
+      return r.data
+    }),
 
   /** Revokes every token for the user (all devices). */
   logout: () => client.post<{ message: string }>('/auth/logout').then((r) => r.data),

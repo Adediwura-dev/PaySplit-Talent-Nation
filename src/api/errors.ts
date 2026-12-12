@@ -26,8 +26,24 @@ export const ERROR_CODES = {
   CANCELLED: 'CANCELLED',
   VALIDATION: 'VALIDATION_ERROR',
   UNAUTHORIZED: 'UNAUTHORIZED',
+  INVALID_RESPONSE: 'INVALID_RESPONSE',
   UNKNOWN: 'UNKNOWN_ERROR',
 } as const
+
+/**
+ * A 2xx whose body is not what the contract promises: a SPA fallback page (HTML 200 when
+ * `VITE_API_BASE_URL` points at the site itself), a proxy or a captive portal. Treated as a
+ * failure so the caller can show an error instead of waiting on fields that never arrive.
+ */
+export function invalidResponse(endpoint: string): ApiError {
+  return {
+    status: 0,
+    code: ERROR_CODES.INVALID_RESPONSE,
+    message: `The API returned an unexpected response for ${endpoint}. Check that VITE_API_BASE_URL points at the PaySplit API.`,
+    network: false,
+    offline: false,
+  }
+}
 
 const GENERIC_MESSAGE = 'Something went wrong. Please try again.'
 

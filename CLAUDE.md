@@ -184,6 +184,15 @@ Path alias: `@/` -> `src/`.
   camera capture (`getUserMedia`) where available, file upload fallback; on success show the
   "Identity Approved" modal; 409 (identity step not done) and 422 (no face / not live / mismatch,
   see `code`) get clear messages.
+- **Boot (2026-12-12, after a hang on the first deploy):** a signed-out visitor renders the
+  landing page with no request. A restored session runs `GET /auth/me` with an 8 s timeout
+  (`BOOT_TIMEOUT_MS`), no automatic retry (`noRetry`), and the body is validated (`user.id`
+  present) because a build without `VITE_API_BASE_URL` sends the request to the site itself and
+  the SPA rewrite answers 200 with index.html, which left "Checking your session" spinning
+  forever. On failure `HomeRoute` shows a retry screen (Retry re-dispatches `fetchMe`, Sign out
+  clears the session); `App` shows a "PaySplit is not configured" screen when the base URL is
+  blank (`isApiBaseUrlConfigured`). Vite inlines `VITE_` vars at build time: set them on the
+  host, then redeploy.
 - **Verification code attempts:** a code is invalidated after 5 wrong attempts
   (`POST /auth/email/verify`). Show remaining attempts / lockout messaging and offer resend.
 - **Simulate salary credit:** a "Simulate salary credit" control (`POST /salary-account/simulate-credit`)

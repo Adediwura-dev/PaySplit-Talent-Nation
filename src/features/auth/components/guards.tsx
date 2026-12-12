@@ -1,12 +1,15 @@
 import { Navigate, Outlet, useLocation } from 'react-router-dom'
-import { useAppSelector } from '@/app/hooks'
+import { useAppDispatch, useAppSelector } from '@/app/hooks'
 import { paths } from '@/app/routes'
-import { Spinner } from '@/components/ui'
+import { Button, ErrorState, Spinner } from '@/components/ui'
 import type { Onboarding } from '@/api/types'
 import {
+  fetchMe,
+  logout,
   selectIsAuthenticated,
   selectOnboarding,
   selectSessionCheck,
+  selectSessionError,
   selectUser,
 } from '../authSlice'
 
@@ -46,18 +49,37 @@ export function RedirectIfAuthenticated() {
 }
 
 /**
- * "/": visitors see the landing page; signed-in users go to `homeFor`. A session restored
- * from storage waits for `GET /auth/me` (App dispatches it on boot) so the landing page never
- * flashes before the redirect. If that check fails for a network reason the dashboard takes
- * over and shows its own error state; a 401 clears the session and the landing page renders.
+ * "/": visitors see the landing page at once (no request is made for them); signed-in users
+ * go to `homeFor`. A session restored from storage waits for `GET /auth/me` (App dispatches it
+ * on boot; 8 s timeout, no automatic retry) so the landing page never flashes before the
+ * redirect. If that check fails (timeout, network, unexpected response) a retry screen replaces
+ * the spinner, with Sign out as the way back to the landing page; a 401 clears the session and
+ * the landing page renders. No spinner here can outlive the boot timeout.
  */
 export function HomeRoute() {
+  const dispatch = useAppDispatch()
   const isAuthenticated = useAppSelector(selectIsAuthenticated)
   const user = useAppSelector(selectUser)
   const onboarding = useAppSelector(selectOnboarding)
   const sessionCheck = useAppSelector(selectSessionCheck)
-  if (isAuthenticated && (user || sessionCheck === 'failed')) {
+  const sessionError = useAppSelector(selectSessionError)
+  if (isAuthenticated && user) {
     return <Navigate to={homeFor(onboarding)} replace />
+  }
+  if (isAuthenticated && sessionCheck === 'failed') {
+    return (
+      <main className="flex min-h-svh flex-col items-center justify-center gap-4 bg-white p-6">
+        <ErrorState
+          title="We couldn't check your session"
+          message={sessionError?.message}
+          offline={sessionError?.offline}
+          onRetry={() => void dispatch(fetchMe())}
+        />
+        <Button variant="outline" onClick={() => void dispatch(logout())}>
+          Sign out
+        </Button>
+      </main>
+    )
   }
   if (isAuthenticated) {
     return (
