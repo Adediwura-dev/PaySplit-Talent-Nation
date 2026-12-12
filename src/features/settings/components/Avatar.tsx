@@ -37,7 +37,7 @@ export function Avatar({
       {src ? (
         <img src={src} alt={name || 'Your profile'} className="size-full object-cover" />
       ) : (
-        <span aria-label={name ? `${name}'s initials` : undefined}>
+        <span role="img" aria-label={name ? `${name}'s initials` : 'Your initials'}>
           {initials(firstName, lastName, email)}
         </span>
       )}

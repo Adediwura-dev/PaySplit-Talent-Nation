@@ -64,7 +64,10 @@ export function BalanceCard({ account, accountName }: BalanceCardProps) {
             aria-live="polite"
           >
             {hidden ? (
-              <span aria-label="Balance hidden">₦••••••</span>
+              <>
+                <span aria-hidden="true">₦••••••</span>
+                <span className="sr-only">Balance hidden</span>
+              </>
             ) : (
               formatNaira(account.balance, { showKobo: true })
             )}
