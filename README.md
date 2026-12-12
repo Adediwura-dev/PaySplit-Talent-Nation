@@ -227,7 +227,7 @@ screen was designed from the existing tokens and components only.
 **Designed without Figma:** the "Create a password" step and the forgot / reset password flow;
 the "Sign out of Paysplit?" modal; the KYC left-panel illustration; the Create / Edit Wallet,
 Add / Edit Beneficiary, Move money and Delete confirm modals and the Destinations empty states;
-the landing page below the hero and the CSS laptop mockup; the dashboard's account-details
+the landing page below the hero; the dashboard's account-details
 modal, notification carousel, setup modal steps 2 to 4 and simulate-credit modal; the Edit
 Split Rule modal, "Run split now" confirmation and result, the "If split now" estimate card and
 the rules empty state; the Transactions filters, mobile cards, processing banner, empty and

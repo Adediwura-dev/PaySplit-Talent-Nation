@@ -83,6 +83,9 @@ Path alias: `@/` -> `src/`.
   frames, mobile-first, and check at 360px, 768px and 1280px. Navigation collapses to the bottom
   tab pill (style guide); touch targets are at least 44px (the `touch-target` utility enlarges the
   hit area on coarse pointers only); `Modal` becomes a bottom sheet below the `sm` breakpoint.
+- **Raster assets (user rule, 2026-12-12):** if a Figma frame contains a raster image or
+  illustration, ask for the exported asset in `docs/design/`. Never recreate it with CSS silently.
+  If you substitute something, say so and add it to "Deviations from Figma".
 - **Accessibility:** WCAG 2.2 AA. Visible labels, `aria-describedby` for errors, keyboard
   operable, focus trapped in modals, 4.5:1 contrast, status never by colour alone.
 - **Commits:** small and focused, conventional-commit style (`feat:`, `fix:`, `chore:`, `docs:`).
@@ -356,9 +359,17 @@ that never redirect a signed-in user, so no loop is possible (`guards.test.tsx` 
 `nextStep` value and a signed-in user visiting "/" and each auth page). The welcome modal's two
 buttons are explicit user choices and navigate directly. The 404 page links home. The hero
 matches `docs/design/auth/landing-page.png`; the frame's app-store badges became the two CTAs (no
-mobile apps exist) and "Blog" / "Contact" were dropped (no pages). The laptop visual is CSS/SVG
-(`ProductMockup`) showing the ₦600,000 illustrative split computed by `exampleSplit.ts` with the
-real money helpers. Page title / meta description via `usePageMeta`.
+mobile apps exist) and "Blog" / "Contact" were dropped (no pages). The laptop is the frame's render:
+`docs/design/landing/macbook-13.png` (1360×801, alpha) exported to `src/assets/landing/` as
+WebP at 1360 and 680 px wide (top 169 transparent rows trimmed, 51 KB / 19 KB), served with
+`srcset` + `sizes`, explicit `width` / `height`, `loading="eager"`, `fetchPriority="high"`
+and a React 19 `preload()` at module scope. A 2x (2720 px) variant needs a 2x export from Figma;
+the PNG is 1x. Placement at `lg`: absolute, bottom-aligned, left 5.5 % of the container, width
+94.4 % (the frame's 80 px / 1360 px at 1440), clipped by the section; below `lg` it stacks under
+the text, and below `sm` it is 220 px tall with `object-cover` so the lid stays visible without
+horizontal scroll. Headline: 64 px / 0.94 line-height, weight 400, max width 520 px, matching the
+frame's four lines within 2 px. The ₦600,000 example (`exampleSplit.ts`) now only feeds the
+example section. Page title / meta description via `usePageMeta`.
 
 ## Designed without Figma
 
@@ -372,7 +383,7 @@ if a frame arrives in `docs/design/`, named by screen):
   modals (the create / add forms reuse the onboarding-modal step frames; the rest follow the same
   header, body, footer structure), Destinations empty states, 404 page
 - Landing page below the hero (How it works, What PaySplit does, ₦600,000 example, final CTA,
-  footer) and the CSS/SVG laptop mockup standing in for the MacBook render
+  footer)
 - Dashboard: receipt-less "Export" button (links to Transactions until Phase 7), account-details
   modal, notification carousel, setup modal steps 2–4 (placeholders), simulate-credit modal
 - Split Rules: Edit Split Rule modal (reuses the Create Split Rule frame), "Run split now"
@@ -406,10 +417,17 @@ Frame elements changed on purpose (reused in the README):
   the light page is lorem ipsum with a template nav (Company / Pricing / Pages), the light page's
   payment-card visual has no API behind it, and the required MacBook render belongs to the dark
   hero.
-- Landing hero: the App Store / Google Play badges became the two CTAs (no mobile apps exist);
-  "Blog" and "Contact" nav links were removed because no such pages exist (the nav links to the
-  page's own sections instead). Rule: no dead links anywhere in the app; every link targets a
-  route in `src/app/routes.ts` or an in-page section.
+- Landing hero: the App Store / Google Play badges became "Get started" and "Sign in" buttons
+  (PaySplit is a web app, so store badges would be a false claim); "Blog" and "Contact" nav links
+  were replaced by "How it works" and "Example" because no such pages exist, while "About
+  PaySplit" is kept and scrolls to the "What PaySplit does" section; the header's "Login" reads
+  "Sign in" to match the auth pages; a one-paragraph subtext sits under the headline (the frame
+  has none). Rule: no dead links anywhere in the app; every link targets a route in
+  `src/app/routes.ts` or an in-page section.
+- Landing hero image: the MacBook render was received on 2026-12-11 (`macbook-13.png`) but the
+  first build replaced it with a CSS/SVG dashboard mockup and did not record the substitution.
+  Fixed 2026-12-12: the hero now uses the export (see "Landing notes"). The text inside the render
+  (name, dates, amounts, lorem ipsum) is baked into the picture and is labelled an illustration.
 - Settings: the frame's notification toggle copy is lorem ipsum, so the labels and descriptions
   come from the contract's four topics and the API's `topics` text; the "Here to help" card links
   to a mailto (no support endpoint or page exists); the title reads "Profile & Settings".
@@ -424,7 +442,7 @@ Frame elements changed on purpose (reused in the README):
 - Design exports received (all 1440px desktop, SVG source + PNG render):
   - `docs/design/auth/`: `landing-page.png` (hero only: dark backdrop, nav About PaySplit / Blog /
     Contact, Login, Get Started, four-line headline, App Store / Google Play badges, MacBook with
-    the dashboard; `macbook-13.png` is that render alone), `landing-page-1/2.png` blurred
+    the dashboard; the render alone is `landing/macbook-13.png`), `landing-page-1/2.png` blurred
     backdrops, and (received 2026-12-11) the auth modals shown over that blur: `sign-in-modal.png`
     ("Welcome back!", Email, Password + eye, "Remember for 30 days", Forgot password, Confirm,
     "Don't have an account? Create One"), `sign-up-modal.png` ("Create an account": First / Last
@@ -440,6 +458,8 @@ Frame elements changed on purpose (reused in the README):
     card uses the black logo mark (`LogoMark tone="dark"`, user decision 2026-12-11); every other
     frame keeps the brand-blue mark. `landing-page-alt.png` (received 2026-12-12) is the unused
     light marketing concept, kept for reference only (see "Deviations from Figma").
+  - `docs/design/landing/`: `macbook-13.png`, the MacBook render used by the hero (moved from
+    `auth/` 2026-12-12; the duplicate `MacBook #13.png` was removed, identical bytes).
   - `docs/design/kyc/`: 5 KYC wizard frames (Profile Basics, Nigeria / International identity, Liveness)
     and `identity-approved-modal.png` (received 2026-12-11): starburst backdrop, large check in a
     dark-to-blue circle, centred "Identity Approved" + the API `detail` copy, full-width "Continue to
@@ -512,7 +532,12 @@ Frame elements changed on purpose (reused in the README):
 - Vitest runs with `pool: 'vmThreads'` (jsdom created once per worker); the dialog polyfill in
   `src/test/setup.ts` is idempotent for that reason.
 - **Screenshotting authenticated screens:** `scratchpad/shots/cdp-shot.mjs` (not in repo; recreate
-  if lost) drives headless Edge over the DevTools protocol (widths < 500 are captured through a
+  if lost) drives headless Edge over the DevTools protocol. Since Phase 10 the preview must be
+  started with a header-less config for the harness (`vite preview --config
+scratchpad/vite.preview-noheaders.config.mjs`: `{ root, configFile: false, preview: { headers: {} } }`),
+  because the production CSP blocks the 360px iframe wrapper (`frame-ancestors 'none'`) and the
+  inline axe injection (`script-src 'self'`); the CSP itself is checked separately with the real
+  headers (see Phase 10 notes). It (widths < 500 are captured through a
   same-origin iframe wrapper written into `dist/`, because Edge clamps the emulated viewport): seeds a fake `paysplit.session` via
   `Page.addScriptToEvaluateOnNewDocument`, answers `/api/v1/*` (and CORS preflights) from a mocks
   JSON built from `docs/api-samples`, then captures 1440 and 360 widths against `vite preview`.
