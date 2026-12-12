@@ -347,7 +347,14 @@ check, tests and build on push and PR. The live URL goes into the README after t
 Landing notes: "/" is `HomeRoute` (`src/features/auth/components/guards.tsx`): visitors get the
 lazy `LandingPage`; a restored session shows a spinner until `GET /auth/me` confirms it
 (`auth.sessionCheck`), then redirects to the dashboard; a 401 clears the session and the landing
-page renders. All redirects live in `guards.tsx` + `router.tsx`. The 404 page links home. The hero
+page renders. All redirects live in `guards.tsx` + `router.tsx`. `homeFor(onboarding)` in `guards.tsx`
+(2026-12-12) is the only place the post-login destination is decided: `nextStep === 'kyc'` goes
+to `/kyc` unless the review is `pending`, everything else (`setup`, `dashboard`, unknown values,
+a missing or still-loading object) goes to `/dashboard`. Sign-in (after a deep-link `from`),
+`HomeRoute` and `RedirectIfAuthenticated` all call it; both destinations are protected routes
+that never redirect a signed-in user, so no loop is possible (`guards.test.tsx` covers every
+`nextStep` value and a signed-in user visiting "/" and each auth page). The welcome modal's two
+buttons are explicit user choices and navigate directly. The 404 page links home. The hero
 matches `docs/design/auth/landing-page.png`; the frame's app-store badges became the two CTAs (no
 mobile apps exist) and "Blog" / "Contact" were dropped (no pages). The laptop visual is CSS/SVG
 (`ProductMockup`) showing the ₦600,000 illustrative split computed by `exampleSplit.ts` with the
@@ -393,8 +400,16 @@ Frame elements changed on purpose (reused in the README):
 - Sign-up modal: "Email or phone number" is "Email address" because the signup contract takes
   email only.
 - Buttons use the AA-compliant `primary` blue instead of the frames' brand blue (contrast).
+- Landing page: the dark hero (`landing-page.png`) is the final design, not the light
+  "Manage Your Finances Easier Than Ever" page (`landing-page-alt.png`): the dark hero is the
+  backdrop of all four auth modal frames and of the user-flow overview, its copy is real while
+  the light page is lorem ipsum with a template nav (Company / Pricing / Pages), the light page's
+  payment-card visual has no API behind it, and the required MacBook render belongs to the dark
+  hero.
 - Landing hero: the App Store / Google Play badges became the two CTAs (no mobile apps exist);
-  "Blog" and "Contact" nav items were dropped (no pages).
+  "Blog" and "Contact" nav links were removed because no such pages exist (the nav links to the
+  page's own sections instead). Rule: no dead links anywhere in the app; every link targets a
+  route in `src/app/routes.ts` or an in-page section.
 - Settings: the frame's notification toggle copy is lorem ipsum, so the labels and descriptions
   come from the contract's four topics and the API's `topics` text; the "Here to help" card links
   to a mailto (no support endpoint or page exists); the title reads "Profile & Settings".
@@ -423,13 +438,19 @@ Frame elements changed on purpose (reused in the README):
     `illustration` slot. Deviations: the sign-up frame's "Email or phone number" is "Email
     address" (the signup contract takes email only); buttons use the AA `primary` blue. The auth
     card uses the black logo mark (`LogoMark tone="dark"`, user decision 2026-12-11); every other
-    frame keeps the brand-blue mark.
+    frame keeps the brand-blue mark. `landing-page-alt.png` (received 2026-12-12) is the unused
+    light marketing concept, kept for reference only (see "Deviations from Figma").
   - `docs/design/kyc/`: 5 KYC wizard frames (Profile Basics, Nigeria / International identity, Liveness)
     and `identity-approved-modal.png` (received 2026-12-11): starburst backdrop, large check in a
     dark-to-blue circle, centred "Identity Approved" + the API `detail` copy, full-width "Continue to
     Setup Checklist". `Modal` gained `layout="hero"` for this centred title-under-illustration form.
   - `docs/design/onboarding-modal/`: 4 frames of the "Configure your Salary Partitions" modal
-    (Income, Wallets, Recipients, Rules) over a dimmed dashboard. Modal copy says "5 steps" but
+    (Income, Wallets, Recipients, Rules) over a dimmed dashboard; `income-step-modal.png`
+    (received 2026-12-12) is the Income step cropped to the modal, same design.
+  - `docs/design/components/wallet-row-list.png` (received 2026-12-12): three wallet rows (icon,
+    name, category, balance) with one row in a selected blue state. The row design is the
+    dashboard Wallets panel; the selected state is unused because the setup modal's wallet step
+    is a create form, not a picker, and no screen selects a wallet from a list. Modal copy says "5 steps" but
     shows 4; contract says 4-step. Use 4.
   - `docs/design/style-guide/`: colours, navigation and button sheets (official).
   - `docs/design/dashboard/`: `overview-stats.png` (1440x208 crop of the stat row: "Salary Account
