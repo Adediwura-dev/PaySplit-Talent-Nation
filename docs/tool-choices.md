@@ -80,9 +80,10 @@ are the ones made within and around it, with the alternative that was turned dow
   **`eslint-plugin-jsx-a11y`**, zero warnings allowed. ESLint stays on 9.x because the a11y
   plugin declares `eslint <= 9`. `no-console` is an error so tokens and PII cannot be logged by
   accident.
-- **Prettier** (no semicolons, single quotes, 100 columns), run in CI with `--check`.
-- **GitHub Actions**: lint, typecheck, format check, tests and a production build on every push
-  and pull request.
+- **Prettier** (no semicolons, single quotes, 100 columns), checked with `--check` before every
+  push.
+- **No hosted CI**: the lint, typecheck, format, test and build gate runs locally before each
+  push (a GitHub Actions workflow existed during development and was removed before publishing).
 
 ## Deployment
 

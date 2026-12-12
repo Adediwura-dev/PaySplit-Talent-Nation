@@ -51,8 +51,8 @@ Everything prefixed `VITE_` is embedded in the public bundle, so no secret ever 
 | `npm run build`        | Typecheck, then production build to `dist/`           |
 | `npm run preview`      | Serve `dist/` with the production security headers    |
 
-CI (`.github/workflows/ci.yml`) runs lint, typecheck, format check, tests and a build on every
-push and pull request.
+Before every push, run `npm run lint && npm run typecheck && npm run format:check && npm test &&
+npm run build` (the same gate a CI workflow would run; the repo has no hosted CI).
 
 ## Using the demo
 

@@ -356,8 +356,9 @@ uploading and removing a 1px avatar on the sandbox), `font-src 'self'` (the font
 `vercel.json` and applies the same headers to `vite preview`, so a CSP violation shows locally;
 the dev server is left alone because HMR needs inline scripts. Verified in headless Edge: every
 main screen loads under the headers with no violation, and a positive control (injected inline
-`<style>`, foreign image) is blocked. `.github/workflows/ci.yml` runs lint, typecheck, format
-check, tests and build on push and PR. The live URL goes into the README after the first deploy
+`<style>`, foreign image) is blocked. The GitHub Actions workflow was removed from the repo and
+its history on 2026-12-12 (the push token lacked the `workflow` scope); the same gate runs
+locally before every push: lint, typecheck, format check, tests, build. The live URL goes into the README after the first deploy
 (the user owns the Vercel account; nothing was deployed from here).
 
 Landing notes: "/" is `HomeRoute` (`src/features/auth/components/guards.tsx`): visitors get the
