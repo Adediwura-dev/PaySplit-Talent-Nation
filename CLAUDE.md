@@ -213,7 +213,7 @@ Path alias: `@/` -> `src/`.
 | Transactions, detail, receipts/statements | done (Phase 7)                                            |
 | Settings and notifications                | done (Phase 8)                                            |
 | A11y / responsive / error-state pass      | done (Phase 9)                                            |
-| README, tool choices, deploy config + CSP | done (Phase 10; live URL pending the first deploy)        |
+| README, tool choices, deploy config + CSP | done (Phase 10; live at https://paysplit-psi.vercel.app)  |
 
 Phase 1 (setup, design tokens, UI components): done. Phase 2 (API client, auth, protected routing,
 app shell with nav + sign-out modal): done. Phase 3 (KYC stepper: profile, Nigeria BVN/NIN,
@@ -367,8 +367,8 @@ the dev server is left alone because HMR needs inline scripts. Verified in headl
 main screen loads under the headers with no violation, and a positive control (injected inline
 `<style>`, foreign image) is blocked. The GitHub Actions workflow was removed from the repo and
 its history on 2026-12-12 (the push token lacked the `workflow` scope); the same gate runs
-locally before every push: lint, typecheck, format check, tests, build. The live URL goes into the README after the first deploy
-(the user owns the Vercel account; nothing was deployed from here).
+locally before every push: lint, typecheck, format check, tests, build. Deployed by the user on 2026-12-12 at
+https://paysplit-psi.vercel.app (Vercel project `paysplit`; the user owns the account).
 
 Landing notes: "/" is `HomeRoute` (`src/features/auth/components/guards.tsx`): visitors get the
 lazy `LandingPage`; a restored session shows a spinner until `GET /auth/me` confirms it

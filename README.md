@@ -7,7 +7,8 @@ recorded, and the user can watch, pause, edit and replay the split from one dash
 This repository is the web client for the PaySplit API (TalentNation assessment). It is a
 React + TypeScript single-page app that talks to the sandbox API over a typed Axios client.
 
-**Live demo:** _add the Vercel URL here after the first deploy (see [Deployment](#deployment))._
+**Live demo:** <https://paysplit-psi.vercel.app/> (Vercel, pointed at the sandbox API; the
+"Simulate salary credit" control is enabled there).
 
 ## Contents
 
