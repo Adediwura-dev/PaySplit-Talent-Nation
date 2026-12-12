@@ -54,9 +54,10 @@ const features = [
 
 /**
  * Landing page. The header and hero match docs/design/auth/landing-page.png (nav, "Sign in",
- * "Get started", four-line headline, product visual on a dark backdrop). The frame's app-store
+ * "Get started", four-line headline, the MacBook render on a dark backdrop). The frame's app-store
  * badges are replaced by the two CTAs (there are no mobile apps) and its "Blog" / "Contact" links
- * are omitted (no pages exist). Everything below the hero is designed without Figma.
+ * by links to the page's own sections (no such pages exist). Everything below the hero is designed
+ * without Figma.
  */
 export function Component() {
   usePageMeta(
@@ -105,7 +106,7 @@ export function Component() {
         </section>
 
         <section
-          id="features"
+          id="about"
           aria-labelledby="features-title"
           className="scroll-mt-6 bg-surface-subtle py-16 sm:py-24"
         >

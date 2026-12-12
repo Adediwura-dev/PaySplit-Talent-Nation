@@ -32,6 +32,15 @@ describe('Landing page', () => {
     expect(screen.getByText(/Illustrative example only/)).toBeInTheDocument()
   })
 
+  it('shows the laptop render as a real, eagerly loaded image with descriptive alt text', async () => {
+    renderRoutes(stubRoutes, { initialEntries: ['/'] })
+    const img = await screen.findByRole('img', { name: /Laptop showing the PaySplit dashboard/ })
+    expect(img).not.toHaveAttribute('loading', 'lazy')
+    expect(img).toHaveAttribute('width', '1360')
+    expect(img).toHaveAttribute('height', '632')
+    expect(img.getAttribute('srcset')).toMatch(/680w.*1360w/)
+  })
+
   it('sends "Get started" to sign-up and "Sign in" to sign-in', async () => {
     const user = userEvent.setup()
     const { router } = renderRoutes(stubRoutes)
