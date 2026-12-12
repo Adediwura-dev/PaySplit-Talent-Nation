@@ -11,6 +11,7 @@ const routes: RouteObject[] = [
   { path: '/sign-in', element: <SignInPage /> },
   { path: '/sign-up', element: <h1>Sign up</h1> },
   { path: '/dashboard', element: <h1>Dashboard</h1> },
+  { path: '/kyc', element: <h1>KYC</h1> },
 ]
 
 describe('SignInPage', () => {
@@ -44,6 +45,21 @@ describe('SignInPage', () => {
       password: 'P@ssw0rd!',
       rememberMe: false,
     })
+  })
+
+  it('sends a user whose next step is KYC to the KYC page', async () => {
+    vi.mocked(authApi.login).mockResolvedValue({
+      accessToken: 'abc',
+      tokenType: 'Bearer',
+      expiresIn: 3600,
+      user: { firstName: 'Ada' } as never,
+      onboarding: { kycStatus: 'not_started', nextStep: 'kyc' } as never,
+    })
+    const { router } = renderRoutes(routes, { initialEntries: ['/sign-in'] })
+    await userEvent.type(screen.getByLabelText('Email'), 'user@example.com')
+    await userEvent.type(screen.getByLabelText('Password'), 'P@ssw0rd!')
+    await userEvent.click(screen.getByRole('button', { name: 'Confirm' }))
+    await waitFor(() => expect(router.state.location.pathname).toBe('/kyc'))
   })
 
   it('shows invalid credentials on the password field', async () => {

@@ -6,6 +6,7 @@ import { useAppDispatch, useAppSelector } from '@/app/hooks'
 import { paths } from '@/app/routes'
 import { Button, Checkbox, Input, useToast } from '@/components/ui'
 import { applyFieldErrors } from '@/lib/formErrors'
+import { homeFor } from '../components/guards'
 import { usePageMeta } from '@/lib/usePageMeta'
 import { signInSchema, type SignInForm } from '@/lib/validation'
 import { clearAuthError, login, selectAuth, startVerification } from '../authSlice'
@@ -37,7 +38,7 @@ export function Component() {
   async function onSubmit(values: SignInForm) {
     const result = await dispatch(login(values))
     if (login.fulfilled.match(result)) {
-      navigate(from ?? paths.dashboard, { replace: true })
+      navigate(from ?? homeFor(result.payload.session.onboarding), { replace: true })
       return
     }
     const error = result.payload
