@@ -112,7 +112,8 @@ Path alias: `@/` -> `src/`.
 - **Navigation (style guide):** desktop top bar: Dashboard, Transactions, Destination, Split Rules
   - search, bell, avatar. Mobile: bottom tab bar pill with Home, History, Wallet, Split Rules
     (active item: blue icon in a white circle + blue label).
-- **Font:** Inter Variable, self-hosted via `@fontsource-variable/inter` (no third-party request).
+- **Font (user confirmed 2026-12-12):** Arimo Variable, self-hosted via `@fontsource-variable/arimo`
+  (no third-party request). Inter was used until then because the SVG exports outline text.
   The SVG exports outline text, so the family is inferred from the renders; swap the token if the
   Figma file says otherwise.
 - **Icons:** small inline SVG set in `src/components/ui/icons.tsx`; no icon library dependency.
@@ -334,7 +335,7 @@ the SPA rewrite, immutable caching for `/assets` and the security headers. The C
 `default-src 'self'`, `script-src 'self'`, `style-src 'self'` (React sets inline styles via the
 CSSOM, which CSP does not block, and Vite emits no inline script), `img-src 'self' data: blob:
 https://storage.googleapis.com` (profile images are served from that bucket; verified by
-uploading and removing a 1px avatar on the sandbox), `font-src 'self'` (Inter is self-hosted),
+uploading and removing a 1px avatar on the sandbox), `font-src 'self'` (the font is self-hosted),
 `media-src 'self' blob:`, `connect-src 'self' <API origin>` (update when the API moves),
 `frame-ancestors 'none'`, `base-uri 'self'`, `form-action 'self'`, `object-src 'none'`,
 `upgrade-insecure-requests`; plus nosniff, `X-Frame-Options: DENY`,

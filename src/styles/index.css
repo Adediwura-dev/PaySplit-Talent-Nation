@@ -1,5 +1,5 @@
 @import 'tailwindcss';
-@import '@fontsource-variable/inter';
+@import '@fontsource-variable/arimo';
 
 /*
  * Design tokens. Colours come from the official style guide (docs/design/style-guide/colors.png);
@@ -12,7 +12,7 @@
  * underline, icons on light tints, progress, decoration). Flip ONE line to change the policy.
  */
 @theme {
-  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-sans: 'Arimo Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
 
   --color-*: initial;
   --color-white: #ffffff;

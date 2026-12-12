@@ -30,7 +30,7 @@ are the ones made within and around it, with the alternative that was turned dow
   small. A library would have meant restyling someone else's markup to match the frames.
 - **Inline SVG icons** in one file (over an icon package): about forty-five icons, tree-shaken by
   construction, no extra dependency.
-- **Inter Variable, self-hosted** via `@fontsource-variable/inter` (over Google Fonts): no
+- **Arimo Variable, self-hosted** via `@fontsource-variable/arimo` (over Google Fonts): no
   third-party request, which also keeps the Content Security Policy to `'self'`.
 
 ## State and data
