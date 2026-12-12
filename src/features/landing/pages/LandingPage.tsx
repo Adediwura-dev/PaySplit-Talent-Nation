@@ -79,7 +79,7 @@ export function Component() {
         <section
           id="how-it-works"
           aria-labelledby="how-title"
-          className="mx-auto max-w-[1440px] scroll-mt-6 px-4 py-16 sm:px-9 sm:py-24"
+          className="mx-auto max-w-[1440px] scroll-mt-6 px-4 py-16 sm:px-9 sm:py-24 lg:px-[52px]"
         >
           <h2 id="how-title" className="text-2xl font-medium sm:text-3xl">
             How it works
@@ -110,7 +110,7 @@ export function Component() {
           aria-labelledby="features-title"
           className="scroll-mt-6 bg-surface-subtle py-16 sm:py-24"
         >
-          <div className="mx-auto max-w-[1440px] px-4 sm:px-9">
+          <div className="mx-auto max-w-[1440px] px-4 sm:px-9 lg:px-[52px]">
             <h2 id="features-title" className="text-2xl font-medium sm:text-3xl">
               What PaySplit does
             </h2>
@@ -139,7 +139,7 @@ export function Component() {
         <section
           id="example"
           aria-labelledby="example-title"
-          className="mx-auto max-w-[1440px] scroll-mt-6 px-4 py-16 sm:px-9 sm:py-24"
+          className="mx-auto max-w-[1440px] scroll-mt-6 px-4 py-16 sm:px-9 sm:py-24 lg:px-[52px]"
         >
           <div className="grid gap-8 lg:grid-cols-2 lg:items-center">
             <div>
@@ -209,7 +209,7 @@ export function Component() {
         </section>
 
         <section aria-labelledby="cta-title" className="bg-gray-900 py-16 text-white sm:py-24">
-          <div className="mx-auto flex max-w-[1440px] flex-col items-start gap-6 px-4 sm:px-9 md:flex-row md:items-center md:justify-between">
+          <div className="mx-auto flex max-w-[1440px] flex-col items-start gap-6 px-4 sm:px-9 md:flex-row lg:px-[52px] md:items-center md:justify-between">
             <div>
               <h2 id="cta-title" className="text-2xl font-medium sm:text-3xl">
                 Ready to put your salary on autopilot?
@@ -226,7 +226,7 @@ export function Component() {
       </main>
 
       <footer className="border-t border-gray-200">
-        <div className="mx-auto flex max-w-[1440px] flex-col gap-4 px-4 py-8 text-sm text-gray-700 sm:flex-row sm:items-center sm:justify-between sm:px-9">
+        <div className="mx-auto flex max-w-[1440px] flex-col gap-4 px-4 py-8 text-sm text-gray-700 sm:flex-row sm:items-center sm:justify-between sm:px-9 lg:px-[52px]">
           <Logo to={paths.home} />
           <nav aria-label="Footer">
             <ul className="flex flex-wrap gap-x-6 gap-y-2">

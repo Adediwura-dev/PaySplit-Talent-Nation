@@ -368,8 +368,9 @@ and a React 19 `preload()` at module scope. A 2x (2720 px) variant needs a 2x ex
 the PNG is 1x. Placement at `lg`: absolute, bottom-aligned, left 5.5 % of the container, width
 94.4 % (the frame's 80 px / 1360 px at 1440), clipped by the section; below `lg` it stacks under
 the text, and below `sm` it is 220 px tall with `object-cover` so the lid stays visible without
-horizontal scroll. Headline: 64 px / 0.94 line-height, weight 400, max width 520 px, matching the
-frame's four lines within 2 px. The ₦600,000 example (`exampleSplit.ts`) now only feeds the
+horizontal scroll. Headline: Arimo 66 px / 0.91 line-height / 0.02em tracking, weight 400, max width 520 px; the
+landing uses the frame's 52 px gutter at `lg` (other screens keep 36 px). Measured headline box
+53–532 × 276–514 px against the frame's 57–543 × 272–516. The ₦600,000 example (`exampleSplit.ts`) now only feeds the
 example section. Page title / meta description via `usePageMeta`.
 
 ## Designed without Figma

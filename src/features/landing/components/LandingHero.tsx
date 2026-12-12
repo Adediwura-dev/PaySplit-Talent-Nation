@@ -37,7 +37,7 @@ const navLinks = [
 export function LandingHero() {
   return (
     <div className="bg-surface-dark text-white">
-      <header className="mx-auto flex h-20 max-w-[1440px] items-center justify-between gap-4 px-4 sm:px-9 lg:h-[100px]">
+      <header className="mx-auto flex h-20 max-w-[1440px] items-center justify-between gap-4 px-4 sm:px-9 lg:h-[100px] lg:px-[52px]">
         <Logo to={paths.home} inverted />
         <nav aria-label="Page sections" className="hidden items-center gap-10 lg:flex">
           {navLinks.map((l) => (
@@ -73,11 +73,11 @@ export function LandingHero() {
         aria-labelledby="hero-title"
         className="relative overflow-hidden bg-[radial-gradient(ellipse_50%_45%_at_78%_20%,var(--color-brand-850),transparent)]"
       >
-        <div className="relative mx-auto max-w-[1440px] px-4 pt-12 sm:px-9 sm:pt-16 lg:min-h-[805px] lg:pt-[168px]">
+        <div className="relative mx-auto max-w-[1440px] px-4 pt-12 sm:px-9 sm:pt-16 lg:min-h-[805px] lg:px-[52px] lg:pt-[168px]">
           <div className="relative z-10 max-w-[520px]">
             <h1
               id="hero-title"
-              className="text-[2.5rem] leading-[0.95] font-normal text-white sm:text-5xl lg:text-[64px] lg:leading-[0.94]"
+              className="text-[2.5rem] leading-[0.95] font-normal text-white sm:text-5xl lg:text-[66px] lg:leading-[0.91] lg:tracking-[0.02em]"
             >
               We automate salary partitions that ignite financial clarity.
             </h1>
@@ -111,7 +111,7 @@ export function LandingHero() {
             loading="eager"
             fetchPriority="high"
             decoding="async"
-            className="mt-10 h-[220px] w-full object-cover object-[62%_100%] sm:mt-12 sm:h-auto sm:object-contain lg:absolute lg:bottom-0 lg:left-[5.5%] lg:mt-0 lg:w-[94.4%] lg:max-w-none"
+            className="mt-10 h-[220px] w-full object-cover object-[62%_100%] sm:mt-12 sm:h-auto sm:object-contain lg:absolute lg:bottom-0 lg:left-[4.4%] lg:mt-0 lg:w-[94.4%] lg:max-w-none"
           />
         </div>
       </section>
