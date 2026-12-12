@@ -31,3 +31,6 @@ dist-ssr
 # Tooling
 coverage
 node_modules/.tmp
+
+# Vercel CLI
+.vercel
