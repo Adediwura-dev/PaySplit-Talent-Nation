@@ -28,7 +28,9 @@ Run `npm run lint && npm run typecheck && npm test` before declaring a phase don
 ## Folder structure
 
 ```
-docs/            openapi.yaml (API contract, source of truth), design/ (Figma exports), tool-choices.md
+docs/            openapi.yaml (API contract, source of truth), tool-choices.md, demo-script.md
+                 design/ = local Figma exports, git-ignored (Figma is the source of truth);
+                 brief.* / prd.* = confidential assessment material, git-ignored
 src/app/         store.ts, router.tsx, providers.tsx
 src/api/         client.ts (single axios instance) + one module per API resource (auth.ts, rules.ts ...)
 src/features/    auth, kyc, dashboard, rules, beneficiaries, wallets, transactions, settings, notifications
@@ -453,6 +455,10 @@ Frame elements changed on purpose (reused in the README):
 - `docs/openapi.yaml` was extracted on 2026-12-11 from the sandbox's own Swagger UI
   (`<base>/docs`, NestJS). Diffed 2026-12-11 against the user's `/docs-json` export: identical (67 paths,
   27 schemas), so the YAML is the single copy.
+- **`docs/design/` is local only (user decision 2026-12-12):** the Figma exports were purged from
+  git history before the first push and the folder is git-ignored, so every `docs/design/...` path
+  in this file and in code comments names a local file, not one in the repository. The Figma
+  file is the source of truth; re-export from it if the local copies are lost.
 - Design exports received (all 1440px desktop, SVG source + PNG render):
   - `docs/design/auth/`: `landing-page.png` (hero only: dark backdrop, nav About PaySplit / Blog /
     Contact, Login, Get Started, four-line headline, App Store / Google Play badges, MacBook with

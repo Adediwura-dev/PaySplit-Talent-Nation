@@ -221,7 +221,8 @@ notification mark-read with rollback, and the 401 sign-out path.
 
 ## Design fidelity
 
-The Figma exports in `docs/design/` were matched at 1440 px. Where the file has no frame, the
+The Figma file is the source of truth; its frames were exported locally at 1440 px (the exports
+are not in the repository) and matched against the build. Where the file has no frame, the
 screen was designed from the existing tokens and components only.
 
 **Designed without Figma:** the "Create a password" step and the forgot / reset password flow;

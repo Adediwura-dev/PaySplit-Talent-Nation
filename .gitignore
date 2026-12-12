@@ -43,6 +43,9 @@ docs/prd.pdf
 docs/*brief*
 docs/*prd*
 
+# Figma exports: kept locally only (Figma is the source of truth), purged from history 2026-12-12
+docs/design/
+
 # Claude Code local settings, scratch work and screenshot / audit output
 .claude/settings.local.json
 .claude/*.local.json
