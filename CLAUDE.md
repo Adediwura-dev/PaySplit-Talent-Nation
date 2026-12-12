@@ -134,7 +134,7 @@ Path alias: `@/` -> `src/`.
     session is removed (sign-out or 401 elsewhere). sessionStorage is per tab, so nothing to sync.
   - Trade-offs: XSS is the real risk for either storage; mitigations are no
     `dangerouslySetInnerHTML`, no third-party scripts, React escaping, strict lint, and a Content
-    Security Policy plus basic security headers added with the deployment config in Phase 10.
+    Security Policy plus basic security headers in `vercel.json` (Phase 10).
     sessionStorage limits the blast radius to one tab's lifetime; localStorage is weaker and only
     used on explicit opt-in. Memory-only was rejected because every reload would sign the user out.
     Cookies are not an option: the API expects a bearer header and sets none.
@@ -192,6 +192,7 @@ Path alias: `@/` -> `src/`.
 | Transactions, detail, receipts/statements | done (Phase 7)                                            |
 | Settings and notifications                | done (Phase 8)                                            |
 | A11y / responsive / error-state pass      | done (Phase 9)                                            |
+| README, tool choices, deploy config + CSP | done (Phase 10; live URL pending the first deploy)        |
 
 Phase 1 (setup, design tokens, UI components): done. Phase 2 (API client, auth, protected routing,
 app shell with nav + sign-out modal): done. Phase 3 (KYC stepper: profile, Nigeria BVN/NIN,
@@ -205,8 +206,7 @@ Beneficiary, Move and Delete modals, setup modal steps 2–3 wired to the real f
 Phase 6 (Split Rules: planned-split summary card, "If split now" estimate, rules table with
 pause / edit / delete, Create / Edit Split Rule modal, Run Now confirmation + result, setup modal
 step 4): done. Phase 7 (Transactions: URL-backed filters, shared rows + mobile cards, receipt modal with print
-CSS, CSV statement download): done. Landing page at "/" (added 2026-12-11): done. Other routes render `PlaceholderPage` until
-their phase. The Phase 1 dev gallery was removed when the router landed.
+CSS, CSV statement download): done. Landing page at "/" (added 2026-12-11): done. The Phase 1 dev gallery was removed when the router landed.
 
 Phase 2 notes: `src/api/client.ts` exposes `configureClient({ getToken, onUnauthorized })` which
 `makeStore()` wires up (no store import inside the client). `retryPolicy` (GET-only, max 2, 300ms
@@ -322,6 +322,27 @@ Close button, trap Tab, close on Escape and return focus. Known limits: axe cann
 colour-only meaning of chart bars (the legend, direct labels and "View as table" cover it) and
 no screen-reader session was run; the audit harness lives outside the repo (see
 "Screenshotting authenticated screens").
+
+Phase 10 notes (docs and deployment, 2026-12-12): `README.md` is the full write-up (demo
+walkthrough with the Dojah sandbox values, architecture, money logic, security, API notes,
+a11y, testing, design fidelity, limitations, deployment) and `docs/tool-choices.md` gives the
+alternative turned down for each choice. Deployment target is **Vercel**: `vercel.json` holds
+the SPA rewrite, immutable caching for `/assets` and the security headers. The CSP is
+`default-src 'self'`, `script-src 'self'`, `style-src 'self'` (React sets inline styles via the
+CSSOM, which CSP does not block, and Vite emits no inline script), `img-src 'self' data: blob:
+https://storage.googleapis.com` (profile images are served from that bucket; verified by
+uploading and removing a 1px avatar on the sandbox), `font-src 'self'` (Inter is self-hosted),
+`media-src 'self' blob:`, `connect-src 'self' <API origin>` (update when the API moves),
+`frame-ancestors 'none'`, `base-uri 'self'`, `form-action 'self'`, `object-src 'none'`,
+`upgrade-insecure-requests`; plus nosniff, `X-Frame-Options: DENY`,
+`Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy` with only
+`camera=(self)` (liveness capture), COOP `same-origin` and HSTS. `vite.config.ts` reads
+`vercel.json` and applies the same headers to `vite preview`, so a CSP violation shows locally;
+the dev server is left alone because HMR needs inline scripts. Verified in headless Edge: every
+main screen loads under the headers with no violation, and a positive control (injected inline
+`<style>`, foreign image) is blocked. `.github/workflows/ci.yml` runs lint, typecheck, format
+check, tests and build on push and PR. The live URL goes into the README after the first deploy
+(the user owns the Vercel account; nothing was deployed from here).
 
 Landing notes: "/" is `HomeRoute` (`src/features/auth/components/guards.tsx`): visitors get the
 lazy `LandingPage`; a restored session shows a spinner until `GET /auth/me` confirms it
