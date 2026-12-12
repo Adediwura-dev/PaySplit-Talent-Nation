@@ -7,11 +7,20 @@ recorded, and the user can watch, pause, edit and replay the split from one dash
 This repository is the web client for the PaySplit API (TalentNation assessment). It is a
 React + TypeScript single-page app that talks to the sandbox API over a typed Axios client.
 
-**Live demo:** <https://paysplit-psi.vercel.app/> (Vercel, pointed at the sandbox API; the
-"Simulate salary credit" control is enabled there).
+## Live demo and status
+
+- **Demo video:** to be added.
+- **Live deployment:** the app built successfully on Vercel, but the live URL could not be
+  reached from my network at submission time, so the demo was recorded on localhost. Vercel
+  project URL (may not load for everyone): <https://paysplit-psi.vercel.app>. I will update this
+  line as soon as I can confirm a working link.
+- **Run it locally:** `npm install`, copy `.env.example` to `.env` (set `VITE_API_BASE_URL` to
+  the sandbox API URL and `VITE_ENABLE_SIMULATION=true`), then `npm run dev` and open
+  <http://localhost:5173>.
 
 ## Contents
 
+- [Live demo and status](#live-demo-and-status)
 - [Getting started](#getting-started)
 - [Using the demo](#using-the-demo)
 - [Architecture](#architecture)
@@ -87,7 +96,8 @@ src/components/   ui/ (design-system primitives only) and layout/ (app shell, pa
 src/lib/          money.ts, split.ts, format.ts, files.ts, validation.ts ... (pure, unit-tested)
 src/styles/       index.css: Tailwind import + @theme design tokens, the only place tokens live
 docs/             openapi.yaml (contract), api-notes.md, api-samples/ (sanitised real responses),
-                  design/ (Figma exports), tool-choices.md
+                  tool-choices.md, demo-script.md; design/ = Figma exports kept locally, not in
+                  the repo (Figma is the source of truth)
 ```
 
 **Data flow.** Components never call the API. A page dispatches a thunk, the thunk calls a
@@ -254,6 +264,8 @@ badge; the 404 page; and every mobile layout.
 
 ## Known limitations
 
+- The admin dashboard in the PRD (admin sign-in, user list, salary pay-ins) is out of scope:
+  this repository is the customer web app only and never calls the admin endpoints.
 - Split rules cannot be reordered by drag; priority is edited per rule because a multi-rule
   reorder would be several `PATCH` calls that could partially fail.
 
