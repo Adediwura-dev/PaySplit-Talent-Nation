@@ -35,6 +35,18 @@ node_modules/.tmp
 # Vercel CLI
 .vercel
 
-# Assessment documents (the brief contains admin credentials): kept local only
+# Confidential assessment material (the brief contains admin credentials): never committed
 docs/brief.md
+docs/brief.pdf
 docs/prd.md
+docs/prd.pdf
+docs/*brief*
+docs/*prd*
+
+# Claude Code local settings, scratch work and screenshot / audit output
+.claude/settings.local.json
+.claude/*.local.json
+scratchpad/
+shots/
+audit/
+*.local.json

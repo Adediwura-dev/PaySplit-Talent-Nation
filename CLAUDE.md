@@ -89,6 +89,12 @@ Path alias: `@/` -> `src/`.
 - **Accessibility:** WCAG 2.2 AA. Visible labels, `aria-describedby` for errors, keyboard
   operable, focus trapped in modals, 4.5:1 contrast, status never by colour alone.
 - **Commits:** small and focused, conventional-commit style (`feat:`, `fix:`, `chore:`, `docs:`).
+- **Secrets and confidential material (user rule, 2026-12-12):** Never commit secrets or
+  confidential assessment material. Run a secret check before every push: scan the tree and the
+  full history (`git log --all -p`) for the admin login, passwords, tokens, the throwaway
+  account's email and password, real identity numbers, real emails and private URLs; confirm
+  `.env`, `.sandbox-account.local`, `docs/brief.*` and `docs/prd.*` are ignored and that
+  `.env.example` holds no real values.
 
 ## Key decisions
 
